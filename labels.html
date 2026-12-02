@@ -8,6 +8,7 @@
 <meta name="description" content="We fly content teams to your artists, build their brands, and turn attention into real fans, streams, and community across your roster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -15,7 +16,7 @@
   --line:#2A2A2F; --line-2:#3A3A40;
   --text:#F5F5F4; --muted:#A1A1AA; --faint:#6B6B73;
   --acc:#A78BFA; --acc-deep:#6D28D9;
-  --cta:#F4572E; --cta-deep:#D13E1A;
+  --cta:#7C3AED; --cta-deep:#5B21B6;
   --display:"Anton","Impact","Arial Narrow Bold",sans-serif;
   --body:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
   --r:16px;
@@ -54,9 +55,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-tr
 .vsl video{width:100%;aspect-ratio:16/9;object-fit:cover}
 .vsl .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.35);transition:opacity .25s}
 .vsl.playing .overlay{opacity:0;pointer-events:none}
-.playbtn{width:84px;height:84px;border-radius:50%;background:var(--cta);border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(244,87,46,.25);animation:pulse 1.8s infinite}
+.playbtn{width:84px;height:84px;border-radius:50%;background:var(--cta);border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(124,58,237,.3);animation:pulse 1.8s infinite}
 .playbtn svg{width:30px;height:30px;fill:#fff;margin-left:4px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,87,46,.45)}70%{box-shadow:0 0 0 18px rgba(244,87,46,0)}100%{box-shadow:0 0 0 0 rgba(244,87,46,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.5)}70%{box-shadow:0 0 0 18px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
 .overlay p{margin:0;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
 .vsl .bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--cta);transition:width .4s linear}
 /* stats */
@@ -138,6 +139,33 @@ footer a:hover{text-decoration:underline}
   .stat span{font-size:10px}
   section{padding:54px 0}
 }
+
+/* case grid */
+.biggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.casegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gcard{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--bg-3)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block}
+.gshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.88) 100%)}
+.gtxt{position:absolute;left:12px;right:12px;bottom:12px}
+.gtxt .gstat{display:block;font-family:var(--display);color:var(--acc);font-size:15px;letter-spacing:.03em;text-transform:uppercase}
+.gtxt strong{display:block;font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.gtxt small{display:block;color:#D4D4D8;font-size:11.5px;line-height:1.35;margin-top:3px}
+@media (max-width:760px){.biggrid,.casegrid{grid-template-columns:repeat(2,1fr)}}
+
+/* network map */
+.mapbox2{border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:var(--bg-2)}
+#map{height:440px;background:#0E0E10}
+.maplegend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.maplegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.maplegend .l1{background:var(--acc)}
+.maplegend .l2{background:#4B5563}
+.leaflet-container{font-family:var(--body);background:#0E0E10}
+.leaflet-control-zoom a{background:var(--bg-3)!important;color:var(--text)!important;border-color:var(--line-2)!important}
+.leaflet-control-attribution{background:rgba(10,10,11,.7)!important;color:var(--faint)!important;font-size:10px}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-tooltip.ctip{background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:8px;font-weight:600;font-size:12.5px;padding:4px 8px;box-shadow:none}
+.leaflet-tooltip.ctip:before{display:none}
+@media (max-width:760px){#map{height:360px}}
 </style>
 </head>
 <body>
@@ -149,12 +177,8 @@ footer a:hover{text-decoration:underline}
 
 <header class="hero wrap">
   <p class="eyebrow">For Labels, Managers &amp; Artist Teams</p>
-  <h1>We Fly Content Teams To Your Artists, Build Their Brands, And Turn Attention Into Real Fans</h1>
+  <h1>We Fly Content Teams To Your Artists, Build Their Brands, And Turn Views Into Followers And Dollars In The Bank</h1>
   <p class="sub">One accountable partner for your roster: we plan each artist's brand, fly a full crew to their city, film a month of content in one day, and turn the right viewers into a community that streams, shares, and stays.</p>
-  <div class="cta-row">
-    <a class="btn apply" href="#apply">Start Your Application ↗</a>
-    <p class="micro">Application only. We work with teams who are ready to move.</p>
-  </div>
   <div class="vsl-tag"><span>The Rapville Label Method</span><span>Press Play</span></div>
   <div class="vsl" id="vsl" style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
     <div style="text-align:center;padding:30px">
@@ -163,11 +187,16 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
   </div>
+  <div class="cta-row">
+    <a class="btn apply" href="#apply">Start Your Application ↗</a>
+    <p class="micro">Application only. We work with teams who are ready to move.</p>
+  </div>
+
 </header>
 
 <div class="stats wrap" style="padding-left:0;padding-right:0">
-  <div class="stat"><b>70+</b><span>Cities worldwide</span><small>USA · UK · Europe · India · Australia</small></div>
-  <div class="stat"><b>20</b><span>Reels per artist, one shoot day</span><small>Planned, filmed, edited</small></div>
+  <div class="stat"><b>Every City</b><span>Regional directors in every city &amp; state</span><small>USA · UK · Europe · India · Australia &amp; beyond</small></div>
+  <div class="stat"><b>100</b><span>Posts per artist, one shoot</span><small>Planned, filmed, edited</small></div>
   <div class="stat"><b>250M</b><span>Organic views last month</span><small>Zero ad spend</small></div>
 </div>
 
@@ -261,6 +290,54 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="clip"><div class="tag"><span>Actual client video</span><span>@lavez27</span></div><video muted loop playsinline preload="none" src="https://go.rapville.uk/client-videos/lavez.mp4"></video></div>
   </div>
+
+  <div class="sec-head" style="margin-top:64px">
+    <p class="eyebrow">Who We Work With</p>
+    <h2>Every Artist On The System.</h2>
+  </div>
+  <div class="biggrid">
+<div class="gcard bigcard"><img src="images/michael-bibi.jpg" alt="Michael Bibi" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">3,400</span><strong>Michael Bibi</strong><small>Release plus ticket launch: an 800-capacity venue sold out.</small></div></div>
+<div class="gcard bigcard"><img src="images/russ.jpg" alt="Russ" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><strong>Russ</strong><small>We organised and filmed his London listening party.</small></div></div>
+<div class="gcard bigcard"><img src="images/jason-derulo.jpg" alt="Jason Derulo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">11M</span><strong>Jason Derulo</strong><small>11M views on a single reel.</small></div></div>
+<div class="gcard bigcard"><img src="images/g-eazy.jpg" alt="G-Eazy" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><strong>G-Eazy</strong><small>Viral formats, made tasteful.</small></div></div>
+<div class="gcard bigcard"><img src="images/eric-bellinger.jpg" alt="Eric Bellinger" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24M</span><strong>Eric Bellinger</strong><small>A dormant 1.1M following, reactivated. Our longest-standing client.</small></div></div>
+<div class="gcard bigcard"><img src="images/hit-boy.jpg" alt="Hit-Boy" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><strong>Hit-Boy</strong><small>A full shoot day of short-form content for Drake's producer.</small></div></div>
+<div class="gcard bigcard"><img src="images/arrdee.jpg" alt="ArrDee" loading="lazy" style="object-position:48% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.5M</span><strong>ArrDee</strong><small>We are ArrDee's content team.</small></div></div>
+<div class="gcard bigcard"><img src="images/fetty-wap.jpg" alt="Fetty Wap" loading="lazy" style="object-position:55% 30%"><div class="gshade"></div><div class="gtxt"><strong>Fetty Wap</strong><small>Cinematic reels that carry the feeling of the song.</small></div></div>
+<div class="gcard bigcard"><img src="images/d-smoke.jpg" alt="D Smoke" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><strong>D Smoke</strong><small>A rebrand built around who the song is for.</small></div></div>
+<div class="gcard bigcard"><img src="images/poo-bear.jpg" alt="Poo Bear" loading="lazy" style="object-position:50% 28%"><div class="gshade"></div><div class="gtxt"><strong>Poo Bear</strong><small>Five reels, every one over half a million views.</small></div></div>
+  </div>
+  <div class="casegrid">
+<div class="gcard"><img src="images/demxntia.jpg" alt="Demxntia" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24K → 180K</span><strong>Demxntia</strong><small>24K to 180K followers in one month. Now selling out tour dates.</small></div></div>
+<div class="gcard"><img src="images/citizen.jpg" alt="Citizen" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">0 → 1M</span><strong>Citizen</strong><small>Zero to 1M followers in 12 months. The pioneer of the transition format.</small></div></div>
+<div class="gcard"><img src="images/khoslaraghu.jpg" alt="KhoslaRaghu" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">964K</span><strong>KhoslaRaghu</strong><small>Same music, new packaging. Now close to a million monthly listeners.</small></div></div>
+<div class="gcard"><img src="images/adri.jpg" alt="Adri" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500 → 100K+</span><strong>Adri</strong><small>500 monthly listeners to 100K+. Now doing music full time.</small></div></div>
+<div class="gcard"><img src="images/gary-grey.jpg" alt="Gary Grey" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">15M</span><strong>Gary Grey</strong><small>Fell off after an algorithm change. 15M views in 30 days.</small></div></div>
+<div class="gcard"><img src="images/rb-singh.jpg" alt="RB Singh" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">30K → 130K</span><strong>RB Singh</strong><small>Stopped paying for ads. Monthly listeners 30K to 130K.</small></div></div>
+<div class="gcard"><img src="images/gianni-blue.jpg" alt="Gianni Blue" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10-30K \u2192 500K+</span><strong>Gianni Blue</strong><small>From 10-30K views a video to half a million on average.</small></div></div>
+<div class="gcard"><img src="images/jayo.jpg" alt="Jayo" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">700K</span><strong>Jayo</strong><small>700K monthly listeners. His editor is our editor.</small></div></div>
+<div class="gcard"><img src="images/la-gigi.jpg" alt="La Gigi" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>La Gigi</strong><small>One tweak away from blowing up. Now half a million monthly listeners.</small></div></div>
+<div class="gcard"><img src="images/kamille.jpg" alt="Kamille" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>Kamille</strong><small>Alt-pop with a run of viral TikToks. Half a million monthly listeners.</small></div></div>
+<div class="gcard"><img src="images/lavez.jpg" alt="Lavez" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">84K</span><strong>Lavez</strong><small>Micro-niche targeting for Australian car culture.</small></div></div>
+<div class="gcard"><img src="images/arjuna-harjai.jpg" alt="Arjuna Harjai" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.8M</span><strong>Arjuna Harjai</strong><small>2M followers, 5K views. Switched back on.</small></div></div>
+<div class="gcard"><img src="images/justin-jesso.jpg" alt="Justin Jesso" loading="lazy" style="object-position:48% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">17M</span><strong>Justin Jesso</strong><small>17M views in 72 hours.</small></div></div>
+<div class="gcard"><img src="images/david-lohlein.jpg" alt="David Löhlein" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>David Löhlein</strong><small>500K views and on track for 100K followers after 2 weeks.</small></div></div>
+<div class="gcard"><img src="images/decarlo.jpg" alt="DeCarlo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M</span><strong>DeCarlo</strong><small>Hit songwriter for global stars, launching his own artist brand.</small></div></div>
+<div class="gcard"><img src="images/desiree.jpg" alt="Desiree" loading="lazy" style="object-position:52% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M+</span><strong>Desiree</strong><small>4M+ views in her first month. 10K streams overnight.</small></div></div>
+<div class="gcard"><img src="images/donna-dafi.jpg" alt="Donna Dafi" loading="lazy" style="object-position:42% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">207K</span><strong>Donna Dafi</strong><small>World building with tasteful, cinematic content.</small></div></div>
+<div class="gcard"><img src="images/paul-brady.jpg" alt="Paul Brady" loading="lazy" style="object-position:52% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.2M</span><strong>Paul Brady</strong><small>Irish rapper. Content turned around by testing.</small></div></div>
+<div class="gcard"><img src="images/slaw.jpg" alt="Slaw" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M</span><strong>Slaw</strong><small>Our first ever success story.</small></div></div>
+<div class="gcard"><img src="images/april-kae.jpg" alt="April Kae" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">910K</span><strong>April Kae</strong><small>Female rock artist. Millions of views with our strategy.</small></div></div>
+<div class="gcard"><img src="images/sara-dastjani.jpg" alt="Sara Dastjani" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">707K</span><strong>Sara Dastjani</strong><small>Millions of views across TikTok and Instagram.</small></div></div>
+<div class="gcard"><img src="images/bianca-taylor.jpg" alt="Bianca Taylor" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">21M</span><strong>Bianca Taylor</strong><small>Debut single, no music audience. 21M views in 30 days.</small></div></div>
+<div class="gcard"><img src="images/lorenz-simonetti.jpg" alt="Lorenz Simonetti" loading="lazy" style="object-position:40% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">143K</span><strong>Lorenz Simonetti</strong><small>From influencer content to music that converts.</small></div></div>
+<div class="gcard"><img src="images/aiden-laurent.jpg" alt="Aiden Laurent" loading="lazy" style="object-position:55% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.7M</span><strong>Aiden Laurent</strong><small>Korean pop-rock. Genre doesn't matter.</small></div></div>
+<div class="gcard"><img src="images/dj-miah.jpg" alt="DJ Miah" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10.6M</span><strong>DJ Miah</strong><small>Creative DJ strategies: flashmob content.</small></div></div>
+<div class="gcard"><img src="images/richie-cypunk.jpg" alt="Richie (Cypunk)" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M+</span><strong>Richie (Cypunk)</strong><small>Zero followers to multiple viral videos in a month.</small></div></div>
+<div class="gcard"><img src="images/laura.jpg" alt="Laura" loading="lazy" style="object-position:35% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">130,000</span><strong>Laura</strong><small>One strategy. 130K views against her normal 300.</small></div></div>
+
+  </div>
+  <p class="fit-note" style="margin-top:18px">Full breakdowns on every artist available on your call.</p>
 </div></section>
 
 <section id="system" style="background:var(--bg-2)"><div class="wrap">
@@ -279,7 +356,7 @@ footer a:hover{text-decoration:underline}
     <h3>What you actually get, per artist</h3>
     <ul>
       <li>A strategist, videographer, editor, and creative director</li>
-      <li>We fly to each artist and film roughly 20 reels in one shoot day</li>
+      <li>We fly to each artist and film 100 posts in one shoot</li>
       <li>Locations, outfits, models, and actors planned when needed</li>
       <li>Every edit reviewed by our team</li>
       <li>A dedicated group chat with your team</li>
@@ -288,6 +365,19 @@ footer a:hover{text-decoration:underline}
     <p class="note">This is not a course. We run it for your roster, release after release.</p>
   </div>
 </div></section>
+
+<section id="network"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The Network</p>
+    <h2>Regional Directors In Every City.</h2>
+    <p class="sub">Regional directors and crews on the ground worldwide. Wherever your artists are, we come to them.</p>
+  </div>
+  <div class="mapbox2">
+    <div id="map" role="application" aria-label="Map of Rapville videographer cities"></div>
+    <div class="maplegend"><span><i class="l1"></i>Shot here or crew on our books</span><span><i class="l2"></i>We fly our team in</span></div>
+  </div>
+</div></section>
+
 
 <section id="fit"><div class="wrap">
   <div class="sec-head">
@@ -378,6 +468,147 @@ if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href 
     });
   }, { threshold: .4 });
   vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+const CITIES = [
+  {"k": "la", "c": "Los Angeles", "co": "USA", "r": "North America", "ll": [34.05, -118.24], "s": 70, "b": 12, "v": [{"n": "Scotty Ryan", "ig": "https://www.instagram.com/scottyryan_/", "img": "images/team/scotty-ryan.jpg"}, {"n": "Gary Grey", "ig": "https://www.instagram.com/artistgary/", "img": "images/team/gary-gray.jpg"}]},
+  {"k": "nyc", "c": "New York", "co": "USA", "r": "North America", "ll": [40.71, -74.0], "s": 49, "b": 15},
+  {"k": "miami", "c": "Miami", "co": "USA", "r": "North America", "ll": [25.76, -80.19], "s": 20, "b": 7, "v": [{"n": "Juwan Chapman"}]},
+  {"k": "atlanta", "c": "Atlanta", "co": "USA", "r": "North America", "ll": [33.75, -84.39], "s": 13, "b": 1},
+  {"k": "chicago", "c": "Chicago", "co": "USA", "r": "North America", "ll": [41.88, -87.63], "s": 7, "b": 3},
+  {"k": "vegas", "c": "Las Vegas", "co": "USA", "r": "North America", "ll": [36.17, -115.14], "s": 7, "b": 1},
+  {"k": "nashville", "c": "Nashville", "co": "USA", "r": "North America", "ll": [36.16, -86.78], "s": 9, "b": 1},
+  {"k": "sf", "c": "San Francisco", "co": "USA", "r": "North America", "ll": [37.77, -122.42], "s": 5, "b": 2},
+  {"k": "houston", "c": "Houston", "co": "USA", "r": "North America", "ll": [29.76, -95.37], "s": 2},
+  {"k": "dallas", "c": "Dallas", "co": "USA", "r": "North America", "ll": [32.78, -96.8], "s": 2, "v": [{"n": "Aiden"}]},
+  {"k": "austin", "c": "Austin", "co": "USA", "r": "North America", "ll": [30.27, -97.74], "s": 5, "b": 3},
+  {"k": "phoenix", "c": "Phoenix", "co": "USA", "r": "North America", "ll": [33.45, -112.07], "s": 5, "b": 1},
+  {"k": "seattle", "c": "Seattle", "co": "USA", "r": "North America", "ll": [47.61, -122.33], "s": 3},
+  {"k": "denver", "c": "Denver", "co": "USA", "r": "North America", "ll": [39.74, -104.99], "s": 3, "b": 5},
+  {"k": "dc", "c": "Washington DC", "co": "USA", "r": "North America", "ll": [38.91, -77.04], "s": 4, "b": 1},
+  {"k": "baltimore", "c": "Baltimore", "co": "USA", "r": "North America", "ll": [39.29, -76.61], "s": 3, "b": 2},
+  {"k": "boston", "c": "Boston", "co": "USA", "r": "North America", "ll": [42.36, -71.06], "s": 2, "b": 1},
+  {"k": "detroit", "c": "Detroit", "co": "USA", "r": "North America", "ll": [42.33, -83.05], "s": 3, "b": 1},
+  {"k": "cleveland", "c": "Cleveland", "co": "USA", "r": "North America", "ll": [41.5, -81.69], "s": 3, "b": 1},
+  {"k": "nola", "c": "New Orleans", "co": "USA", "r": "North America", "ll": [29.95, -90.07], "s": 1},
+  {"k": "orlando", "c": "Orlando", "co": "USA", "r": "North America", "ll": [28.54, -81.38], "s": 1},
+  {"k": "tampa", "c": "Tampa", "co": "USA", "r": "North America", "ll": [27.95, -82.46], "s": 1},
+  {"k": "psl", "c": "Port St. Lucie", "co": "USA", "r": "North America", "ll": [27.27, -80.35], "s": 5, "b": 2},
+  {"k": "sd", "c": "San Diego", "co": "USA", "r": "North America", "ll": [32.72, -117.16], "s": 2},
+  {"k": "portland", "c": "Portland", "co": "USA", "r": "North America", "ll": [45.52, -122.68], "s": 1},
+  {"k": "minneapolis", "c": "Minneapolis", "co": "USA", "r": "North America", "ll": [44.98, -93.27], "s": 1},
+  {"k": "kc", "c": "Kansas City", "co": "USA", "r": "North America", "ll": [39.1, -94.58], "s": 2},
+  {"k": "tulsa", "c": "Tulsa", "co": "USA", "r": "North America", "ll": [36.15, -95.99], "s": 2, "b": 1},
+  {"k": "slc", "c": "Salt Lake City", "co": "USA", "r": "North America", "ll": [40.76, -111.89], "s": 1},
+  {"k": "toronto", "c": "Toronto", "co": "Canada", "r": "North America", "ll": [43.65, -79.38], "s": 9, "b": 3},
+  {"k": "vancouver", "c": "Vancouver", "co": "Canada", "r": "North America", "ll": [49.28, -123.12], "s": 5, "b": 4},
+  {"k": "montreal", "c": "Montreal", "co": "Canada", "r": "North America", "ll": [45.5, -73.57]},
+  {"k": "ottawa", "c": "Ottawa", "co": "Canada", "r": "North America", "ll": [45.42, -75.7]},
+  {"k": "calgary", "c": "Calgary", "co": "Canada", "r": "North America", "ll": [51.05, -114.07]},
+  {"k": "fredericton", "c": "Fredericton", "co": "Canada", "r": "North America", "ll": [45.96, -66.64], "s": 1},
+  {"k": "cdmx", "c": "Mexico City", "co": "Mexico", "r": "Latin America", "ll": [19.43, -99.13], "s": 2, "b": 2},
+  {"k": "panama", "c": "Panama City", "co": "Panama", "r": "Latin America", "ll": [8.98, -79.52], "s": 1},
+  {"k": "sdq", "c": "Santo Domingo", "co": "Dominican Republic", "r": "Latin America", "ll": [18.49, -69.93], "s": 1},
+  {"k": "bogota", "c": "Bogotá", "co": "Colombia", "r": "Latin America", "ll": [4.71, -74.07], "s": 1},
+  {"k": "lima", "c": "Lima", "co": "Peru", "r": "Latin America", "ll": [-12.05, -77.04]},
+  {"k": "santiago", "c": "Santiago", "co": "Chile", "r": "Latin America", "ll": [-33.45, -70.67]},
+  {"k": "bsas", "c": "Buenos Aires", "co": "Argentina", "r": "Latin America", "ll": [-34.6, -58.38], "s": 3, "b": 1},
+  {"k": "rio", "c": "Rio de Janeiro", "co": "Brazil", "r": "Latin America", "ll": [-22.91, -43.17], "s": 1},
+  {"k": "sp", "c": "São Paulo", "co": "Brazil", "r": "Latin America", "ll": [-23.55, -46.63], "b": 1},
+  {"k": "london", "c": "London", "co": "UK", "r": "UK & Ireland", "ll": [51.51, -0.13], "s": 35, "b": 11},
+  {"k": "birmingham", "c": "Birmingham", "co": "UK", "r": "UK & Ireland", "ll": [52.49, -1.89], "s": 6},
+  {"k": "manchester", "c": "Manchester", "co": "UK", "r": "UK & Ireland", "ll": [53.48, -2.24], "s": 1, "b": 1},
+  {"k": "glasgow", "c": "Glasgow", "co": "UK", "r": "UK & Ireland", "ll": [55.86, -4.25]},
+  {"k": "edinburgh", "c": "Edinburgh", "co": "UK", "r": "UK & Ireland", "ll": [55.95, -3.19]},
+  {"k": "cardiff", "c": "Cardiff", "co": "UK", "r": "UK & Ireland", "ll": [51.48, -3.18]},
+  {"k": "belfast", "c": "Belfast", "co": "UK", "r": "UK & Ireland", "ll": [54.6, -5.93]},
+  {"k": "brighton", "c": "Brighton", "co": "UK", "r": "UK & Ireland", "ll": [50.82, -0.14], "s": 1, "b": 1},
+  {"k": "portsmouth", "c": "Portsmouth", "co": "UK", "r": "UK & Ireland", "ll": [50.82, -1.09], "b": 1},
+  {"k": "nottingham", "c": "Nottingham", "co": "UK", "r": "UK & Ireland", "ll": [52.95, -1.15], "s": 1},
+  {"k": "mk", "c": "Milton Keynes", "co": "UK", "r": "UK & Ireland", "ll": [52.04, -0.76], "s": 2},
+  {"k": "jersey", "c": "St Helier", "co": "Jersey", "r": "UK & Ireland", "ll": [49.19, -2.11], "s": 1},
+  {"k": "dublin", "c": "Dublin", "co": "Ireland", "r": "UK & Ireland", "ll": [53.35, -6.26]},
+  {"k": "paris", "c": "Paris", "co": "France", "r": "Europe", "ll": [48.86, 2.35], "s": 2, "b": 5},
+  {"k": "berlin", "c": "Berlin", "co": "Germany", "r": "Europe", "ll": [52.52, 13.4], "s": 2},
+  {"k": "frankfurt", "c": "Frankfurt", "co": "Germany", "r": "Europe", "ll": [50.11, 8.68], "s": 2, "b": 1},
+  {"k": "essen", "c": "Essen", "co": "Germany", "r": "Europe", "ll": [51.46, 7.01], "b": 1},
+  {"k": "munich", "c": "Munich", "co": "Germany", "r": "Europe", "ll": [48.14, 11.58]},
+  {"k": "amsterdam", "c": "Amsterdam", "co": "Netherlands", "r": "Europe", "ll": [52.37, 4.9], "s": 4, "b": 1},
+  {"k": "brussels", "c": "Brussels", "co": "Belgium", "r": "Europe", "ll": [50.85, 4.35], "s": 3, "b": 1},
+  {"k": "antwerp", "c": "Antwerp", "co": "Belgium", "r": "Europe", "ll": [51.22, 4.4], "b": 1},
+  {"k": "ghent", "c": "Ghent", "co": "Belgium", "r": "Europe", "ll": [51.05, 3.72], "s": 1},
+  {"k": "madrid", "c": "Madrid", "co": "Spain", "r": "Europe", "ll": [40.42, -3.7], "s": 2},
+  {"k": "barcelona", "c": "Barcelona", "co": "Spain", "r": "Europe", "ll": [41.39, 2.17], "s": 1, "b": 2},
+  {"k": "malaga", "c": "Málaga", "co": "Spain", "r": "Europe", "ll": [36.72, -4.42], "s": 1},
+  {"k": "ibiza", "c": "Ibiza", "co": "Spain", "r": "Europe", "ll": [38.91, 1.43], "s": 1},
+  {"k": "lisbon", "c": "Lisbon", "co": "Portugal", "r": "Europe", "ll": [38.72, -9.14], "s": 2, "b": 1},
+  {"k": "rome", "c": "Rome", "co": "Italy", "r": "Europe", "ll": [41.9, 12.5], "s": 1, "b": 1},
+  {"k": "milan", "c": "Milan", "co": "Italy", "r": "Europe", "ll": [45.46, 9.19], "s": 2},
+  {"k": "genoa", "c": "Genoa", "co": "Italy", "r": "Europe", "ll": [44.41, 8.93], "s": 1},
+  {"k": "vienna", "c": "Vienna", "co": "Austria", "r": "Europe", "ll": [48.21, 16.37], "s": 1},
+  {"k": "zurich", "c": "Zurich", "co": "Switzerland", "r": "Europe", "ll": [47.38, 8.54], "s": 1},
+  {"k": "prague", "c": "Prague", "co": "Czech Republic", "r": "Europe", "ll": [50.08, 14.44], "s": 1, "b": 3},
+  {"k": "bratislava", "c": "Bratislava", "co": "Slovakia", "r": "Europe", "ll": [48.15, 17.11], "s": 1, "b": 1},
+  {"k": "warsaw", "c": "Warsaw", "co": "Poland", "r": "Europe", "ll": [52.23, 21.01]},
+  {"k": "budapest", "c": "Budapest", "co": "Hungary", "r": "Europe", "ll": [47.5, 19.04]},
+  {"k": "sofia", "c": "Sofia", "co": "Bulgaria", "r": "Europe", "ll": [42.7, 23.32], "s": 2, "b": 1},
+  {"k": "bucharest", "c": "Bucharest", "co": "Romania", "r": "Europe", "ll": [44.43, 26.1], "s": 2},
+  {"k": "athens", "c": "Athens", "co": "Greece", "r": "Europe", "ll": [37.98, 23.73], "s": 1},
+  {"k": "split", "c": "Split", "co": "Croatia", "r": "Europe", "ll": [43.51, 16.44], "s": 1},
+  {"k": "stockholm", "c": "Stockholm", "co": "Sweden", "r": "Europe", "ll": [59.33, 18.07], "s": 1},
+  {"k": "copenhagen", "c": "Copenhagen", "co": "Denmark", "r": "Europe", "ll": [55.68, 12.57]},
+  {"k": "oslo", "c": "Oslo", "co": "Norway", "r": "Europe", "ll": [59.91, 10.75]},
+  {"k": "tallinn", "c": "Tallinn", "co": "Estonia", "r": "Europe", "ll": [59.44, 24.75], "s": 1},
+  {"k": "dubai", "c": "Dubai", "co": "UAE", "r": "Middle East", "ll": [25.2, 55.27], "s": 3, "b": 2},
+  {"k": "riyadh", "c": "Riyadh", "co": "Saudi Arabia", "r": "Middle East", "ll": [24.71, 46.68]},
+  {"k": "doha", "c": "Doha", "co": "Qatar", "r": "Middle East", "ll": [25.29, 51.53]},
+  {"k": "telaviv", "c": "Tel Aviv", "co": "Israel", "r": "Middle East", "ll": [32.09, 34.78], "s": 2},
+  {"k": "beirut", "c": "Beirut", "co": "Lebanon", "r": "Middle East", "ll": [33.89, 35.5], "s": 1},
+  {"k": "istanbul", "c": "Istanbul", "co": "Turkey", "r": "Middle East", "ll": [41.01, 28.98], "s": 2},
+  {"k": "lagos", "c": "Lagos", "co": "Nigeria", "r": "Africa", "ll": [6.52, 3.38], "s": 2, "b": 2},
+  {"k": "nairobi", "c": "Nairobi", "co": "Kenya", "r": "Africa", "ll": [-1.29, 36.82]},
+  {"k": "accra", "c": "Accra", "co": "Ghana", "r": "Africa", "ll": [5.6, -0.19]},
+  {"k": "joburg", "c": "Johannesburg", "co": "South Africa", "r": "Africa", "ll": [-26.2, 28.05], "s": 3},
+  {"k": "capetown", "c": "Cape Town", "co": "South Africa", "r": "Africa", "ll": [-33.92, 18.42]},
+  {"k": "cairo", "c": "Cairo", "co": "Egypt", "r": "Africa", "ll": [30.04, 31.24]},
+  {"k": "casablanca", "c": "Casablanca", "co": "Morocco", "r": "Africa", "ll": [33.57, -7.59]},
+  {"k": "tunis", "c": "Sousse", "co": "Tunisia", "r": "Africa", "ll": [35.83, 10.64], "s": 1},
+  {"k": "almaty", "c": "Almaty", "co": "Kazakhstan", "r": "Asia", "ll": [43.24, 76.89], "s": 1, "b": 1},
+  {"k": "mumbai", "c": "Mumbai", "co": "India", "r": "Asia", "ll": [19.08, 72.88]},
+  {"k": "delhi", "c": "New Delhi", "co": "India", "r": "Asia", "ll": [28.61, 77.21]},
+  {"k": "bangalore", "c": "Bangalore", "co": "India", "r": "Asia", "ll": [12.97, 77.59], "s": 6, "b": 1},
+  {"k": "chandigarh", "c": "Chandigarh", "co": "India", "r": "Asia", "ll": [30.73, 76.78], "s": 1},
+  {"k": "bangkok", "c": "Bangkok", "co": "Thailand", "r": "Asia", "ll": [13.76, 100.5], "s": 2, "b": 1},
+  {"k": "bali", "c": "Bali", "co": "Indonesia", "r": "Asia", "ll": [-8.65, 115.22]},
+  {"k": "jakarta", "c": "Jakarta", "co": "Indonesia", "r": "Asia", "ll": [-6.21, 106.85]},
+  {"k": "kl", "c": "Kuala Lumpur", "co": "Malaysia", "r": "Asia", "ll": [3.14, 101.69]},
+  {"k": "singapore", "c": "Singapore", "co": "Singapore", "r": "Asia", "ll": [1.35, 103.82]},
+  {"k": "manila", "c": "Manila", "co": "Philippines", "r": "Asia", "ll": [14.6, 120.98]},
+  {"k": "hk", "c": "Hong Kong", "co": "Hong Kong", "r": "Asia", "ll": [22.32, 114.17]},
+  {"k": "shanghai", "c": "Shanghai", "co": "China", "r": "Asia", "ll": [31.23, 121.47]},
+  {"k": "beijing", "c": "Beijing", "co": "China", "r": "Asia", "ll": [39.9, 116.41]},
+  {"k": "seoul", "c": "Seoul", "co": "South Korea", "r": "Asia", "ll": [37.57, 126.98], "b": 1},
+  {"k": "tokyo", "c": "Tokyo", "co": "Japan", "r": "Asia", "ll": [35.68, 139.69]},
+  {"k": "sydney", "c": "Sydney", "co": "Australia", "r": "Oceania", "ll": [-33.87, 151.21], "s": 1},
+  {"k": "melbourne", "c": "Melbourne", "co": "Australia", "r": "Oceania", "ll": [-37.81, 144.96]},
+  {"k": "brisbane", "c": "Brisbane", "co": "Australia", "r": "Oceania", "ll": [-27.47, 153.03], "s": 1},
+  {"k": "auckland", "c": "Auckland", "co": "New Zealand", "r": "Oceania", "ll": [-36.85, 174.76]}
+];
+(function(){
+  if (typeof L === "undefined") return;
+  var map = L.map("map", {scrollWheelZoom:false, worldCopyJump:true, attributionControl:true}).setView([24,10], 2);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"}).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16}).addTo(map);
+  CITIES.forEach(function(c){
+    var active = (c.s || c.b);
+    L.circleMarker(c.ll, {radius: active?5:3.5, color: active?"#A78BFA":"#4B5563", fillColor: active?"#A78BFA":"#4B5563", fillOpacity:.85, weight:1})
+      .addTo(map)
+      .bindTooltip(c.c + ", " + c.co + (c.s ? " \u00b7 " + c.s + " shoots" : ""), {className:"ctip"});
+  });
 })();
 </script>
 
