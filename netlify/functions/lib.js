@@ -9,13 +9,25 @@ const FORMS = {
   NZuMGn40: "organic", // Old organic form, until every link is swapped
 };
 
+function readHooks() {
+  let raw = (process.env.DISCORD_WEBHOOKS || "").trim();
+  if (!raw) return { error: "DISCORD_WEBHOOKS empty or not visible to functions" };
+  raw = raw.replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
+  if ((raw.startsWith("'") && raw.endsWith("'")) || (raw.startsWith('"{') && raw.endsWith('}"'))) raw = raw.slice(1, -1);
+  try { return { map: JSON.parse(raw) }; }
+  catch (e) { return { error: "DISCORD_WEBHOOKS is not valid JSON (length " + raw.length + ", starts " + raw.slice(0, 12) + ")" }; }
+}
+
 function hook(funnel, kind) {
   // DISCORD_WEBHOOKS is one JSON env var: {"artist":{"PARTIALS":"url","APPS":"url","BOOKED":"url"},"label":{...},"organic":{...}}
-  try { return JSON.parse(process.env.DISCORD_WEBHOOKS || "{}")[funnel][kind]; } catch (e) { return null; }
+  const h = readHooks();
+  if (h.error) return { reason: h.error };
+  const url = h.map && h.map[funnel] && h.map[funnel][kind];
+  return url || { reason: "no " + funnel + "." + kind + " key; top-level keys: " + Object.keys(h.map || {}).join(",") };
 }
 
 async function discord(url, content) {
-  if (!url) return { skipped: "no webhook set" };
+  if (!url || typeof url !== "string") return { skipped: (url && url.reason) || "no webhook set" };
   const body = { content: content.length > 1990 ? content.slice(0, 1987) + "..." : content, allowed_mentions: { parse: [] } };
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return { status: r.status };
