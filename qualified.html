@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Application received | Rapville</title>
+<style>
+body{margin:0;background:#0A0A0B;color:#F5F5F4;font-family:Inter,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+p{color:#A1A1AA}
+b{display:block;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+</style>
+<!-- Meta Pixel: fires SubmitApplication for qualified Typeform submits only (T2, T3, label).
+     T1 Typeform endings go straight to their calendar and never load this page. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2379414632456450');
+fbq('track', 'PageView');
+(function(){
+  var CAL = {
+    T3: 'https://api.leadconnectorhq.com/widget/booking/UqhsMJPuudX2Vz4MfOhr',
+    T2: 'https://api.leadconnectorhq.com/widget/booking/g1XV96oZdA0RI4i8bDfp',
+    LABEL: 'https://api.leadconnectorhq.com/widget/booking/4xcZzhUYMUn34ulsnERB'
+  };
+  var q = new URLSearchParams(location.search);
+  var tier = (q.get('t') || '').toUpperCase();
+  var funnel = tier === 'LABEL' ? 'label' : 'artist';
+  var dest = CAL[tier];
+  if (!dest) { location.replace('https://go.rapville.uk/pre-call'); return; }
+  fbq('track', 'SubmitApplication', {content_name: funnel + '-' + tier, content_category: funnel});
+  var out = new URLSearchParams();
+  ['name','email','phone'].forEach(function(k){ if (q.get(k)) out.set(k, q.get(k)); });
+  var url = dest + (out.toString() ? '?' + out.toString() : '');
+  setTimeout(function(){ location.replace(url); }, 900);
+})();
+</script>
+</head>
+<body>
+<div><b>Application received</b><p>Taking you to book your call...</p></div>
+</body>
+</html>
