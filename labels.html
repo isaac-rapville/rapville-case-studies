@@ -486,6 +486,13 @@ footer a:hover{text-decoration:underline}
 <script>
 // APPLY_URL: set to the live Label Ads Typeform link, buttons update automatically.
 var APPLY_URL = "https://form.typeform.com/to/hZj3Zbw6";
+// Pass ad tracking (UTMs, ad id) from the page URL into the Typeform hidden fields.
+(function(){
+  var q = new URLSearchParams(location.search), keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","ad_id","source","setter"], h = [];
+  keep.forEach(function(k){ var v = q.get(k); if (v) h.push(k + "=" + encodeURIComponent(v)); });
+  if (!q.get("source")) h.push("source=ads-label");
+  APPLY_URL += "#" + h.join("&");
+})();
 if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href = APPLY_URL; a.target = "_blank"; a.rel = "noopener"; });
 
 // VSL: custom player, no duration shown
