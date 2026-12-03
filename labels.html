@@ -211,12 +211,14 @@ footer a:hover{text-decoration:underline}
   <h1>We Fly Out, Film And Build Your Artists' Brands Until Views Become Dollars In The Bank</h1>
   <p class="sub">One accountable partner for your roster: we plan each artist's brand, fly a full crew to their city, film a month of content in one day, and turn the right viewers into a community that streams, shares, and stays.</p>
   <div class="vsl-tag"><span>The Rapville Label Method</span><span>Press Play</span></div>
-  <div class="vsl" id="vsl" style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
-    <div style="text-align:center;padding:30px">
-      <div style="font-family:var(--display);font-size:clamp(22px,3.6vw,38px);text-transform:uppercase;letter-spacing:.02em">The Label Method Film</div>
-      <p style="color:var(--muted);margin:10px 0 0;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Premiering here this week</p>
+  <div class="vsl" id="vsl">
+    <!-- TEMP: old Rapville VSL until the new Label VSL is uploaded. Swap src only. -->
+    <video id="vslVideo" playsinline preload="metadata" src="https://video.wixstatic.com/video/d027ac_c1efb4b0639b401eaa51a7d69086b491/1080p/mp4/file.mp4"></video>
+    <div class="overlay" id="vslOverlay">
+      <button class="playbtn" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <p>Press play</p>
     </div>
-  </div>
+    <div class="bar" id="vslBar"></div>
   </div>
   <div class="cta-row">
     <a class="btn apply" href="#apply">Start Your Application ↗</a>
