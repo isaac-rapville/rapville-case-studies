@@ -34,9 +34,44 @@ function hook(funnel, kind) {
 
 async function discord(url, content) {
   if (!url || typeof url !== "string") return { skipped: (url && url.reason) || "no webhook set" };
-  const body = { content: content.length > 1990 ? content.slice(0, 1987) + "..." : content, allowed_mentions: { parse: [] } };
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  return { status: r.status };
+  // Discord caps a message at 2000 characters: split long ones on line breaks.
+  const parts = []; let cur = "";
+  for (const line of content.split("\n")) {
+    const l = line.length > 1900 ? line.slice(0, 1897) + "..." : line;
+    if ((cur + "\n" + l).length > 1900) { parts.push(cur); cur = l; } else cur = cur ? cur + "\n" + l : l;
+  }
+  if (cur) parts.push(cur);
+  let status = null;
+  for (const c of parts) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: c, allowed_mentions: { parse: [] } }) });
+    status = r.status;
+  }
+  return { status, messages: parts.length };
+}
+
+const cap = (x) => String(x || "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+
+// Plain-English lead source. h = Typeform hidden fields (source, setter, utm_*, ad_id).
+function sourceLines(funnel, h) {
+  h = h || {};
+  const src = String(h.source || "").toLowerCase();
+  const isAds = h.utm_source === "meta" || src.startsWith("ads");
+  if (isAds) {
+    const f = funnel === "label" || src === "ads-label" ? "Label funnel" : "Artist funnel";
+    return [
+      `Source: ADS - ${f}`,
+      h.utm_campaign && `Campaign: ${h.utm_campaign}`,
+      h.utm_term && `Ad set: ${h.utm_term}`,
+      h.utm_content && `Ad: ${h.utm_content}`,
+      h.ad_id && `Ad ID: ${h.ad_id}`,
+      !h.utm_term && !h.utm_content && "Ad set / ad: not tracked yet",
+    ].filter(Boolean);
+  }
+  if (src === "setter" || h.setter) return [`Source: ORGANIC - Instagram DM setter: ${h.setter ? cap(h.setter) : "name missing"}`];
+  if (src === "ig-bio") return ["Source: ORGANIC - Instagram (link in bio)"];
+  if (src === "youtube") return ["Source: ORGANIC - YouTube"];
+  if (src === "website") return ["Source: ORGANIC - Website"];
+  return [`Source: ORGANIC - ${src ? cap(src) : "not tagged (old link)"}`];
 }
 
 async function ghl(path, method, body) {
@@ -52,4 +87,4 @@ async function ghl(path, method, body) {
   return { status: r.status, data };
 }
 
-module.exports = { FORMS, hook, discord, ghl, LOCATION_ID };
+module.exports = { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines };

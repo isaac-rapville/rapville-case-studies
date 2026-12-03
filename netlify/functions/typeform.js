@@ -1,5 +1,5 @@
 // Typeform webhook (completed and partial responses) -> GHL contact + note -> Discord channel.
-const { FORMS, hook, discord, ghl, LOCATION_ID } = require("./lib");
+const { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines } = require("./lib");
 
 function answerText(a) {
   switch (a.type) {
@@ -49,14 +49,7 @@ exports.handler = async (event) => {
   if (tier) tags.push(`tier-${tier.toLowerCase()}`);
   if (h.setter) tags.push(`setter-${h.setter}`);
 
-  const track = [
-    h.setter && `Setter: ${h.setter}`,
-    `Source: ${source}`,
-    h.utm_campaign && `Campaign: ${h.utm_campaign}`,
-    h.utm_term && `Ad set: ${h.utm_term}`,
-    h.utm_content && `Ad: ${h.utm_content}`,
-    h.ad_id && `Ad ID: ${h.ad_id}`,
-  ].filter(Boolean);
+  const track = sourceLines(funnel, h);
 
   const noteBody = `Typeform ${partial ? "partial" : "application"} (${funnel}) - ${status}\n${track.join("\n")}\n\n${lines.join("\n")}`;
 
@@ -82,6 +75,7 @@ exports.handler = async (event) => {
     `**Email:** ${email || "-"}`,
     ...track.map((x) => `**${x.split(": ")[0]}:** ${x.split(": ").slice(1).join(": ")}`),
     "",
+    "**Full form:**",
     ...lines,
   ].join("\n");
   const d = await discord(hook(funnel, partial ? "PARTIALS" : "APPS"), msg);
