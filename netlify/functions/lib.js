@@ -12,6 +12,7 @@ const FORMS = {
 function readHooks() {
   let raw = (process.env.DISCORD_WEBHOOKS || "").trim();
   if (!raw) return { error: "DISCORD_WEBHOOKS empty or not visible to functions" };
+  raw = raw.replace(/\s+/g, ""); // keys and webhook URLs never contain whitespace; strips line breaks from pasting
   raw = raw.replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
   if ((raw.startsWith("'") && raw.endsWith("'")) || (raw.startsWith('"{') && raw.endsWith('}"'))) raw = raw.slice(1, -1);
   try { return { map: JSON.parse(raw) }; }
