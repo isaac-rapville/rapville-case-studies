@@ -16,7 +16,11 @@ function readHooks() {
   raw = raw.replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
   if ((raw.startsWith("'") && raw.endsWith("'")) || (raw.startsWith('"{') && raw.endsWith('}"'))) raw = raw.slice(1, -1);
   try { return { map: JSON.parse(raw) }; }
-  catch (e) { return { error: "DISCORD_WEBHOOKS is not valid JSON (length " + raw.length + ", starts " + raw.slice(0, 12) + ")" }; }
+  catch (e) {
+    const m = String(e.message).match(/position (\d+)/); const pos = m ? +m[1] : -1;
+    const code = pos >= 0 ? raw.charCodeAt(pos) : -1;
+    return { error: "DISCORD_WEBHOOKS is not valid JSON (length " + raw.length + ", error at " + pos + ", char code " + code + ", prev code " + (pos > 0 ? raw.charCodeAt(pos - 1) : -1) + ")" };
+  }
 }
 
 function hook(funnel, kind) {
