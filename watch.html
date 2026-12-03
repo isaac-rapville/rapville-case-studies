@@ -166,18 +166,49 @@ footer a:hover{text-decoration:underline}
 .leaflet-tooltip.ctip{background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:8px;font-weight:600;font-size:12.5px;padding:4px 8px;box-shadow:none}
 .leaflet-tooltip.ctip:before{display:none}
 @media (max-width:760px){#map{height:360px}}
+
+/* v3 */
+.stat b.huge{font-size:64px;line-height:1}
+.teambtn{display:inline-block;margin-top:12px;border:1px solid var(--cta);color:#fff;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .15s}
+.teambtn:hover{background:var(--cta)}
+.teambtn.big{padding:14px 28px;font-size:14px}
+.gridlabel{text-align:center;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3vw,28px);margin:40px 0 18px}
+.gcard[data-case]{cursor:pointer;transition:transform .2s,border-color .2s}
+.gcard[data-case]:hover,.gcard[data-case]:focus-visible{transform:translateY(-3px);border-color:var(--cta)}
+.gcard[data-case] img{transition:transform .4s}
+.gcard[data-case]:hover img{transform:scale(1.05)}
+.gcard[data-case]::after{content:"View story ↗";position:absolute;top:10px;right:10px;background:rgba(124,58,237,.9);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;opacity:0;transition:opacity .2s}
+.gcard[data-case]:hover::after{opacity:1}
+.cm-scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:80;display:none}
+.cm-scrim.on{display:block}
+.cm{position:fixed;z-index:81;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;overflow:auto;background:var(--bg-2);border:1px solid var(--line-2);border-radius:18px;display:none}
+.cm.on{display:block}
+.cm-hero{position:relative;aspect-ratio:16/10;overflow:hidden}
+.cm-hero img{width:100%;height:100%;object-fit:cover}
+.cm-hero .gshade{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(18,18,20,1) 100%)}
+.cm-hero h3{position:absolute;left:20px;bottom:14px;font-size:34px}
+.cm-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px}
+.cm-body{padding:6px 20px 22px}
+.cm-hook{font-weight:600;margin:0 0 14px}
+.cm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.cm-stats div{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:10px}
+.cm-stats b{display:block;font-family:var(--display);font-weight:400;color:var(--acc);font-size:20px}
+.cm-stats span{font-size:12px;color:var(--muted)}
+.cm-beat h4{margin:12px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cta)}
+.cm-beat p{margin:0;color:var(--muted);font-size:14.5px}
+.cm-body .btn{margin-top:18px;width:100%;text-align:center}
+@media (max-width:760px){.stat b.huge{font-size:44px}.teambtn{font-size:10px;padding:6px 10px}}
 </style>
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="/watch.html">RAP<span>VILLE</span></a>
-  <a class="btn small apply" href="#apply">Apply Now ↗</a>
 </div></nav>
 
 <header class="hero wrap">
   <p class="eyebrow">For Artists With Incredible Music</p>
-  <h1>We Fly A Content Team To You, Build Your Artist Brand, And Turn Views Into Followers And Dollars In The Bank</h1>
+  <h1>We Build Your Artist Brand And Turn Views Into Fans And Dollars In The Bank</h1>
   <p class="sub">Watch how we plan your brand, fly a full crew to your city, film a month of content in one day, and turn the right viewers into a community that streams, shares, and stays.</p>
   <div class="vsl-tag"><span>The Rapville Method</span><span>Press Play</span></div>
   <div class="vsl" id="vsl">
@@ -196,10 +227,76 @@ footer a:hover{text-decoration:underline}
 </header>
 
 <div class="stats wrap" style="padding-left:0;padding-right:0">
-  <div class="stat"><b>Every City</b><span>Regional directors in every city &amp; state</span><small>USA · UK · Europe · India · Australia &amp; beyond</small></div>
-  <div class="stat"><b>100</b><span>Posts in one shoot</span><small>Planned, filmed, edited</small></div>
+  <div class="stat"><b>Every City</b><span>Regional directors in every city &amp; state</span><small>USA · UK · Europe · India · Australia &amp; beyond</small><a class="teambtn" href="team.html" target="_blank" rel="noopener">See Our Global Team ↗</a></div>
+  <div class="stat"><b class="huge">100</b><span>Posts in one shoot</span><small>Planned, filmed, edited</small></div>
   <div class="stat"><b>250M</b><span>Organic views last month</span><small>Zero ad spend</small></div>
 </div>
+
+<section id="who"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Who We Work With · A-List First</p>
+    <h2>We Work With The Best Of The Best.</h2>
+    <p class="sub">Tap any artist to see the story behind the numbers.</p>
+  </div>
+  <div class="biggrid">
+<div class="gcard bigcard" data-case="michael-bibi" role="button" tabindex="0" aria-label="Open michael bibi case study"><img src="images/michael-bibi.jpg" alt="Michael Bibi" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">3,400</span><strong>Michael Bibi</strong><small>Release plus ticket launch: an 800-capacity venue sold out.</small></div></div>
+<div class="gcard bigcard" data-case="russ" role="button" tabindex="0" aria-label="Open russ case study"><img src="images/russ.jpg" alt="Russ" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><strong>Russ</strong><small>We organised and filmed his London listening party.</small></div></div>
+<div class="gcard bigcard" data-case="jason-derulo" role="button" tabindex="0" aria-label="Open jason derulo case study"><img src="images/jason-derulo.jpg" alt="Jason Derulo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">11M</span><strong>Jason Derulo</strong><small>11M views on a single reel.</small></div></div>
+<div class="gcard bigcard" data-case="g-eazy" role="button" tabindex="0" aria-label="Open g eazy case study"><img src="images/g-eazy.jpg" alt="G-Eazy" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><strong>G-Eazy</strong><small>Viral formats, made tasteful.</small></div></div>
+<div class="gcard bigcard" data-case="eric-bellinger" role="button" tabindex="0" aria-label="Open eric bellinger case study"><img src="images/eric-bellinger.jpg" alt="Eric Bellinger" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24M</span><strong>Eric Bellinger</strong><small>A dormant 1.1M following, reactivated. Our longest-standing client.</small></div></div>
+<div class="gcard bigcard" data-case="hit-boy" role="button" tabindex="0" aria-label="Open hit boy case study"><img src="images/hit-boy.jpg" alt="Hit-Boy" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><strong>Hit-Boy</strong><small>A full shoot day of short-form content for Drake's producer.</small></div></div>
+<div class="gcard bigcard" data-case="arrdee" role="button" tabindex="0" aria-label="Open arrdee case study"><img src="images/arrdee.jpg" alt="ArrDee" loading="lazy" style="object-position:48% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.5M</span><strong>ArrDee</strong><small>We are ArrDee's content team.</small></div></div>
+<div class="gcard bigcard" data-case="fetty-wap" role="button" tabindex="0" aria-label="Open fetty wap case study"><img src="images/fetty-wap.jpg" alt="Fetty Wap" loading="lazy" style="object-position:55% 30%"><div class="gshade"></div><div class="gtxt"><strong>Fetty Wap</strong><small>Cinematic reels that carry the feeling of the song.</small></div></div>
+<div class="gcard bigcard" data-case="d-smoke" role="button" tabindex="0" aria-label="Open d smoke case study"><img src="images/d-smoke.jpg" alt="D Smoke" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><strong>D Smoke</strong><small>A rebrand built around who the song is for.</small></div></div>
+<div class="gcard bigcard" data-case="poo-bear" role="button" tabindex="0" aria-label="Open poo bear case study"><img src="images/poo-bear.jpg" alt="Poo Bear" loading="lazy" style="object-position:50% 28%"><div class="gshade"></div><div class="gtxt"><strong>Poo Bear</strong><small>Five reels, every one over half a million views.</small></div></div>
+  </div>
+  <p class="gridlabel">Artists We Took From Stuck To Breaking Out</p>
+  <div class="casegrid">
+<div class="gcard" data-case="demxntia" role="button" tabindex="0" aria-label="Open demxntia case study"><img src="images/demxntia.jpg" alt="Demxntia" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24K → 180K</span><strong>Demxntia</strong><small>24K to 180K followers in one month. Now selling out tour dates.</small></div></div>
+<div class="gcard" data-case="citizen" role="button" tabindex="0" aria-label="Open citizen case study"><img src="images/citizen.jpg" alt="Citizen" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">0 → 1M</span><strong>Citizen</strong><small>Zero to 1M followers in 12 months. The pioneer of the transition format.</small></div></div>
+<div class="gcard" data-case="khoslaraghu" role="button" tabindex="0" aria-label="Open khoslaraghu case study"><img src="images/khoslaraghu.jpg" alt="KhoslaRaghu" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">964K</span><strong>KhoslaRaghu</strong><small>Same music, new packaging. Now close to a million monthly listeners.</small></div></div>
+<div class="gcard" data-case="adri" role="button" tabindex="0" aria-label="Open adri case study"><img src="images/adri.jpg" alt="Adri" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500 → 100K+</span><strong>Adri</strong><small>500 monthly listeners to 100K+. Now doing music full time.</small></div></div>
+<div class="gcard" data-case="gary-grey" role="button" tabindex="0" aria-label="Open gary grey case study"><img src="images/gary-grey.jpg" alt="Gary Grey" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">15M</span><strong>Gary Grey</strong><small>Fell off after an algorithm change. 15M views in 30 days.</small></div></div>
+<div class="gcard" data-case="rb-singh" role="button" tabindex="0" aria-label="Open rb singh case study"><img src="images/rb-singh.jpg" alt="RB Singh" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">30K → 130K</span><strong>RB Singh</strong><small>Stopped paying for ads. Monthly listeners 30K to 130K.</small></div></div>
+<div class="gcard" data-case="gianni-blue" role="button" tabindex="0" aria-label="Open gianni blue case study"><img src="images/gianni-blue.jpg" alt="Gianni Blue" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10-30K → 500K+</span><strong>Gianni Blue</strong><small>From 10-30K views a video to half a million on average.</small></div></div>
+<div class="gcard" data-case="jayo" role="button" tabindex="0" aria-label="Open jayo case study"><img src="images/jayo.jpg" alt="Jayo" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">700K</span><strong>Jayo</strong><small>700K monthly listeners. His editor is our editor.</small></div></div>
+<div class="gcard" data-case="la-gigi" role="button" tabindex="0" aria-label="Open la gigi case study"><img src="images/la-gigi.jpg" alt="La Gigi" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>La Gigi</strong><small>One tweak away from blowing up. Now half a million monthly listeners.</small></div></div>
+<div class="gcard" data-case="kamille" role="button" tabindex="0" aria-label="Open kamille case study"><img src="images/kamille.jpg" alt="Kamille" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>Kamille</strong><small>Alt-pop with a run of viral TikToks. Half a million monthly listeners.</small></div></div>
+<div class="gcard" data-case="lavez" role="button" tabindex="0" aria-label="Open lavez case study"><img src="images/lavez.jpg" alt="Lavez" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">84K</span><strong>Lavez</strong><small>Micro-niche targeting for Australian car culture.</small></div></div>
+<div class="gcard" data-case="arjuna-harjai" role="button" tabindex="0" aria-label="Open arjuna harjai case study"><img src="images/arjuna-harjai.jpg" alt="Arjuna Harjai" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.8M</span><strong>Arjuna Harjai</strong><small>2M followers, 5K views. Switched back on.</small></div></div>
+<div class="gcard" data-case="justin-jesso" role="button" tabindex="0" aria-label="Open justin jesso case study"><img src="images/justin-jesso.jpg" alt="Justin Jesso" loading="lazy" style="object-position:48% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">17M</span><strong>Justin Jesso</strong><small>17M views in 72 hours.</small></div></div>
+<div class="gcard" data-case="david-lohlein" role="button" tabindex="0" aria-label="Open david lohlein case study"><img src="images/david-lohlein.jpg" alt="David Löhlein" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>David Löhlein</strong><small>500K views and on track for 100K followers after 2 weeks.</small></div></div>
+<div class="gcard" data-case="decarlo" role="button" tabindex="0" aria-label="Open decarlo case study"><img src="images/decarlo.jpg" alt="DeCarlo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M</span><strong>DeCarlo</strong><small>Hit songwriter for global stars, launching his own artist brand.</small></div></div>
+<div class="gcard" data-case="desiree" role="button" tabindex="0" aria-label="Open desiree case study"><img src="images/desiree.jpg" alt="Desiree" loading="lazy" style="object-position:52% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M+</span><strong>Desiree</strong><small>4M+ views in her first month. 10K streams overnight.</small></div></div>
+<div class="gcard" data-case="donna-dafi" role="button" tabindex="0" aria-label="Open donna dafi case study"><img src="images/donna-dafi.jpg" alt="Donna Dafi" loading="lazy" style="object-position:42% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">207K</span><strong>Donna Dafi</strong><small>World building with tasteful, cinematic content.</small></div></div>
+<div class="gcard" data-case="paul-brady" role="button" tabindex="0" aria-label="Open paul brady case study"><img src="images/paul-brady.jpg" alt="Paul Brady" loading="lazy" style="object-position:52% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.2M</span><strong>Paul Brady</strong><small>Irish rapper. Content turned around by testing.</small></div></div>
+<div class="gcard" data-case="slaw" role="button" tabindex="0" aria-label="Open slaw case study"><img src="images/slaw.jpg" alt="Slaw" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M</span><strong>Slaw</strong><small>Our first ever success story.</small></div></div>
+<div class="gcard" data-case="april-kae" role="button" tabindex="0" aria-label="Open april kae case study"><img src="images/april-kae.jpg" alt="April Kae" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">910K</span><strong>April Kae</strong><small>Female rock artist. Millions of views with our strategy.</small></div></div>
+<div class="gcard" data-case="sara-dastjani" role="button" tabindex="0" aria-label="Open sara dastjani case study"><img src="images/sara-dastjani.jpg" alt="Sara Dastjani" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">707K</span><strong>Sara Dastjani</strong><small>Millions of views across TikTok and Instagram.</small></div></div>
+<div class="gcard" data-case="bianca-taylor" role="button" tabindex="0" aria-label="Open bianca taylor case study"><img src="images/bianca-taylor.jpg" alt="Bianca Taylor" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">21M</span><strong>Bianca Taylor</strong><small>Debut single, no music audience. 21M views in 30 days.</small></div></div>
+<div class="gcard" data-case="lorenz-simonetti" role="button" tabindex="0" aria-label="Open lorenz simonetti case study"><img src="images/lorenz-simonetti.jpg" alt="Lorenz Simonetti" loading="lazy" style="object-position:40% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">143K</span><strong>Lorenz Simonetti</strong><small>From influencer content to music that converts.</small></div></div>
+<div class="gcard" data-case="aiden-laurent" role="button" tabindex="0" aria-label="Open aiden laurent case study"><img src="images/aiden-laurent.jpg" alt="Aiden Laurent" loading="lazy" style="object-position:55% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.7M</span><strong>Aiden Laurent</strong><small>Korean pop-rock. Genre doesn't matter.</small></div></div>
+<div class="gcard" data-case="dj-miah" role="button" tabindex="0" aria-label="Open dj miah case study"><img src="images/dj-miah.jpg" alt="DJ Miah" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10.6M</span><strong>DJ Miah</strong><small>Creative DJ strategies: flashmob content.</small></div></div>
+<div class="gcard" data-case="richie-cypunk" role="button" tabindex="0" aria-label="Open richie cypunk case study"><img src="images/richie-cypunk.jpg" alt="Richie (Cypunk)" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M+</span><strong>Richie (Cypunk)</strong><small>Zero followers to multiple viral videos in a month.</small></div></div>
+<div class="gcard" data-case="laura" role="button" tabindex="0" aria-label="Open laura case study"><img src="images/laura.jpg" alt="Laura" loading="lazy" style="object-position:35% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">130,000</span><strong>Laura</strong><small>One strategy. 130K views against her normal 300.</small></div></div>
+
+  </div>
+  <p class="fit-note" style="margin-top:18px">Full breakdowns on every artist available on your call.</p>
+  <div class="mid-cta"><a class="btn apply" href="#apply">Start Your Application ↗</a></div>
+</div></section>
+
+<section id="network"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The Network</p>
+    <h2>Regional Directors In Every City.</h2>
+    <p class="sub">Regional directors and crews on the ground worldwide. Wherever you are, we come to you. Drag and zoom to explore.</p>
+  </div>
+  <div class="mapbox2">
+    <div id="map" role="application" aria-label="Map of Rapville videographer cities"></div>
+    <div class="maplegend"><span><i class="l1"></i>Regional director on the ground</span></div>
+  </div>
+  <div class="mid-cta"><a class="teambtn big" href="team.html" target="_blank" rel="noopener">See Our Global Team ↗</a><br><br><a class="btn apply" href="#apply">Start Your Application ↗</a></div>
+</div></section>
 
 <section id="cases"><div class="wrap">
   <div class="sec-head">
@@ -292,53 +389,7 @@ footer a:hover{text-decoration:underline}
     <div class="clip"><div class="tag"><span>Actual client video</span><span>@lavez27</span></div><video muted loop playsinline preload="none" src="https://go.rapville.uk/client-videos/lavez.mp4"></video></div>
   </div>
 
-  <div class="sec-head" style="margin-top:64px">
-    <p class="eyebrow">Who We Work With</p>
-    <h2>Every Artist On The System.</h2>
-  </div>
-  <div class="biggrid">
-<div class="gcard bigcard"><img src="images/michael-bibi.jpg" alt="Michael Bibi" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">3,400</span><strong>Michael Bibi</strong><small>Release plus ticket launch: an 800-capacity venue sold out.</small></div></div>
-<div class="gcard bigcard"><img src="images/russ.jpg" alt="Russ" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><strong>Russ</strong><small>We organised and filmed his London listening party.</small></div></div>
-<div class="gcard bigcard"><img src="images/jason-derulo.jpg" alt="Jason Derulo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">11M</span><strong>Jason Derulo</strong><small>11M views on a single reel.</small></div></div>
-<div class="gcard bigcard"><img src="images/g-eazy.jpg" alt="G-Eazy" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><strong>G-Eazy</strong><small>Viral formats, made tasteful.</small></div></div>
-<div class="gcard bigcard"><img src="images/eric-bellinger.jpg" alt="Eric Bellinger" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24M</span><strong>Eric Bellinger</strong><small>A dormant 1.1M following, reactivated. Our longest-standing client.</small></div></div>
-<div class="gcard bigcard"><img src="images/hit-boy.jpg" alt="Hit-Boy" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><strong>Hit-Boy</strong><small>A full shoot day of short-form content for Drake's producer.</small></div></div>
-<div class="gcard bigcard"><img src="images/arrdee.jpg" alt="ArrDee" loading="lazy" style="object-position:48% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.5M</span><strong>ArrDee</strong><small>We are ArrDee's content team.</small></div></div>
-<div class="gcard bigcard"><img src="images/fetty-wap.jpg" alt="Fetty Wap" loading="lazy" style="object-position:55% 30%"><div class="gshade"></div><div class="gtxt"><strong>Fetty Wap</strong><small>Cinematic reels that carry the feeling of the song.</small></div></div>
-<div class="gcard bigcard"><img src="images/d-smoke.jpg" alt="D Smoke" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><strong>D Smoke</strong><small>A rebrand built around who the song is for.</small></div></div>
-<div class="gcard bigcard"><img src="images/poo-bear.jpg" alt="Poo Bear" loading="lazy" style="object-position:50% 28%"><div class="gshade"></div><div class="gtxt"><strong>Poo Bear</strong><small>Five reels, every one over half a million views.</small></div></div>
-  </div>
-  <div class="casegrid">
-<div class="gcard"><img src="images/demxntia.jpg" alt="Demxntia" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">24K → 180K</span><strong>Demxntia</strong><small>24K to 180K followers in one month. Now selling out tour dates.</small></div></div>
-<div class="gcard"><img src="images/citizen.jpg" alt="Citizen" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">0 → 1M</span><strong>Citizen</strong><small>Zero to 1M followers in 12 months. The pioneer of the transition format.</small></div></div>
-<div class="gcard"><img src="images/khoslaraghu.jpg" alt="KhoslaRaghu" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">964K</span><strong>KhoslaRaghu</strong><small>Same music, new packaging. Now close to a million monthly listeners.</small></div></div>
-<div class="gcard"><img src="images/adri.jpg" alt="Adri" loading="lazy" style="object-position:40% 45%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500 → 100K+</span><strong>Adri</strong><small>500 monthly listeners to 100K+. Now doing music full time.</small></div></div>
-<div class="gcard"><img src="images/gary-grey.jpg" alt="Gary Grey" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">15M</span><strong>Gary Grey</strong><small>Fell off after an algorithm change. 15M views in 30 days.</small></div></div>
-<div class="gcard"><img src="images/rb-singh.jpg" alt="RB Singh" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">30K → 130K</span><strong>RB Singh</strong><small>Stopped paying for ads. Monthly listeners 30K to 130K.</small></div></div>
-<div class="gcard"><img src="images/gianni-blue.jpg" alt="Gianni Blue" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10-30K \u2192 500K+</span><strong>Gianni Blue</strong><small>From 10-30K views a video to half a million on average.</small></div></div>
-<div class="gcard"><img src="images/jayo.jpg" alt="Jayo" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">700K</span><strong>Jayo</strong><small>700K monthly listeners. His editor is our editor.</small></div></div>
-<div class="gcard"><img src="images/la-gigi.jpg" alt="La Gigi" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>La Gigi</strong><small>One tweak away from blowing up. Now half a million monthly listeners.</small></div></div>
-<div class="gcard"><img src="images/kamille.jpg" alt="Kamille" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>Kamille</strong><small>Alt-pop with a run of viral TikToks. Half a million monthly listeners.</small></div></div>
-<div class="gcard"><img src="images/lavez.jpg" alt="Lavez" loading="lazy" style="object-position:50% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">84K</span><strong>Lavez</strong><small>Micro-niche targeting for Australian car culture.</small></div></div>
-<div class="gcard"><img src="images/arjuna-harjai.jpg" alt="Arjuna Harjai" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.8M</span><strong>Arjuna Harjai</strong><small>2M followers, 5K views. Switched back on.</small></div></div>
-<div class="gcard"><img src="images/justin-jesso.jpg" alt="Justin Jesso" loading="lazy" style="object-position:48% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">17M</span><strong>Justin Jesso</strong><small>17M views in 72 hours.</small></div></div>
-<div class="gcard"><img src="images/david-lohlein.jpg" alt="David Löhlein" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">500K</span><strong>David Löhlein</strong><small>500K views and on track for 100K followers after 2 weeks.</small></div></div>
-<div class="gcard"><img src="images/decarlo.jpg" alt="DeCarlo" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M</span><strong>DeCarlo</strong><small>Hit songwriter for global stars, launching his own artist brand.</small></div></div>
-<div class="gcard"><img src="images/desiree.jpg" alt="Desiree" loading="lazy" style="object-position:52% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4M+</span><strong>Desiree</strong><small>4M+ views in her first month. 10K streams overnight.</small></div></div>
-<div class="gcard"><img src="images/donna-dafi.jpg" alt="Donna Dafi" loading="lazy" style="object-position:42% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">207K</span><strong>Donna Dafi</strong><small>World building with tasteful, cinematic content.</small></div></div>
-<div class="gcard"><img src="images/paul-brady.jpg" alt="Paul Brady" loading="lazy" style="object-position:52% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">1.2M</span><strong>Paul Brady</strong><small>Irish rapper. Content turned around by testing.</small></div></div>
-<div class="gcard"><img src="images/slaw.jpg" alt="Slaw" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M</span><strong>Slaw</strong><small>Our first ever success story.</small></div></div>
-<div class="gcard"><img src="images/april-kae.jpg" alt="April Kae" loading="lazy" style="object-position:45% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">910K</span><strong>April Kae</strong><small>Female rock artist. Millions of views with our strategy.</small></div></div>
-<div class="gcard"><img src="images/sara-dastjani.jpg" alt="Sara Dastjani" loading="lazy" style="object-position:50% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">707K</span><strong>Sara Dastjani</strong><small>Millions of views across TikTok and Instagram.</small></div></div>
-<div class="gcard"><img src="images/bianca-taylor.jpg" alt="Bianca Taylor" loading="lazy" style="object-position:45% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">21M</span><strong>Bianca Taylor</strong><small>Debut single, no music audience. 21M views in 30 days.</small></div></div>
-<div class="gcard"><img src="images/lorenz-simonetti.jpg" alt="Lorenz Simonetti" loading="lazy" style="object-position:40% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">143K</span><strong>Lorenz Simonetti</strong><small>From influencer content to music that converts.</small></div></div>
-<div class="gcard"><img src="images/aiden-laurent.jpg" alt="Aiden Laurent" loading="lazy" style="object-position:55% 40%"><div class="gshade"></div><div class="gtxt"><span class="gstat">4.7M</span><strong>Aiden Laurent</strong><small>Korean pop-rock. Genre doesn't matter.</small></div></div>
-<div class="gcard"><img src="images/dj-miah.jpg" alt="DJ Miah" loading="lazy" style="object-position:50% 35%"><div class="gshade"></div><div class="gtxt"><span class="gstat">10.6M</span><strong>DJ Miah</strong><small>Creative DJ strategies: flashmob content.</small></div></div>
-<div class="gcard"><img src="images/richie-cypunk.jpg" alt="Richie (Cypunk)" loading="lazy" style="object-position:50% 50%"><div class="gshade"></div><div class="gtxt"><span class="gstat">2M+</span><strong>Richie (Cypunk)</strong><small>Zero followers to multiple viral videos in a month.</small></div></div>
-<div class="gcard"><img src="images/laura.jpg" alt="Laura" loading="lazy" style="object-position:35% 30%"><div class="gshade"></div><div class="gtxt"><span class="gstat">130,000</span><strong>Laura</strong><small>One strategy. 130K views against her normal 300.</small></div></div>
-
-  </div>
-  <p class="fit-note" style="margin-top:18px">Full breakdowns on every artist available on your call.</p>
+  <div class="mid-cta"><a class="btn apply" href="#apply">Start Your Application ↗</a></div>
 </div></section>
 
 <section id="system" style="background:var(--bg-2)"><div class="wrap">
@@ -365,19 +416,10 @@ footer a:hover{text-decoration:underline}
     </ul>
     <p class="note">This is not a course. We do it for you, and you learn from it.</p>
   </div>
+  <div class="mid-cta"><a class="btn apply" href="#apply">Start Your Application ↗</a></div>
 </div></section>
 
-<section id="network"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">The Network</p>
-    <h2>Regional Directors In Every City.</h2>
-    <p class="sub">Regional directors and crews on the ground worldwide. Wherever you are, we come to you. Drag and zoom.</p>
-  </div>
-  <div class="mapbox2">
-    <div id="map" role="application" aria-label="Map of Rapville videographer cities"></div>
-    <div class="maplegend"><span><i class="l1"></i>Shot here or crew on our books</span><span><i class="l2"></i>We fly our team in</span></div>
-  </div>
-</div></section>
+
 
 
 <section id="fit"><div class="wrap">
@@ -400,6 +442,7 @@ footer a:hover{text-decoration:underline}
     </ul></div>
   </div>
   <p class="fit-note">We build fanbases, not vanity numbers. The goal is a community that carries your music forward.</p>
+  <div class="mid-cta"><a class="btn apply" href="#apply">Start Your Application ↗</a></div>
 </div></section>
 
 <section id="faq-sec" style="background:var(--bg-2)"><div class="wrap">
@@ -472,6 +515,34 @@ if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href 
 </script>
 
 
+<div class="cm-scrim" id="cmScrim"></div>
+<div class="cm" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="cm-hero"><img id="cmImg" alt=""><div class="gshade"></div><h3 id="cmTitle"></h3><button class="cm-x" id="cmX" aria-label="Close">×</button></div>
+  <div class="cm-body" id="cmBody"></div>
+</div>
+<script>
+var CASEDATA = {"demxntia": {"n": "Demxntia", "h": "24K to 180K followers in one month. Now selling out tour dates.", "s": [{"v": "24K → 180K", "l": "followers in one month"}, {"v": "700K", "l": "Spotify monthly listeners now"}, {"v": "1,000", "l": "tickets sold on his China tour"}, {"v": "200", "l": "videos posted a month"}], "b": "Stuck for months. Loyal fans, zero growth. His old strategy boxed him into one audience: he could only reach Malaysian listeners.", "d": "We pushed his music to a western and North American audience and flooded the feed: 200 videos a month across Instagram and TikTok. 94% of the views came from people who did not follow him yet.", "r": "24K to 180K followers in one month. 500K streams in the first month alone, and he now sits at 700K monthly listeners on Spotify. He sold 1,000 tickets on his China tour.", "cal": ""}, "citizen": {"n": "Citizen", "h": "Zero to 1M followers in 12 months. The pioneer of the transition format.", "s": [{"v": "0 → 1M", "l": "followers in 12 months"}, {"v": "52M+", "l": "streams from content alone, no ads"}, {"v": "$50K-150K", "l": "estimated earnings a month"}, {"v": "150M", "l": "views on one video"}], "b": "Started from zero.", "d": "Scotty, part of our LA production team, shot all of his videos and runs creative direction, filming, editing and strategy end to end. The 150M video used the viral strategy we call the Snapchat method.", "r": "Zero to 1 million followers in 12 months and 52M+ streams from content alone, with no ad spend. One video did 150M views on Instagram and kicked off a trend of 26,000 reels using the song.", "cal": ""}, "khoslaraghu": {"n": "KhoslaRaghu", "h": "Same music, new packaging. Now close to a million monthly listeners.", "s": [{"v": "964K", "l": "Spotify monthly listeners"}, {"v": "90K → 167K", "l": "Instagram followers since joining"}, {"v": "60M", "l": "views in the first two months"}, {"v": "2.86M", "l": "streams on 'Mile Jo Sukoon', growing 70K a day"}], "b": "90K followers, with posts landing between 20K and 100K views each.", "d": "We kept the same songs and repackaged them with our content formats.", "r": "Nearly 10M views across the first three posts and 60M in the first two months. Comment sections full of fans: buzz, not just views. 'Mile Jo Sukoon' passed 2.86M streams. Followers went from 90K to 167K, and they are now at 964K monthly listeners.", "cal": ""}, "adri": {"n": "Adri", "h": "500 monthly listeners to 100K+. Now doing music full time.", "s": [{"v": "500 → 100K+", "l": "monthly listeners"}, {"v": "1M", "l": "views in his first week on the strategy"}, {"v": "1M+", "l": "streams on his recent EP"}], "b": "500 monthly listeners.", "d": "He used the strategy, got 1M views in the first week, then kept repeating what worked.", "r": "His recent EP is past 1M streams and we have generated millions of streams together in the last year. He is selling beats, doing shows and doing music full time.", "cal": ""}, "gary-grey": {"n": "Gary Grey", "h": "Fell off after an algorithm change. 15M views in 30 days.", "s": [{"v": "15M", "l": "views in 30 days"}, {"v": "10.7M", "l": "views on one video"}, {"v": "20K-50K", "l": "views a video before"}, {"v": "1.4M", "l": "followers he had already built"}], "b": "A creator who had built 1.4M followers, then fell off after algorithm changes. Out of work, with videos landing 20K to 50K views.", "d": "We took the strategy that grew Citizen and tailored it to Gary's brand and his song 'Ocean': a fake-beach 'setup vs the shot' hook that got people arguing in the comments, then a breakup-style storyline that fit the music. When a format won, we ran it again in new locations, and reposted early videos once he had traction.", "r": "15M views in 30 days. One video did 10.7M and another 700K, and his first video, which got 2K views at launch, reached 166K when we reposted it.", "cal": ""}, "rb-singh": {"n": "RB Singh", "h": "Stopped paying for ads. Monthly listeners 30K to 130K.", "s": [{"v": "30K → 130K", "l": "monthly listeners"}, {"v": "700K", "l": "views and 62K likes on one reel"}, {"v": "130K", "l": "views and 6,500 likes on another"}], "b": "A Punjabi artist spending around $3,000 a month on paid ads. The ads made views, but the traffic was poorly targeted and did not turn into listeners.", "d": "He went all in on organic. We tested a series of structured viral concepts, then doubled down on what performed best.", "r": "Monthly listeners went from 30K to 130K. Millions of views and hundreds of thousands of streams in the first 60 days, without more ad spend.", "cal": ""}, "gianni-blue": {"n": "Gianni Blue", "h": "From 10-30K views a video to half a million on average.", "s": [{"v": "10-30K → 500K+", "l": "average views per video"}, {"v": "621K", "l": "views on the top reel"}, {"v": "4", "l": "reels in a row over 569K views"}], "b": "His videos were averaging 10 to 30K views each.", "d": "Rapville built and executed his content plan, shot alongside Poo Bear.", "r": "The campaign videos now average around half a million views: 621K, 580K, 573K and 569K on the latest four.", "cal": ""}, "jayo": {"n": "Jayo", "h": "700K monthly listeners. His editor is our editor.", "s": [{"v": "700K", "l": "Spotify monthly listeners"}, {"v": "15.6M", "l": "views on one video"}, {"v": "15M", "l": "streams on 'Worst Case Scenario'"}, {"v": "1.1M", "l": "views on another"}], "b": "", "d": "One of our most successful social media artists. His editor is our editor, and we bring the same quality to every client.", "r": "", "cal": ""}, "la-gigi": {"n": "La Gigi", "h": "One tweak away from blowing up. Now half a million monthly listeners.", "s": [{"v": "500K", "l": "Spotify monthly listeners"}, {"v": "1M · 5.5M · 6M", "l": "views on her first three videos with us"}, {"v": "200K", "l": "her average views before"}], "b": "Already had some algorithm pull, averaging about 200K views.", "d": "We came in and changed the content straight away.", "r": "1M views on the first video with us, 5.5M on the second, 6M on the third.", "cal": ""}, "kamille": {"n": "Kamille", "h": "Alt-pop with a run of viral TikToks. Half a million monthly listeners.", "s": [{"v": "500K", "l": "Spotify monthly listeners"}, {"v": "404K", "l": "Instagram followers"}, {"v": "612K", "l": "views on one video"}], "b": "", "d": "", "r": "", "cal": ""}, "lavez": {"n": "Lavez", "h": "Micro-niche targeting for Australian car culture.", "s": [{"v": "84K", "l": "Spotify monthly listeners"}, {"v": "150K+", "l": "streams on 'Cop Car'"}, {"v": "100K+", "l": "YouTube views"}], "b": "", "d": "Visuals and on-screen text made for a cult car fanbase in Australia. Going viral was easier, and turning views into streams was easier, because we reached the right people.", "r": "150K streams and 100K YouTube views from going viral on TikTok and Instagram.", "cal": ""}, "arjuna-harjai": {"n": "Arjuna Harjai", "h": "2M followers, 5K views. Switched back on.", "s": [{"v": "4.8M", "l": "views on the first post, 960x his average"}, {"v": "137K", "l": "streams in a month, growing 2K+ a day"}, {"v": "1.1M", "l": "views on the tequila slap hook"}, {"v": "768K", "l": "views on the breakup song hook"}], "b": "2M followers, but averaging 5K views. He came up when followers watched everything. Now every post starts from zero, and he never adapted.", "d": "'Chitty' is a love song, the most crowded lane in music, so it needed an angle nobody else had: his wife. We swapped lo-fi phone videos for cinematic storylines with her as the love interest. Everyday UK locations, a red shirt in every video, Bollywood touches for his Indian audience worldwide. Then world building: same emotions, same characters, same look, so people recognise him and come back.", "r": "The first post did 4.8M views. 137K streams in a month and growing 2K+ a day, two months in. We filmed all of it.", "cal": ""}, "justin-jesso": {"n": "Justin Jesso", "h": "17M views in 72 hours.", "s": [{"v": "17M", "l": "views in 72 hours"}], "b": "Ideas were strong, consistency was locked in and operations were smooth, but early posts did not break through.", "d": "We kept testing instead of stopping. Gary on our LA team cracked the execution.", "r": "17M views in 72 hours.", "cal": ""}, "david-lohlein": {"n": "David Löhlein", "h": "500K views and on track for 100K followers after 2 weeks.", "s": [{"v": "500K", "l": "views"}, {"v": "100K", "l": "followers on track, after 2 weeks"}], "b": "", "d": "", "r": "500K views and on track for 100K followers two weeks in.", "cal": ""}, "decarlo": {"n": "DeCarlo", "h": "Hit songwriter for global stars, launching his own artist brand.", "s": [{"v": "4M", "l": "views in his first week of posting"}, {"v": "1.9M", "l": "views on one week-one video"}, {"v": "25K", "l": "average views before"}], "b": "A hit songwriter for global stars, averaging around 25K views a video.", "d": "Full creative direction, filming and editing, across several viral formats: BTS vs the shot, the clone effect and the zoom hook. No ads.", "r": "Multiple 1M+ videos in the first 7 days and 4M views in the first week.", "cal": ""}, "desiree": {"n": "Desiree", "h": "4M+ views in her first month. 10K streams overnight.", "s": [{"v": "4M+", "l": "views in her first month"}, {"v": "3.4M", "l": "views on the first post with the new song"}, {"v": "10K", "l": "streams overnight from one video"}], "b": "", "d": "Song testing. We posted the whole month with one song, then switched.", "r": "The first post with the new song did 3.4M views and 10K streams overnight.", "cal": ""}, "donna-dafi": {"n": "Donna Dafi", "h": "World building with tasteful, cinematic content.", "s": [{"v": "207K", "l": "Instagram followers"}, {"v": "35K", "l": "Spotify monthly listeners"}], "b": "", "d": "She is not chasing virality right now. We are building her world with cinematic content, with viral-ready videos in the bank.", "r": "", "cal": ""}, "paul-brady": {"n": "Paul Brady", "h": "Irish rapper. Content turned around by testing.", "s": [{"v": "1.2M", "l": "views on the water-spray silhouette BTS"}, {"v": "350K", "l": "views on the Guinness pour hook"}, {"v": "160K", "l": "views on the slow-motion hook"}], "b": "One-dimensional videos: phone on a stand, a freestyle, post.", "d": "Visuals that matched his lyrics, tested one hook at a time. The movement hook was the first sign of life at 30K, then the Snapchat hook, then a 1.2M breakthrough. We doubled down with variations and filmed all of it on location in Ireland.", "r": "A 1.2M-view breakthrough, then variations at 350K, 160K and 99K.", "cal": ""}, "slaw": {"n": "Slaw", "h": "Our first ever success story.", "s": [{"v": "2M", "l": "streams"}, {"v": "#1", "l": "trending sound in Asia at the time"}], "b": "", "d": "We sampled the trending sound 'stay high'.", "r": "2M streams and the number one trending sound in Asia at the time.", "cal": ""}, "april-kae": {"n": "April Kae", "h": "Female rock artist. Millions of views with our strategy.", "s": [{"v": "910K", "l": "Instagram followers"}], "b": "", "d": "", "r": "", "cal": ""}, "sara-dastjani": {"n": "Sara Dastjani", "h": "Millions of views across TikTok and Instagram.", "s": [{"v": "707K", "l": "Instagram followers"}], "b": "", "d": "Strategy and execution on high-quality reels that scaled her following.", "r": "Millions of views across TikTok and Instagram. She has since moved to more personality-led content to connect with the fans she built.", "cal": ""}, "bianca-taylor": {"n": "Bianca Taylor", "h": "Debut single, no music audience. 21M views in 30 days.", "s": [{"v": "21M", "l": "views from her first 30 posts"}, {"v": "17.5M", "l": "views on one TV-transition reel, 400x+ her baseline"}, {"v": "2.4M", "l": "views on the spinning-chair transition"}, {"v": "20-40K", "l": "her baseline views before, on fitness and lifestyle content"}], "b": "Never released music. No music audience, no label. She pulled 20-40K views on fitness, lifestyle and dance content, then dropped her debut single 'Renaissance' and her followers were confused. They did not know her as a singer.", "d": "The song is about rebirth and a new chapter, a summer pop record, so the content had to feel like that: sunny locations, loud colours, girl-boss energy, her dance background for real performance. We shot half the month in LA, waited for the data, then shot the rest. We binned what missed and spun the winners into new ideas.", "r": "21M views from her first 30 posts, 30 days into a brand-new music career. One TV transition did 17.5M.", "cal": ""}, "lorenz-simonetti": {"n": "Lorenz Simonetti", "h": "From influencer content to music that converts.", "s": [{"v": "143K", "l": "Instagram followers"}, {"v": "400K+", "l": "views on the DIY car-mount hook"}, {"v": "+1K/day", "l": "streams after 2 weeks"}], "b": "Influencer-style content that was not selling his music.", "d": "New formats built around the song, plus a conversion step: a ManyChat automation where fans comment 'ARIA' to get the song link.", "r": "Going viral, and it converts. The song reached 1K streams a day after two weeks.", "cal": ""}, "aiden-laurent": {"n": "Aiden Laurent", "h": "Korean pop-rock. Genre doesn't matter.", "s": [{"v": "4.7M", "l": "views on one video"}, {"v": "800K", "l": "views on another"}, {"v": "175K", "l": "views"}], "b": "", "d": "The psychology of content does not change by genre: formats, storytelling, framing.", "r": "4.7M views on one video and 800K on another.", "cal": ""}, "dj-miah": {"n": "DJ Miah", "h": "Creative DJ strategies: flashmob content.", "s": [{"v": "10.6M", "l": "views on flashmob content"}, {"v": "70,000", "l": "likes on posts"}], "b": "", "d": "", "r": "", "cal": ""}, "richie-cypunk": {"n": "Richie (Cypunk)", "h": "Zero followers to multiple viral videos in a month.", "s": [{"v": "2M+", "l": "views on one video"}, {"v": "0", "l": "followers a month earlier"}, {"v": "~30K", "l": "streams on his song"}], "b": "Started from absolutely zero: no followers a month earlier.", "d": "", "r": "Multiple viral videos, one past 2M views, and his song is nearly at 30K streams.", "cal": ""}, "laura": {"n": "Laura", "h": "One strategy. 130K views against her normal 300.", "s": [{"v": "130,000", "l": "views, against her normal 300"}], "b": "", "d": "She followed a single strategy from our content plan.", "r": "That one video got 130K views.", "cal": ""}, "michael-bibi": {"n": "Michael Bibi", "h": "Release plus ticket launch: an 800-capacity venue sold out.", "s": [{"v": "3,400", "l": "videos made with the song in 48 hours"}, {"v": "800", "l": "capacity venue, sold out"}, {"v": "2.9M", "l": "Spotify streams on 'Sungazing'"}, {"v": "60K → 95K", "l": "TikTok followers in 3 months"}], "b": "An engaged fan base that was not turning into viral moments.", "d": "A TikTok challenge around 'Sungazing' plus a trending-audio release strategy. Instead of waiting to win a free performance slot at the event, we launched ticket sales at the same time.", "r": "3,400 videos made with the song within 48 hours and a sold-out 800-capacity venue. The launch generated $80,000, which he donated to a local cancer research charity the next day. Nearly 3M streams and millions of views across TikTok and Reels.", "cal": ""}, "russ": {"n": "Russ", "h": "We organised and filmed his London listening party.", "s": [], "b": "", "d": "We helped organise and film his listening party in London on 10 October 2025.", "r": "", "cal": "The artists' artist"}, "jason-derulo": {"n": "Jason Derulo", "h": "11M views on a single reel.", "s": [{"v": "11M", "l": "views and 447K likes on one reel"}, {"v": "7.1M", "l": "views and 127K likes on another"}, {"v": "400K", "l": "views and 14K likes"}], "b": "", "d": "Short-form reels for his main page.", "r": "", "cal": ""}, "g-eazy": {"n": "G-Eazy", "h": "Viral formats, made tasteful.", "s": [], "b": "", "d": "Proof that 'that content is cringe' does not have to be true. We took a proven distraction-hook format and made it tasteful by visualising the lyrics of the song.", "r": "", "cal": "Quality and calibre"}, "eric-bellinger": {"n": "Eric Bellinger", "h": "A dormant 1.1M following, reactivated. Our longest-standing client.", "s": [{"v": "24M", "l": "views on the first video after relaunch"}, {"v": "$5M", "l": "estimated earnings a year"}, {"v": "35M+", "l": "views in the first month"}, {"v": "30K", "l": "average views a post before"}], "b": "Over a million followers, but they had gone quiet. Videos averaged about 30K views a post.", "d": "A new creative strategy built to wake up his existing fans and reach new ones. We filmed it and posted.", "r": "Within days the first video passed 24M views, and the first month went past 35M. He is back with us now as our longest-standing client.", "cal": ""}, "hit-boy": {"n": "Hit-Boy", "h": "A full shoot day of short-form content for Drake's producer.", "s": [], "b": "", "d": "We planned and filmed a full day of short-form content for Reels, TikTok and Shorts. The content is in the edit now. Watch the behind-the-scenes video below.", "r": "", "cal": "Quality and calibre"}, "arrdee": {"n": "ArrDee", "h": "We are ArrDee's content team.", "s": [{"v": "1.5M", "l": "views on one comeback video"}, {"v": "$1M", "l": "estimated earnings a year"}, {"v": "1M", "l": "Instagram followers"}], "b": "", "d": "Content for his comeback, filmed with the Rapville crew.", "r": "Multi-millions of views on the comeback, with 1.5M on one video.", "cal": ""}, "fetty-wap": {"n": "Fetty Wap", "h": "Cinematic reels that carry the feeling of the song.", "s": [], "b": "The 'Trap Queen' artist never had a strong social media presence. He gets views, but at random.", "d": "Engaging, cinematic reels that capture the feeling of the song and the level of quality his brand should show.", "r": "", "cal": "Quality and calibre"}, "d-smoke": {"n": "D Smoke", "h": "A rebrand built around who the song is for.", "s": [], "b": "", "d": "'Mujeres' means women in Spanish, so the videos feature women to reach the female audience, which is the more loyal one. Part of a wider rebrand.", "r": "", "cal": "Quality and calibre"}, "poo-bear": {"n": "Poo Bear", "h": "Five reels, every one over half a million views.", "s": [], "b": "", "d": "A full Rapville content plan built around his records. The first drop: 621K, 609K, 580K, 573K and 569K views.", "r": "", "cal": "Quality and calibre"}};
+(function(){
+  function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var cm=document.getElementById("cm"), sc=document.getElementById("cmScrim"), last=null;
+  function open(id){
+    var c=CASEDATA[id]; if(!c) return;
+    last=document.activeElement;
+    document.getElementById("cmImg").src="images/"+id+".jpg";
+    document.getElementById("cmTitle").textContent=c.n;
+    var st=(c.s||[]).map(function(x){return "<div><b>"+esc(x.v)+"</b><span>"+esc(x.l)+"</span></div>";}).join("");
+    var beats=[["Before",c.b],["What we did",c.d],["Result",c.r]].filter(function(b){return b[1];}).map(function(b){return '<div class="cm-beat"><h4>'+b[0]+'</h4><p>'+esc(b[1])+'</p></div>';}).join("");
+    document.getElementById("cmBody").innerHTML='<p class="cm-hook">'+esc(c.h)+'</p>'+(st?'<div class="cm-stats">'+st+'</div>':(c.cal?'<p class="cm-hook" style="color:var(--acc)">'+esc(c.cal)+'</p>':''))+beats+'<a class="btn apply" href="'+(window.APPLY_URL||"#apply")+'" target="_blank" rel="noopener">Start Your Application ↗</a>';
+    cm.classList.add("on"); sc.classList.add("on"); document.documentElement.style.overflow="hidden";
+    cm.scrollTop=0; document.getElementById("cmX").focus();
+  }
+  function close(){ cm.classList.remove("on"); sc.classList.remove("on"); document.documentElement.style.overflow=""; if(last&&last.focus) last.focus(); }
+  document.addEventListener("click",function(e){ var g=e.target.closest("[data-case]"); if(g){open(g.getAttribute("data-case"));} });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); var g=e.target.closest&&e.target.closest("[data-case]"); if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(g.getAttribute("data-case"));} });
+  sc.addEventListener("click",close); document.getElementById("cmX").addEventListener("click",close);
+})();
+</script>
+
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const CITIES = [
@@ -504,6 +575,50 @@ const CITIES = [
   {"k": "kc", "c": "Kansas City", "co": "USA", "r": "North America", "ll": [39.1, -94.58], "s": 2},
   {"k": "tulsa", "c": "Tulsa", "co": "USA", "r": "North America", "ll": [36.15, -95.99], "s": 2, "b": 1},
   {"k": "slc", "c": "Salt Lake City", "co": "USA", "r": "North America", "ll": [40.76, -111.89], "s": 1},
+  {"k": "x0", "c": "Philadelphia", "co": "USA", "r": "North America", "ll": [39.95, -75.17]},
+  {"k": "x1", "c": "Charlotte", "co": "USA", "r": "North America", "ll": [35.23, -80.84]},
+  {"k": "x2", "c": "Columbus", "co": "USA", "r": "North America", "ll": [39.96, -83.0]},
+  {"k": "x3", "c": "Indianapolis", "co": "USA", "r": "North America", "ll": [39.77, -86.16]},
+  {"k": "x4", "c": "San Antonio", "co": "USA", "r": "North America", "ll": [29.42, -98.49]},
+  {"k": "x5", "c": "Jacksonville", "co": "USA", "r": "North America", "ll": [30.33, -81.66]},
+  {"k": "x6", "c": "Memphis", "co": "USA", "r": "North America", "ll": [35.15, -90.05]},
+  {"k": "x7", "c": "Louisville", "co": "USA", "r": "North America", "ll": [38.25, -85.76]},
+  {"k": "x8", "c": "Milwaukee", "co": "USA", "r": "North America", "ll": [43.04, -87.91]},
+  {"k": "x9", "c": "Albuquerque", "co": "USA", "r": "North America", "ll": [35.08, -106.65]},
+  {"k": "x10", "c": "Oklahoma City", "co": "USA", "r": "North America", "ll": [35.47, -97.52]},
+  {"k": "x11", "c": "Raleigh", "co": "USA", "r": "North America", "ll": [35.78, -78.64]},
+  {"k": "x12", "c": "Richmond", "co": "USA", "r": "North America", "ll": [37.54, -77.44]},
+  {"k": "x13", "c": "Pittsburgh", "co": "USA", "r": "North America", "ll": [40.44, -79.99]},
+  {"k": "x14", "c": "St. Louis", "co": "USA", "r": "North America", "ll": [38.63, -90.2]},
+  {"k": "x15", "c": "Cincinnati", "co": "USA", "r": "North America", "ll": [39.1, -84.51]},
+  {"k": "x16", "c": "Sacramento", "co": "USA", "r": "North America", "ll": [38.58, -121.49]},
+  {"k": "x17", "c": "Birmingham AL", "co": "USA", "r": "North America", "ll": [33.52, -86.8]},
+  {"k": "x18", "c": "Omaha", "co": "USA", "r": "North America", "ll": [41.26, -95.94]},
+  {"k": "x19", "c": "Honolulu", "co": "USA", "r": "North America", "ll": [21.31, -157.86]},
+  {"k": "x20", "c": "Anchorage", "co": "USA", "r": "North America", "ll": [61.22, -149.9]},
+  {"k": "x21", "c": "Boise", "co": "USA", "r": "North America", "ll": [43.62, -116.2]},
+  {"k": "x22", "c": "Des Moines", "co": "USA", "r": "North America", "ll": [41.59, -93.62]},
+  {"k": "x23", "c": "Little Rock", "co": "USA", "r": "North America", "ll": [34.75, -92.29]},
+  {"k": "x24", "c": "Jackson", "co": "USA", "r": "North America", "ll": [32.3, -90.18]},
+  {"k": "x25", "c": "Charleston", "co": "USA", "r": "North America", "ll": [32.78, -79.93]},
+  {"k": "x26", "c": "Hartford", "co": "USA", "r": "North America", "ll": [41.76, -72.68]},
+  {"k": "x27", "c": "Providence", "co": "USA", "r": "North America", "ll": [41.82, -71.41]},
+  {"k": "x28", "c": "Newark", "co": "USA", "r": "North America", "ll": [40.74, -74.17]},
+  {"k": "x29", "c": "Buffalo", "co": "USA", "r": "North America", "ll": [42.89, -78.88]},
+  {"k": "x30", "c": "Baton Rouge", "co": "USA", "r": "North America", "ll": [30.45, -91.19]},
+  {"k": "x31", "c": "Wichita", "co": "USA", "r": "North America", "ll": [37.69, -97.34]},
+  {"k": "x32", "c": "Madison", "co": "USA", "r": "North America", "ll": [43.07, -89.4]},
+  {"k": "x33", "c": "Billings", "co": "USA", "r": "North America", "ll": [45.78, -108.5]},
+  {"k": "x34", "c": "Fargo", "co": "USA", "r": "North America", "ll": [46.88, -96.79]},
+  {"k": "x35", "c": "Sioux Falls", "co": "USA", "r": "North America", "ll": [43.55, -96.73]},
+  {"k": "x36", "c": "Cheyenne", "co": "USA", "r": "North America", "ll": [41.14, -104.82]},
+  {"k": "x37", "c": "Portland ME", "co": "USA", "r": "North America", "ll": [43.66, -70.26]},
+  {"k": "x38", "c": "Burlington", "co": "USA", "r": "North America", "ll": [44.48, -73.21]},
+  {"k": "x39", "c": "Manchester NH", "co": "USA", "r": "North America", "ll": [42.99, -71.46]},
+  {"k": "x40", "c": "Wilmington", "co": "USA", "r": "North America", "ll": [39.74, -75.55]},
+  {"k": "x41", "c": "Charleston WV", "co": "USA", "r": "North America", "ll": [38.35, -81.63]},
+  {"k": "x42", "c": "Reno", "co": "USA", "r": "North America", "ll": [39.53, -119.81]},
+  {"k": "x43", "c": "Savannah", "co": "USA", "r": "North America", "ll": [32.08, -81.09]},
   {"k": "toronto", "c": "Toronto", "co": "Canada", "r": "North America", "ll": [43.65, -79.38], "s": 9, "b": 3},
   {"k": "vancouver", "c": "Vancouver", "co": "Canada", "r": "North America", "ll": [49.28, -123.12], "s": 5, "b": 4},
   {"k": "montreal", "c": "Montreal", "co": "Canada", "r": "North America", "ll": [45.5, -73.57]},
@@ -604,10 +719,9 @@ const CITIES = [
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"}).addTo(map);
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16}).addTo(map);
   CITIES.forEach(function(c){
-    var active = (c.s || c.b);
-    L.circleMarker(c.ll, {radius: active?5:3.5, color: active?"#A78BFA":"#4B5563", fillColor: active?"#A78BFA":"#4B5563", fillOpacity:.85, weight:1})
+    L.circleMarker(c.ll, {radius:5, color:"#A78BFA", fillColor:"#A78BFA", fillOpacity:.9, weight:1})
       .addTo(map)
-      .bindTooltip(c.c + ", " + c.co + (c.s ? " \u00b7 " + c.s + " shoots" : ""), {className:"ctip"});
+      .bindTooltip(c.c.replace(/ (AL|ME|NH|WV)$/,"") + ", " + c.co + " \u00b7 Regional director", {className:"ctip"});
   });
 })();
 </script>
