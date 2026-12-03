@@ -67,6 +67,7 @@ function sourceLines(funnel, h) {
       !h.utm_term && !h.utm_content && "Ad set / ad: not tracked yet",
     ].filter(Boolean);
   }
+  if (src === "caller") return [`Source: CALL SETTER - booked by ${h.setter ? cap(h.setter) : "name missing"} (follow-up call)`];
   if (src === "setter" || h.setter) return [`Source: ORGANIC - Instagram DM setter: ${h.setter ? cap(h.setter) : "name missing"}`];
   if (src === "ig-bio") return ["Source: ORGANIC - Instagram (link in bio)"];
   if (src === "youtube") return ["Source: ORGANIC - YouTube"];
