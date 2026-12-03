@@ -489,7 +489,9 @@ var APPLY_URL = "https://form.typeform.com/to/t3QDE0tx";
 (function(){
   var q = new URLSearchParams(location.search), keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","ad_id","source","setter"], h = [];
   keep.forEach(function(k){ var v = q.get(k); if (v) h.push(k + "=" + encodeURIComponent(v)); });
-  if (!q.get("source")) h.push("source=ads-artist");
+  if (!q.get("source")) h.push("source=" + (q.get("utm_source") === "meta" ? "ads-artist" : "website"));
+  // Organic traffic (IG bio, YouTube, setters, website) uses the organic form, which has no Meta pixel.
+  if (q.get("utm_source") !== "meta") APPLY_URL = "https://form.typeform.com/to/IMNbXB1q";
   APPLY_URL += "#" + h.join("&");
 })();
 if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href = APPLY_URL; a.target = "_blank"; a.rel = "noopener"; });
