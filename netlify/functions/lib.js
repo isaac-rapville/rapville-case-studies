@@ -15,6 +15,7 @@ function readHooks() {
   raw = raw.replace(/\s+/g, ""); // keys and webhook URLs never contain whitespace; strips line breaks from pasting
   raw = raw.replace(/[\u201C\u201D\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
   if ((raw.startsWith("'") && raw.endsWith("'")) || (raw.startsWith('"{') && raw.endsWith('}"'))) raw = raw.slice(1, -1);
+  for (let i = 0; i < 3 && raw.endsWith("}}}}"); i++) { try { return { map: JSON.parse(raw) }; } catch (e) { raw = raw.slice(0, -1); } } // tolerate an extra closing brace from pasting
   try { return { map: JSON.parse(raw) }; }
   catch (e) {
     const m = String(e.message).match(/position (\d+)/); const pos = m ? +m[1] : -1;
