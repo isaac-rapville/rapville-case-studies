@@ -43,7 +43,7 @@ exports.handler = async (event) => {
 
   const h = fr.hidden || {};
   const endRef = (fr.ending && fr.ending.ref) || "";
-  const tier = { end_t3: "T3", end_t2: "T2", end_t1: "T1", end_label: "LABEL", end_org_t3: "T3", end_org_t2: "T2" }[endRef] || (funnel === "label" ? "LABEL" : "");
+  const tier = { end_t3: "T3", end_t2: "T2", end_t1: "T1", end_label: "LABEL", end_label_t1: "T1", end_org_t3: "T3", end_org_t2: "T2" }[endRef] || (funnel === "label" ? "LABEL" : "");
   const source = h.source || (funnel === "organic" ? "organic" : "ads-" + funnel);
   const status = partial ? "PARTIAL - did not finish" : tier ? `COMPLETED - ${tier}` : "COMPLETED - not qualified";
 
