@@ -86,7 +86,9 @@ exports.handler = async (event) => {
     const htags = [hyTag("funnel-" + funnel), hyTag(partial ? "tf-partial" : "tf-completed"), hyTag("src-" + source)];
     if (tier) htags.push(hyTag("tier-" + tier));
     if (h.setter) htags.push(hyTag("setter-" + h.setter));
-    hy = await hyros("leads", { email, firstName: first || undefined, phoneNumbers: phone ? [phone] : undefined, tags: htags });
+    // Hyros lead stage: partial = Subscriber, completed T1 / not qualified = Lead, T2 / T3 / label = MQL. GHL moves it on (SQL, Opportunity, Customer).
+    const leadStage = partial ? "Subscriber" : (tier && tier !== "T1") ? "MQL" : "Lead";
+    hy = await hyros("leads", { email, firstName: first || undefined, phoneNumbers: phone ? [phone] : undefined, tags: htags, leadStage });
   }
 
   return { statusCode: 200, body: JSON.stringify({ funnel, partial, tier, ghl: ghlResult, discord: d, hyros: hy }) };
