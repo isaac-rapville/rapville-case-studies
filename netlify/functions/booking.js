@@ -46,8 +46,9 @@ exports.handler = async (event) => {
     `**When:** ${unix ? `<t:${unix}:F> (<t:${unix}:R>)` : cal.startTime || "-"}`,
     ...source.map((x) => `**${x.split(": ")[0]}:** ${x.split(": ").slice(1).join(": ")}`),
     "",
-    answers.length ? "**Full form:**" : "No Typeform answers found on this contact.",
-    ...answers,
+    answers.length ? "**FULL FORM**" : "No Typeform answers found on this contact.",
+    "",
+    ...answers.flatMap((l) => { const x = l.replace(/^- /, ""); const i = x.indexOf(": "); return i > 0 ? [`**${x.slice(0, i)}**`, x.slice(i + 2) || "-", ""] : [x, ""]; }),
   ].join("\n");
   const d = await discord(hook(funnel, "BOOKED"), msg);
   // Booked calls reach HYROS through its native GoHighLevel integration (calendar events), so the relay does not send them again.

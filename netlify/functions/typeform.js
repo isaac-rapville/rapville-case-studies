@@ -30,6 +30,7 @@ exports.handler = async (event) => {
 
   let first = "", email = "", phone = "";
   const lines = [];
+  const dlines = []; // Discord: question in bold, answer underneath, blank line between
   (fr.answers || []).forEach((a) => {
     const t = titles[a.field.id] || a.field.ref;
     const v = answerText(a);
@@ -37,6 +38,7 @@ exports.handler = async (event) => {
     if (a.type === "phone_number") phone = v;
     if (!first && a.type === "text" && /name/i.test(t + " " + a.field.ref)) first = v;
     lines.push(`- ${t}: ${clean(v)}`);
+    dlines.push(`**${t}**`, clean(v) || "-", "");
   });
 
   const h = fr.hidden || {};
@@ -75,8 +77,9 @@ exports.handler = async (event) => {
     `**Email:** ${email || "-"}`,
     ...track.map((x) => `**${x.split(": ")[0]}:** ${x.split(": ").slice(1).join(": ")}`),
     "",
-    "**Full form:**",
-    ...lines,
+    "**FULL FORM**",
+    "",
+    ...dlines,
   ].join("\n");
   const d = await discord(hook(funnel, partial ? "PARTIALS" : "APPS"), msg);
 
