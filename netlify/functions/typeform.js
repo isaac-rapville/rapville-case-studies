@@ -1,5 +1,5 @@
 // Typeform webhook (completed and partial responses) -> GHL contact + note -> Discord channel.
-const { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines } = require("./lib");
+const { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines, hyros, hyTag } = require("./lib");
 
 function answerText(a) {
   switch (a.type) {
@@ -80,5 +80,14 @@ exports.handler = async (event) => {
   ].join("\n");
   const d = await discord(hook(funnel, partial ? "PARTIALS" : "APPS"), msg);
 
-  return { statusCode: 200, body: JSON.stringify({ funnel, partial, tier, ghl: ghlResult, discord: d }) };
+  // HYROS: one lead per application, tagged with funnel, status, tier and source.
+  let hy = { skipped: "no email" };
+  if (email) {
+    const htags = [hyTag("funnel-" + funnel), hyTag(partial ? "tf-partial" : "tf-completed"), hyTag("src-" + source)];
+    if (tier) htags.push(hyTag("tier-" + tier));
+    if (h.setter) htags.push(hyTag("setter-" + h.setter));
+    hy = await hyros("leads", { email, firstName: first || undefined, phoneNumbers: phone ? [phone] : undefined, tags: htags });
+  }
+
+  return { statusCode: 200, body: JSON.stringify({ funnel, partial, tier, ghl: ghlResult, discord: d, hyros: hy }) };
 };

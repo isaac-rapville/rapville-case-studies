@@ -88,4 +88,20 @@ async function ghl(path, method, body) {
   return { status: r.status, data };
 }
 
-module.exports = { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines };
+// HYROS: leads and booked calls, so ad spend ties to calls and cash. Key lives in Netlify env HYROS_API_KEY.
+async function hyros(path, body) {
+  const key = process.env.HYROS_API_KEY;
+  if (!key) return { skipped: "no HYROS_API_KEY" };
+  try {
+    const r = await fetch("https://api.hyros.com/v1/api/v1.0/" + path, {
+      method: "POST",
+      headers: { "API-Key": key, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    let t = ""; try { t = (await r.text()).slice(0, 300); } catch (e) {}
+    return { status: r.status, body: r.ok ? undefined : t };
+  } catch (e) { return { error: String(e).slice(0, 200) }; }
+}
+const hyTag = (s) => "!" + String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+module.exports = { FORMS, hook, discord, ghl, LOCATION_ID, sourceLines, hyros, hyTag };

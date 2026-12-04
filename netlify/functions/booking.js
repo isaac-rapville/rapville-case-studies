@@ -1,6 +1,6 @@
 // GHL workflow webhook (appointment booked) -> Discord calls-booked channel for the right funnel,
 // with the lead's source and full Typeform answers pulled from the contact's GHL note.
-const { hook, discord, ghl } = require("./lib");
+const { hook, discord, ghl, hyros } = require("./lib");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "POST only" };
@@ -50,5 +50,18 @@ exports.handler = async (event) => {
     ...answers,
   ].join("\n");
   const d = await discord(hook(funnel, "BOOKED"), msg);
-  return { statusCode: 200, body: JSON.stringify({ funnel, discord: d, form: answers.length }) };
+  // HYROS: log the booked call against the lead (matched by email), so calls show per ad.
+  let hy = { skipped: "no email" };
+  if (p.email) {
+    const tierTag = pick("tier-");
+    hy = await hyros("calls", {
+      name: `${funnel} call${tierTag ? " - " + tierTag.toUpperCase() : ""}${calName ? " (" + calName + ")" : ""}`.slice(0, 120),
+      email: p.email,
+      firstName: p.first_name || undefined, lastName: p.last_name || undefined,
+      phoneNumbers: p.phone ? [p.phone] : undefined,
+      date: start && !isNaN(start) ? start.toISOString().slice(0, 19) : undefined,
+      qualified: tierTag ? tierTag !== "t1" : undefined,
+    });
+  }
+  return { statusCode: 200, body: JSON.stringify({ funnel, discord: d, form: answers.length, hyros: hy }) };
 };
