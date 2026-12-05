@@ -61,6 +61,9 @@ exports.handler = async (event) => {
     utm_source: attr.utmSource || "", utm_medium: attr.utmMedium || "", utm_campaign: attr.campaign || attr.utmCampaign || "",
     utm_term: attr.utmTerm || "", utm_content: attr.utmContent || "", ad_id: attr.adId || attr.adID || "",
   };
+  // Organic links carry the channel in utm_source (ig-bio, youtube, website, setter); ads links carry utm_source=meta.
+  if (!h.source && h.utm_source && h.utm_source !== "meta") h.source = h.utm_source.toLowerCase();
+  if (!h.setter && h.source === "setter" && h.utm_content) h.setter = h.utm_content.toLowerCase();
   if (funnel === "artist" && !h.source) h.source = "ads-artist";
 
   const tier = grade(a.investment, a.credit);
