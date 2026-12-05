@@ -1,6 +1,7 @@
 // GHL workflow webhook (appointment booked) -> Discord calls-booked channel for the right funnel,
 // with the lead's source and full Typeform answers pulled from the contact's GHL note.
 const { hook, discord, ghl } = require("./lib");
+const ISAAC = "mx31Crd6S261OYPrc4uM";
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "POST only" };
@@ -51,6 +52,16 @@ exports.handler = async (event) => {
     ...answers.flatMap((l) => { const x = l.replace(/^- /, ""); const i = x.indexOf(": "); return i > 0 ? [`**${x.slice(0, i)}**`, x.slice(i + 2) || "-", ""] : [x, ""]; }),
   ].join("\n");
   const d = await discord(hook(funnel, "BOOKED"), msg);
+  // Isaac's own calendar: also post to the "Isaac Booked Calls" channel (DISCORD_WEBHOOKS key isaac.BOOKED) for him and Dreanna.
+  let isaacPost = null;
+  if (id) {
+    const a = await ghl(`/contacts/${id}/appointments`, "GET");
+    const evs = (a.data && (a.data.events || a.data.appointments)) || [];
+    const ev = evs.find((e) => cal.startTime && e.startTime && new Date(e.startTime).getTime() === new Date(cal.startTime).getTime())
+      || evs.sort((x, y) => new Date(y.dateAdded || y.startTime) - new Date(x.dateAdded || x.startTime))[0];
+    const owner = (ev && (ev.assignedUserId || ev.userId)) || p.assigned_to || p.assignedTo || (p.user && p.user.id);
+    if (owner === ISAAC) isaacPost = await discord(hook("isaac", "BOOKED"), msg);
+  }
   // Booked calls reach HYROS through its native GoHighLevel integration (calendar events), so the relay does not send them again.
-  return { statusCode: 200, body: JSON.stringify({ funnel, discord: d, form: answers.length }) };
+  return { statusCode: 200, body: JSON.stringify({ funnel, discord: d, isaac: isaacPost, form: answers.length }) };
 };
