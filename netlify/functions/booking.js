@@ -20,9 +20,9 @@ exports.handler = async (event) => {
   const id = p.contact_id || p.contactId || (p.contact && p.contact.id);
   if (id) {
     const n = await ghl(`/contacts/${id}/notes`, "GET");
-    const notes = ((n.data && n.data.notes) || []).filter((x) => /^Typeform (application|partial)/.test(x.body || ""));
+    const notes = ((n.data && n.data.notes) || []).filter((x) => /^(Typeform|GHL survey) (application|partial)/.test(x.body || ""));
     notes.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
-    const note = notes.find((x) => /^Typeform application/.test(x.body)) || notes[0];
+    const note = notes.find((x) => /^(Typeform|GHL survey) application/.test(x.body)) || notes[0];
     if (note) {
       const [head, ...rest] = note.body.split("\n\n");
       source = head.split("\n").slice(1).filter(Boolean);
