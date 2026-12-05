@@ -33,8 +33,8 @@ const val = (v) => (Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v)
 // Same grading as the Typeform: T3 = $5K+ or 700+ credit, T2 = $2-5K or 600-700 credit, everyone else T1.
 function grade(inv, credit) {
   const i = inv.toLowerCase(), c = credit.toLowerCase();
-  if (/^\$10|^\$5/.test(i) || /800\+|700/.test(c)) return "T3";
-  if (/^\$2/.test(i) || /600/.test(c)) return "T2";
+  if (/^\$10|^\$5/.test(i) || /^(800|700)/.test(c)) return "T3";
+  if (/^\$2/.test(i) || /^600/.test(c)) return "T2";
   return "T1";
 }
 
