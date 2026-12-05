@@ -66,6 +66,33 @@ exports.handler = async (event) => {
   if (!h.setter && h.source === "setter" && h.utm_content) h.setter = h.utm_content.toLowerCase();
   if (funnel === "artist" && !h.source) h.source = "ads-artist";
 
+  // Partial mode: GHL workflow "Contact Created" -> wait 15 min -> webhook ?stage=partial.
+  // Only alerts for contacts that came from a GHL survey and never finished it.
+  if ((q.stage || "").toLowerCase() === "partial") {
+    const ctags = (contact.tags || []).map((t) => String(t).toLowerCase());
+    const srcText = [contact.source, attr.medium, attr.utmMedium, attr.sessionSource, (contact.lastAttributionSource || {}).medium].filter(Boolean).join(" ");
+    const fromSurvey = /survey|artist application/i.test(srcText);
+    if (ctags.includes("gs-completed") || ctags.some((t) => t.startsWith("tf-")) || a.investment || !fromSurvey)
+      return { statusCode: 200, body: JSON.stringify({ skipped: true, completed: ctags.includes("gs-completed"), fromSurvey, srcText }) };
+    const pf = (/organic/i.test(srcText) || (h.utm_source && h.utm_source !== "meta")) ? "organic" : funnel;
+    const psrc = h.source || (pf === "organic" ? "organic" : "ads-" + pf);
+    const pname = [contact.firstName, contact.lastName].filter(Boolean).join(" ") || "-";
+    await ghl(`/contacts/${id}/tags`, "POST", { tags: [`funnel-${pf}`, "gs-partial", `src-${psrc}`].concat(h.setter ? [`setter-${h.setter.toLowerCase()}`] : []) });
+    await ghl(`/contacts/${id}/notes`, "POST", { body: `GHL survey partial (${pf}) - started, did not finish\n${sourceLines(pf, h).join("\n")}` });
+    const pmsg = [
+      "--------------------------------",
+      "**Partial application (GHL survey) - started, did not finish. Call now.**",
+      `**Name:** ${pname}`,
+      `**Phone:** ${contact.phone || "-"}`,
+      `**Email:** ${contact.email || "-"}`,
+      ...sourceLines(pf, h).map((x) => `**${x.split(": ")[0]}:** ${x.split(": ").slice(1).join(": ")}`),
+    ].join("\n");
+    const pd = await discord(hook(pf, "PARTIALS"), pmsg);
+    let phy = { skipped: "no email" };
+    if (contact.email) phy = await hyros("leads", { email: contact.email, firstName: contact.firstName || undefined, phoneNumbers: contact.phone ? [contact.phone] : undefined, tags: [hyTag("funnel-" + pf), hyTag("gs-partial"), hyTag("src-" + psrc)], leadStage: "Lead" });
+    return { statusCode: 200, body: JSON.stringify({ partial: true, funnel: pf, discord: pd, hyros: phy, srcText }) };
+  }
+
   const tier = grade(a.investment, a.credit);
   const first = contact.firstName || p.first_name || "";
   const email = contact.email || p.email || "";
