@@ -68,6 +68,8 @@ exports.handler = async (event) => {
 
   // Partial mode: GHL workflow "Contact Created" -> wait 15 min -> webhook ?stage=partial.
   // Only alerts for contacts that came from a GHL survey and never finished it.
+    // "partial qualifier submission" is the tag the Phone Setters Assignment workflow already uses for Typeform partials,
+    // so GHL survey partials get a dialer and an opportunity the same way.
   if ((q.stage || "").toLowerCase() === "partial") {
     const ctags = (contact.tags || []).map((t) => String(t).toLowerCase());
     const srcText = [contact.source, attr.medium, attr.utmMedium, attr.sessionSource, (contact.lastAttributionSource || {}).medium].filter(Boolean).join(" ");
@@ -77,7 +79,7 @@ exports.handler = async (event) => {
     const pf = (/organic/i.test(srcText) || (h.utm_source && h.utm_source !== "meta")) ? "organic" : funnel;
     const psrc = h.source || (pf === "organic" ? "organic" : "ads-" + pf);
     const pname = [contact.firstName, contact.lastName].filter(Boolean).join(" ") || "-";
-    await ghl(`/contacts/${id}/tags`, "POST", { tags: [`funnel-${pf}`, "gs-partial", `src-${psrc}`].concat(h.setter ? [`setter-${h.setter.toLowerCase()}`] : []) });
+    await ghl(`/contacts/${id}/tags`, "POST", { tags: [`funnel-${pf}`, "gs-partial", "partial qualifier submission", `src-${psrc}`].concat(h.setter ? [`setter-${h.setter.toLowerCase()}`] : []) });
     await ghl(`/contacts/${id}/notes`, "POST", { body: `GHL survey partial (${pf}) - started, did not finish\n${sourceLines(pf, h).join("\n")}` });
     const pmsg = [
       "--------------------------------",
