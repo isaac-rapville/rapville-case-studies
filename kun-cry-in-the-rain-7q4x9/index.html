@@ -184,6 +184,13 @@ blockquote{border-left-color:var(--crim)}
 .seen{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:99px;font:600 11px Inter,sans-serif;letter-spacing:.02em;vertical-align:middle}
 .seen.shown{background:#e6e2da;color:#55524c}.seen.updated{background:#f3d9a4;color:#5a3d00}.seen.new{background:#c9e4ce;color:#11461d}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.band{position:relative}
+.scrap{position:absolute;z-index:4;margin:0;width:var(--w);padding:7px 7px 24px;background:#f6f3ec;box-shadow:0 12px 28px rgba(0,0,0,.35);transform:rotate(var(--r));pointer-events:none}
+.scrap img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.scrap:before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(235,225,200,.78);transform:rotate(calc(var(--r)*-1.5));box-shadow:0 1px 2px rgba(0,0,0,.15)}
+@media(max-width:1100px){.scrapb{display:none}}
+@media(max-width:760px){.scrap{--w:76px!important;padding:4px 4px 12px;right:12px!important;top:-26px!important}.scrap:before{width:40px;height:13px;margin-left:-20px;top:-7px}}
+.seenf{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .strip{background:#0c0c0c;padding:34px 0;overflow:hidden}.strip .row{display:flex;gap:18px;justify-content:center;align-items:center;max-width:1240px;margin:0 auto;padding:0 16px}
 .strip img{width:min(19%,220px);aspect-ratio:3/4;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(var(--r))}
 @media(max-width:600px){.strip img{width:30%}.strip img:nth-child(n+4){display:none}}
@@ -222,7 +229,7 @@ blockquote{border-left-color:var(--crim)}
 <a href="#note">Why</a><a href="#scope">Plan of action</a><a href="#icons">Mount Rushmore</a><a href="#days">Dates and agenda</a><a href="#milan">Milan</a><a href="#ideas">The videos</a><a href="#doc">Documentary</a><a href="#bts">BTS clips</a><a href="#personal">Personal</a><a href="#questions">Interview</a><a href="#song">Song map</a>
 </div></nav>
 
-<section class="band" id="note"><div class="wrap">
+<section class="band" id="note"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:-3deg"><img src="img/k6.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:5%;top:-34px;--w:170px;--r:4deg"><img src="img/p1.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">Why we're doing this</p>
 <h2>You look like a superstar. Now people need to feel like they know you.</h2>
 <p class="lead">Kun, in China whatever you release gets chased. Outside China, a new listener meets you for the first time on a phone screen, in the first two seconds of a video. Right now those two seconds show someone flawless and far away. The music is already there. This plan is about closing the distance.</p>
@@ -234,7 +241,7 @@ blockquote{border-left-color:var(--crim)}
 </div>
 </div></section>
 
-<section class="band alt" id="scope"><div class="wrap">
+<section class="band alt" id="scope"><figure class="scrap" aria-hidden="true" style="right:4%;top:-44px;--w:180px;--r:-3deg"><img src="img/p5.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">What we make</p>
 <h2>Plan of action</h2>
 <div class="grid g5" style="margin-top:26px">
@@ -246,8 +253,7 @@ blockquote{border-left-color:var(--crim)}
 </div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><div class="row"><img src="img/p1.jpg" alt="" style="--r:-3deg" loading="lazy"><img src="img/p5.jpg" alt="" style="--r:2deg" loading="lazy"><img src="img/p2.jpg" alt="" style="--r:-1deg" loading="lazy"><img src="img/p9.jpg" alt="" style="--r:3deg" loading="lazy"><img src="img/p7.jpg" alt="" style="--r:-2deg" loading="lazy"></div></div>
-<section class="band pale" id="icons"><div class="wrap">
+<section class="band pale" id="icons"><figure class="scrap" aria-hidden="true" style="right:5%;top:-50px;--w:150px;--r:5deg"><img src="img/p2.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">Your Mount Rushmore</p>
 <h2>Four faces carved.</h2>
 <p class="lead">These are the artists you measure yourself against, for the music and for the whole world they built. Prince, Bowie, Michael Jackson, and Elvis as the fourth.</p>
@@ -314,8 +320,7 @@ blockquote{border-left-color:var(--crim)}
 
 
 
-<div class="strip" aria-hidden="true"><div class="row"><img src="img/p3.jpg" alt="" style="--r:2deg" loading="lazy"><img src="img/p6.jpg" alt="" style="--r:-3deg" loading="lazy"><img src="img/p8.jpg" alt="" style="--r:1deg" loading="lazy"><img src="img/p4.jpg" alt="" style="--r:-2deg" loading="lazy"></div></div>
-<section class="band alt" id="days"><div class="wrap">
+<section class="band alt" id="days"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:4deg"><img src="img/p8.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:6%;top:-38px;--w:165px;--r:-4deg"><img src="img/p3.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">Schedule</p>
 <h2>Dates and agenda</h2>
 <p class="lead">Four music video days: two in Camogli, two in Milan. We are there for the behind the scenes and to collect: the setup versus the shot, and every cinematic moment from more than one angle. On the 23rd we film your half and piece the puzzle together.</p>
@@ -332,7 +337,7 @@ blockquote{border-left-color:var(--crim)}
 </div></section>
 
 
-<section class="band" id="milan"><div class="wrap">
+<section class="band" id="milan"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:-4deg"><img src="img/k2.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:4%;top:-34px;--w:170px;--r:3deg"><img src="img/p6.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">Milan, 23 December</p>
 <h2>Four bases, one day</h2>
 <p class="lead">The day is built around a few private places rather than the street, so there are fewer moves, more filming, and Kun is never out in public where fans can find him. December in Milan is grey, with only around two hours of sun a day on average, so the plan leans indoors and every outdoor shot has an indoor swap.</p>
@@ -355,19 +360,18 @@ blockquote{border-left-color:var(--crim)}
 <p style="color:var(--mute);font-size:14px;margin-top:14px">Eight hours, 10:00 to 18:00, with lunch and 20 minutes of travel between places. Not scheduled but ready to swap in if a slot frees up or the weather turns: Everyone has an umbrella but him, The puddle, Found him, The couple behind him, and Everyone is watching last.</p>
 </div></section>
 
-<div class="strip" aria-hidden="true"><div class="row"><img src="img/k2.jpg" alt="" style="--r:-2deg" loading="lazy"><img src="img/p1.jpg" alt="" style="--r:1deg" loading="lazy"><img src="img/k6.jpg" alt="" style="--r:-3deg" loading="lazy"><img src="img/p5.jpg" alt="" style="--r:2deg" loading="lazy"><img src="img/k3.jpg" alt="" style="--r:-1deg" loading="lazy"></div></div>
-<section class="band" id="ideas"><div class="wrap">
+<section class="band" id="ideas"><figure class="scrap" aria-hidden="true" style="right:5%;top:-44px;--w:170px;--r:-5deg"><img src="img/p9.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">The videos</p>
 <h2 id="ideaH">Every video, down to the second</h2>
 <p class="lead">More ideas than we need, on purpose, so we can cut the weak ones together. Skits run three to ten seconds, then the song comes in. Each shows the type of shot, the example playing beside it, the idea in one line and the hook. Open "Full plan" for the detail. Mark the ones that feel like you.</p>
 <div class="legend"><span><span class="seen new" style="margin:0">New</span> not in Isaac's walkthrough video</span><span><span class="seen updated" style="margin:0">Updated</span> shown before, changed since</span><span><span class="seen shown" style="margin:0">In the video</span> already walked through</span></div>
 <div class="filters" id="filters"></div>
+<div class="filters seenf" id="seenFilters"></div>
 <p class="count" id="count"></p>
 <div id="ideaList"></div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><div class="row"><img src="img/p9.jpg" alt="" style="--r:3deg" loading="lazy"><img src="img/k1.jpg" alt="" style="--r:-2deg" loading="lazy"><img src="img/p6.jpg" alt="" style="--r:2deg" loading="lazy"><img src="img/k7.jpg" alt="" style="--r:-3deg" loading="lazy"></div></div>
-<section class="band pale" id="doc"><div class="wrap">
+<section class="band pale" id="doc"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:3deg"><img src="img/k5.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:6%;top:-36px;--w:160px;--r:4deg"><img src="img/p7.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">The documentary</p>
 <h2>Into the rain</h2>
 <p class="lead">A working title. Ten to thirteen minutes for YouTube. Into The Cold worked because you narrated it yourself, quietly, over real sound from the set. We keep that voice. That film ended on a question: how do you tell helping someone apart from forcing on them what you think is best. Cry In The Rain is a whole story about that question, so this documentary picks up exactly where the last one stopped.</p>
@@ -382,22 +386,21 @@ blockquote{border-left-color:var(--crim)}
 <ul class="list" id="privList" style="margin-top:12px"></ul>
 </div></section>
 
-<section class="band alt" id="bts"><div class="wrap">
+<section class="band alt" id="bts"><figure class="scrap" aria-hidden="true" style="right:4%;top:-32px;--w:145px;--r:-4deg"><img src="img/k4.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">15 behind-the-scenes clips</p>
 <h2>The moments between the takes</h2>
 <p class="lead">Cut from the documentary footage. Fifteen to thirty seconds each, natural sound first, the song underneath.</p>
 <ol class="list" id="btsList" style="margin-top:22px"></ol>
 </div></section>
 
-<section class="band" id="personal"><div class="wrap">
+<section class="band" id="personal"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:-3deg"><img src="img/k7.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:6%;top:-34px;--w:150px;--r:5deg"><img src="img/p4.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">Personal content</p>
 <h2>Filmed by you, on your phone</h2>
 <p class="lead">No crew and no grade. These are the videos that answer the question the page has never answered: who is Kun?</p>
 <div class="grid g2" id="persGrid" style="margin-top:22px"></div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><div class="row"><img src="img/p2.jpg" alt="" style="--r:-1deg" loading="lazy"><img src="img/p7.jpg" alt="" style="--r:3deg" loading="lazy"><img src="img/k5.jpg" alt="" style="--r:-2deg" loading="lazy"><img src="img/p8.jpg" alt="" style="--r:1deg" loading="lazy"><img src="img/p3.jpg" alt="" style="--r:-3deg" loading="lazy"></div></div>
-<section class="band wine" id="questions"><div class="wrap">
+<section class="band wine" id="questions"><figure class="scrap scrapb" aria-hidden="true" style="left:2%;bottom:-86px;--w:128px;--r:4deg"><img src="img/p1.jpg" alt="" loading="lazy"></figure><figure class="scrap" aria-hidden="true" style="right:4%;top:-44px;--w:170px;--r:-3deg"><img src="img/k1.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">The interview</p>
 <h2>What we'll ask you</h2>
 <p class="lead">Updated questions. We need at least an hour with you to go deep on these. The answers get used across everything: the documentary, content that is not for your main page (a second page and trial reels), and clips for the wider rollout. Answer in English, in full sentences, and take your time. Strike out anything you would rather not be asked.</p>
@@ -405,7 +408,7 @@ blockquote{border-left-color:var(--crim)}
 <div class="grid g2 qs" id="qGrid" style="margin-top:24px"></div>
 </div></section>
 
-<section class="band" id="song" style="border-top:1px solid var(--line)"><div class="wrap">
+<section class="band" id="song" style="border-top:1px solid var(--line)"><figure class="scrap" aria-hidden="true" style="right:6%;top:-32px;--w:140px;--r:4deg"><img src="img/k3.jpg" alt="" loading="lazy"></figure><div class="wrap">
 <p class="kick">The song map</p>
 <h2>Which part of the song each video uses</h2>
 <p class="lead">A short video only uses 10 to 30 seconds of the track. This bar is the whole song. Tap a part to see what the music video shows there and which of our videos are cut to it, so we spread the videos across the song and do not use the same hook 45 times.</p>
@@ -526,7 +529,7 @@ $("tl").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>sho
 const emb=u=>{let m=u.match(/instagram\.com\/reels?\/([^\/?]+)/);if(m)return `<iframe class="emb" loading="lazy" src="https://www.instagram.com/reel/${m[1]}/embed/" title="Example reel" allowfullscreen scrolling="no"></iframe>`;m=u.match(/tiktok\.com\/.*\/video\/(\d+)/);if(m)return `<iframe class="emb tt" loading="lazy" src="https://www.tiktok.com/embed/v2/${m[1]}" title="Example video" allowfullscreen scrolling="no"></iframe>`;m=u.match(/youtu\.be\/([\w-]+)/);if(m)return `<iframe class="emb yt" loading="lazy" src="https://www.youtube.com/embed/${m[1]}" title="Example video" allowfullscreen></iframe>`;return ""};
 const card=x=>{const es=x.refs.map(r=>emb(D.refs[r][0])).filter(Boolean);const first=(x.emb2&&es.length>1?`<div class="dbl">${es[0]}${es[1]}</div>`:es[0])||(x.shot?`<img class="emb" src="img/${x.shot}" alt="Example frame for this format" loading="lazy">`:"");
 const watch=x.refs.map(r=>`<a class="watch" href="${D.refs[r][0]}" target="_blank" rel="noopener">${esc(D.refs[r][1])}</a>`).join("");
-return `<div class="vcard idea ${first?"":"noemb"}" id="idea${x.n}" data-day="${x.day}">${first}
+return `<div class="vcard idea ${first?"":"noemb"}" id="idea${x.n}" data-day="${x.day}" data-seen="${x.seen}">${first}
 <div><span class="num">${pad(x.n)} / ${dayLab[x.day].toUpperCase()}</span>${seenTag(x)}<h3>${esc(x.fmt)}</h3><div class="sub">${esc(x.t)}</div><p class="pre">${esc(x.premise)}</p><div class="hk">"${esc(x.hook)}"</div><div style="margin-top:8px"><span class="tag">${mmss(x.s)} to ${mmss(x.e)}</span><span class="tag">${esc(x.lyr)}</span><span class="tag">${x.ln[0]} to ${x.ln[1]}s video</span></div>${watch?`<div style="margin-top:8px">${watch}</div>`:""}
 <details><summary>Full plan</summary>
 <dl>
@@ -550,7 +553,12 @@ bind($("ideaList"));
 $("ideaList").querySelectorAll(".vote button").forEach(b=>{const k="vote"+b.dataset.n;b.setAttribute("aria-pressed",store.get(k)===b.dataset.v);b.addEventListener("click",()=>{const on=store.get(k)===b.dataset.v;store.set(k,on?"":b.dataset.v);b.parentNode.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",!on&&o===b))})});
 const fl=[["all","All "+ideas.length],["own","Content day ("+nOf("own")+")"],["solo","Stand-alone ("+nOf("solo")+")"],["passive","Collected on set ("+nOf("passive")+")"],["bonus","If the set allows ("+nOf("bonus")+")"],["wet","Wet, shot last ("+nOf("wet")+")"]];
 $("filters").innerHTML=fl.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
-const setFilter=f=>{$("ideaList").querySelectorAll(".idea").forEach(d=>{d.hidden=!(f==="all"||d.dataset.day===f)});$("ideaList").querySelectorAll(".grp").forEach(g=>{g.hidden=!(f==="all"||g.dataset.grp===f)});$("filters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))};
+let DF="all",SF="all";
+const apply=()=>{const L=$("ideaList");L.querySelectorAll(".idea").forEach(d=>{d.hidden=!((DF==="all"||d.dataset.day===DF)&&(SF==="all"||d.dataset.seen===SF))});L.querySelectorAll(".grp").forEach(g=>{g.hidden=![...L.querySelectorAll('.idea[data-day="'+g.dataset.grp+'"]')].some(d=>!d.hidden)});$("filters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===DF));$("seenFilters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SF))};
+const setFilter=f=>{DF=f;if(f==="all")SF="all";apply()};
+const nS=s=>ideas.filter(x=>x.seen===s).length;
+$("seenFilters").innerHTML=[["all","Every idea"],["new","New ("+nS("new")+")"],["updated","Updated ("+nS("updated")+")"],["shown","In the video ("+nS("shown")+")"]].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("seenFilters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{SF=b.dataset.s;apply()}));
 $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.f)));
 document.addEventListener("click",e=>{const a=e.target.closest("[data-open]");if(a){const d=$("idea"+a.dataset.open);if(d){setFilter("all");d.scrollIntoView()}}});
 
