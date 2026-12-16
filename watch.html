@@ -492,16 +492,16 @@ footer a:hover{text-decoration:underline}
 </div></footer>
 
 <script>
-// APPLY_URL: set to the live Artist Ads Typeform link, buttons update automatically.
-var APPLY_URL = "https://form.typeform.com/to/t3QDE0tx";
-// Pass ad tracking (UTMs, ad id) from the page URL into the Typeform hidden fields.
+// APPLY_URL: GHL application survey (replaced Typeform 16 Dec 2026). Buttons update automatically.
+// Paid traffic (utm_source=meta) -> survey-p. Everything else (IG bio, YouTube, setters, website) -> survey-o.
+var APPLY_URL = "https://booking.rapville.uk/survey-p";
+// Pass ad tracking (UTMs, ad id, source) through as query parameters.
 (function(){
-  var q = new URLSearchParams(location.search), keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","ad_id","source","setter"], h = [];
+  var q = new URLSearchParams(location.search), keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","ad_id","fbclid","source","setter"], h = [];
   keep.forEach(function(k){ var v = q.get(k); if (v) h.push(k + "=" + encodeURIComponent(v)); });
   if (!q.get("source")) h.push("source=" + (q.get("utm_source") === "meta" ? "ads-artist" : "website"));
-  // Organic traffic (IG bio, YouTube, setters, website) uses the organic form, which has no Meta pixel.
-  if (q.get("utm_source") !== "meta") APPLY_URL = "https://form.typeform.com/to/IMNbXB1q";
-  APPLY_URL += "#" + h.join("&");
+  if (q.get("utm_source") !== "meta") APPLY_URL = "https://booking.rapville.uk/survey-o";
+  if (h.length) APPLY_URL += "?" + h.join("&");
 })();
 if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href = APPLY_URL; a.target = "_blank"; a.rel = "noopener"; });
 
