@@ -177,6 +177,10 @@ blockquote{border-left-color:var(--crim)}
 .sched td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}.sched td:first-child{font-weight:700;white-space:nowrap}
 .sched .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
 .sched a{font-weight:700;text-decoration:none;color:#2b4fd8}
+.hero .collage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .collage img{position:absolute;inset:auto;height:auto;aspect-ratio:3/4;object-fit:cover;opacity:.9;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.55);transform:rotate(var(--r));max-width:260px;min-width:90px}
+.hero .collage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.92) 0,rgba(8,8,8,.55) 42%,rgba(8,8,8,0) 70%),linear-gradient(0deg,rgba(8,8,8,.9) 0,rgba(8,8,8,0) 45%)}
+@media(max-width:760px){.hero .collage img{width:30vw!important;opacity:.75}.hero .collage img:nth-child(n+6){display:none}.hero .collage:after{background:linear-gradient(0deg,rgba(8,8,8,.96) 0,rgba(8,8,8,.6) 55%,rgba(8,8,8,.2) 100%)}}
 
 .vcard{border:1px solid var(--line);border-left:5px solid #0e0e0e;border-radius:12px;background:var(--deep);margin-bottom:16px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;padding:16px;align-items:start}
 .vcard[data-day=passive]{border-left-color:var(--crim)}.vcard[data-day=solo]{border-left-color:var(--gold)}.vcard[data-day=wet]{border-left-color:#3d6f8e}.vcard[data-day=bonus]{border-left-color:var(--steel)}.vcard[data-day=low]{border-left-color:#b9b6b0}
@@ -196,6 +200,7 @@ blockquote{border-left-color:var(--crim)}
 <body>
 <header class="hero">
 <div class="rain" aria-hidden="true"></div>
+<div class="collage" aria-hidden="true"><img src="img/k1.jpg" alt="" style="left:52%;top:8%;width:15vw;--r:-4deg"><img src="img/k2.jpg" alt="" style="left:70%;top:4%;width:17vw;--r:3deg"><img src="img/k3.jpg" alt="" style="left:87%;top:14%;width:13vw;--r:-2deg"><img src="img/k4.jpg" alt="" style="left:73%;top:66%;width:10vw;--r:-2deg"><img src="img/k5.jpg" alt="" style="left:78%;top:40%;width:15vw;--r:-3deg"><img src="img/k6.jpg" alt="" style="left:40%;top:6%;width:11vw;--r:3deg"><img src="img/k7.jpg" alt="" style="left:92%;top:52%;width:10vw;--r:4deg"></div>
 <div class="wrap">
 <h1><span>KUN x RAPVILLE / MASTER CONTENT PLAN</span>Cry In <em>The Rain</em></h1>
 <p class="lead" style="margin-top:18px">Camogli and Milan, Italy. Three days quietly collecting on the Dave Meyers set, then one full day that is ours.</p>
@@ -383,7 +388,8 @@ blockquote{border-left-color:var(--crim)}
 <section class="band wine" id="questions"><div class="wrap">
 <p class="kick">The interview</p>
 <h2>What we'll ask you</h2>
-<p class="lead">Filmed once, at golden hour, away from the set. Answer in English, in full sentences, and take your time. Strike out anything you would rather not be asked.</p>
+<p class="lead">Updated questions. We need at least an hour with you to go deep on these. The answers get used across everything: the documentary, content that is not for your main page (a second page and trial reels), and clips for the wider rollout. Answer in English, in full sentences, and take your time. Strike out anything you would rather not be asked.</p>
+<p class="lead" style="margin-top:10px">Isaac may add a few more on the way. When we meet on Thursday, we go through all of them together.</p>
 <div class="grid g2 qs" id="qGrid" style="margin-top:24px"></div>
 </div></section>
 
