@@ -208,6 +208,12 @@ footer a:hover{text-decoration:underline}
 .cm-body .btn{margin-top:18px;width:100%;text-align:center}
 @media (max-width:760px){.stat b.huge{font-size:44px}.teambtn{font-size:10px;padding:6px 10px}}
 </style>
+<!-- Whop Pixel (Whop Ads, Blackpod Growth) -->
+<script>
+!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");
+whop.setScope("biz_m7HBFY6bw1axPk");
+whop.track("page");
+</script>
 </head>
 <body>
 
@@ -471,10 +477,9 @@ footer a:hover{text-decoration:underline}
 <section id="apply"><div class="wrap closing">
   <p class="eyebrow">Your Next Move</p>
   <h2>Your Music Is Ready. Your Content Isn't. Let's Fix That.</h2>
-  <p class="sub">Complete the short application. We will look at your music, your current content, and tell you straight whether we can help.</p>
-  <div style="margin-top:28px">
-    <a class="btn apply" href="#apply">Start Your Application ↗</a>
-    <p class="micro">Application takes a few minutes</p>
+  <p class="sub">Complete the short application below. It takes 60 seconds, and if it's a fit you'll pick a time to speak with one of our senior growth consultants straight after.</p>
+  <div id="applyForm" style="margin:28px auto 0;max-width:720px;background:#fff;border-radius:16px;overflow:hidden;min-height:640px">
+    <iframe id="applyFrame" title="RAPVILLE artist application" style="width:100%;height:100%;min-height:640px;border:none;display:block" scrolling="no"></iframe>
   </div>
 </div></section>
 
@@ -492,18 +497,25 @@ footer a:hover{text-decoration:underline}
 </div></footer>
 
 <script>
-// APPLY_URL: GHL application survey (replaced Typeform 16 Dec 2026). Buttons update automatically.
-// Paid traffic (utm_source=meta) -> survey-p. Everything else (IG bio, YouTube, setters, website) -> survey-o.
-var APPLY_URL = "https://booking.rapville.uk/survey-p";
-// Pass ad tracking (UTMs, ad id, source) through as query parameters.
+// Application: GHL survey embedded in #apply (replaced the Typeform and the separate survey page, 16 Dec 2026).
+// Paid traffic -> survey-p (bGFX9eQIWEDZ0nFQwsvS). Organic (IG bio, YouTube, setters, website) -> survey-o (jlnv7RpHb2BeVh2w10gB).
+// Paid = Whop Ads click (wacid), source=ads-*, or utm_source=meta.
+var SURVEY_PAID = "https://app.rapville.uk/widget/survey/bGFX9eQIWEDZ0nFQwsvS";
+var SURVEY_ORGANIC = "https://app.rapville.uk/widget/survey/jlnv7RpHb2BeVh2w10gB";
+var APPLY_URL = "#apply";
 (function(){
-  var q = new URLSearchParams(location.search), keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","ad_id","fbclid","source","setter"], h = [];
+  var q = new URLSearchParams(location.search);
+  var paid = q.get("utm_source") === "meta" || !!q.get("wacid") || /^ads-/.test(q.get("source") || "");
+  var keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_placement","ad_id","wacid","wasid","waid","fbclid","creative","source","setter"], h = [];
   keep.forEach(function(k){ var v = q.get(k); if (v) h.push(k + "=" + encodeURIComponent(v)); });
-  if (!q.get("source")) h.push("source=" + (q.get("utm_source") === "meta" ? "ads-artist" : "website"));
-  if (q.get("utm_source") !== "meta") APPLY_URL = "https://booking.rapville.uk/survey-o";
-  if (h.length) APPLY_URL += "?" + h.join("&");
+  if (!q.get("source")) h.push("source=" + (paid ? "ads-artist" : "website"));
+  var src = (paid ? SURVEY_PAID : SURVEY_ORGANIC) + (h.length ? "?" + h.join("&") : "");
+  var f = document.getElementById("applyFrame");
+  if (f) { f.id = paid ? "bGFX9eQIWEDZ0nFQwsvS" : "jlnv7RpHb2BeVh2w10gB"; f.src = src; }
+  var sc = document.createElement("script"); sc.src = "https://app.rapville.uk/js/form_embed.js"; document.body.appendChild(sc);
 })();
-if (APPLY_URL) document.querySelectorAll("a.apply").forEach(function(a){ a.href = APPLY_URL; a.target = "_blank"; a.rel = "noopener"; });
+function goApply(e){ if (e) e.preventDefault(); var t = document.getElementById("apply"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); if (window.whop) whop.track("view_content"); }
+document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.apply"); if (a) { var cm = document.getElementById("cm"); if (cm && cm.contains(a)) { var x = document.getElementById("cmX"); if (x) x.click(); } goApply(e); } });
 
 // VSL: custom player, no duration shown
 (function(){
@@ -550,7 +562,7 @@ var CASEDATA = {"demxntia": {"n": "Demxntia", "h": "24K to 180K followers in one
     document.getElementById("cmTitle").textContent=c.n;
     var st=(c.s||[]).map(function(x){return "<div><b>"+esc(x.v)+"</b><span>"+esc(x.l)+"</span></div>";}).join("");
     var beats=[["Before",c.b],["What we did",c.d],["Result",c.r]].filter(function(b){return b[1];}).map(function(b){return '<div class="cm-beat"><h4>'+b[0]+'</h4><p>'+esc(b[1])+'</p></div>';}).join("");
-    document.getElementById("cmBody").innerHTML='<p class="cm-hook">'+esc(c.h)+'</p>'+(st?'<div class="cm-stats">'+st+'</div>':(c.cal?'<p class="cm-hook" style="color:var(--acc)">'+esc(c.cal)+'</p>':''))+beats+'<a class="btn apply" href="'+(window.APPLY_URL||"#apply")+'" target="_blank" rel="noopener">Start Your Application ↗</a>';
+    document.getElementById("cmBody").innerHTML='<p class="cm-hook">'+esc(c.h)+'</p>'+(st?'<div class="cm-stats">'+st+'</div>':(c.cal?'<p class="cm-hook" style="color:var(--acc)">'+esc(c.cal)+'</p>':''))+beats+'<a class="btn apply" href="#apply">Start Your Application ↗</a>';
     cm.classList.add("on"); sc.classList.add("on"); document.documentElement.style.overflow="hidden";
     cm.scrollTop=0; document.getElementById("cmX").focus();
   }
