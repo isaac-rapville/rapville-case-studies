@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAPVILLE x Eli-Mac: Content Strategy</title>
+<meta name="claude:search" content="A content strategy page for Eli-Mac, a Filipino American island soul artist from Hawaii, from a music marketing agency. Covers where she is, what's working, why views aren't turning into streams, Know Like Trust, the content infrastructure, the HLEVF framework, formats and a song-by-song plan for her third album. Clean white and purple with guava pink and palm green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a strategist writing to an artist with real credentials whose views aren't turning into listeners yet
+   IDEA: island soul on clean white paper: purple and navy with guava pink and palm green, a soft wave running through the bands
+   PICTURE: her own stage and editorial photos; the views-to-fans leak diagram; the infrastructure flow
+   COLOUR and TYPE: white, navy #1B2A4A headings, purple accents, guava #e8577a, palm #2f8f6b, sun #f4b942; Space Grotesk display, Inter body, IBM Plex Mono data
+   LAYOUT: full-width bands, rounded cards, sticky section links */
+:root{--navy:#1B2A4A;--purple:#6B3FD4;--lav:#f3effc;--guava:#e8577a;--palm:#2f8f6b;--sun:#f4b942;--ink:#1f2433;--mute:#5d6478;--line:#e4e0f0;--bg:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;color:var(--navy);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:22px}
+p{max-width:70ch}a{color:var(--purple)}
+.band{padding:clamp(36px,5.5vw,80px) max(5vw,18px);position:relative}.wrap{max-width:1180px;margin:0 auto;position:relative}
+.alt{background:var(--lav)}
+.deep{background:var(--navy);color:#eae6f7}.deep h2,.deep h3{color:#fff}.deep .lead{color:#c8c1e3}.deep a{color:var(--sun)}
+.lead{color:var(--mute);font-size:18px}
+.kick{display:inline-block;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);background:#fff;border:1.5px solid var(--purple);padding:4px 10px;border-radius:999px;margin:0 0 14px}
+.deep .kick{background:transparent;color:var(--sun);border-color:var(--sun)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(27,42,74,.07)}
+.wave{display:block;width:100%;height:40px}
+.mono{font-family:"IBM Plex Mono",monospace}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:linear-gradient(160deg,#fff 0%,#f6f1ff 55%,#ffe9ef 100%);overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,60px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,88px)}.hero h1 span{color:var(--purple)}
+.hero .line{font-size:clamp(20px,2.2vw,26px);font-family:"Space Grotesk",sans-serif;color:var(--navy);max-width:560px;margin:0 0 6px}
+.hero .sub{color:var(--mute);max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:620px}
+.stat{padding:12px 14px;background:#fff;border-radius:14px;border:1.5px solid var(--line);border-top:5px solid var(--purple)}
+.stat:nth-child(2){border-top-color:var(--guava)}.stat:nth-child(3){border-top-color:var(--palm)}
+.stat b{display:block;font:600 clamp(22px,2.8vw,30px) "IBM Plex Mono",monospace;color:var(--navy)}.stat span{font-size:13.5px;font-weight:600;color:var(--mute)}
+.pics{position:relative;height:clamp(420px,46vw,580px)}
+.pic{position:absolute;overflow:hidden;border-radius:22px;border:6px solid #fff;box-shadow:0 20px 50px rgba(27,42,74,.18)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.a{width:60%;height:88%;right:0;top:0}.pic.b{width:46%;height:62%;left:0;bottom:0;transform:rotate(-3deg)}
+.sticker{position:absolute;left:34%;top:4%;z-index:3;background:var(--sun);color:var(--navy);font:700 15px "Space Grotesk",sans-serif;padding:8px 14px;border-radius:999px;transform:rotate(-6deg)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line);display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,18px)}
+.nav a{color:var(--navy);text-decoration:none;white-space:nowrap;font-size:14px;font-weight:600;flex:none}.nav a:hover{color:var(--purple)}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}.pics{height:430px}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.nav{position:static}}
+
+.where{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;gap:10px}
+.fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 16px}
+.fact b{font:600 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--purple);padding-top:3px}
+.songs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.songs span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;color:var(--navy)}
+.big{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;color:var(--purple)}
+@media(max-width:860px){.where{grid-template-columns:minmax(0,1fr)}}
+
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.wk{padding:20px}.wk .tag{font:600 12px "IBM Plex Mono",monospace;color:var(--palm);text-transform:uppercase;letter-spacing:.08em}
+.wk h3{font-size:20px;margin:6px 0}.wk p{margin:0;font-size:15.5px}
+@media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+
+.yours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.q{padding:18px}.q h3{font-size:19px;margin-bottom:2px}.q p{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+textarea{width:100%;min-height:80px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:#fbfaff;border:1.5px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+textarea:focus{outline:3px solid var(--purple);outline-offset:1px}
+.rush{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.rush .q input{width:100%;font:600 17px "Space Grotesk",sans-serif;color:var(--navy);border:0;border-bottom:2px solid var(--purple);background:transparent;padding:4px 0;margin-bottom:10px}
+.rush .q input:focus{outline:none;border-bottom-color:var(--guava)}
+.saved{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.yours{grid-template-columns:repeat(2,minmax(0,1fr))}.rush{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.yours,.rush{grid-template-columns:minmax(0,1fr)}}
+
+.leak{padding:clamp(18px,3vw,30px);margin-top:20px;background:#fff;color:var(--ink)}
+.leak svg{width:100%;height:auto;display:block}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pb{padding:22px;background:#24365e;border:1.5px solid #3a4c7a;border-radius:16px}
+.pb .n{font:600 14px "IBM Plex Mono",monospace;color:var(--sun)}
+.pb h3{font-size:22px;margin:4px 0 8px}.pb p{margin:0 0 8px;color:#d9d4ef;font-size:15.5px}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;max-width:560px}
+.ev img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:2px solid #fff;display:block}
+.ev figcaption{grid-column:1/-1;font-size:13.5px;color:#c8c1e3}
+@media(max-width:900px){.probs{grid-template-columns:minmax(0,1fr)}}
+
+.klt{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;overflow:hidden;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.klt th,.klt td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1.5px solid var(--line);font-size:15.5px}
+.klt th{background:var(--navy);color:#fff;font:600 13px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.klt td:first-child{font:700 18px "Space Grotesk",sans-serif;color:var(--purple);width:110px}
+.klt tr:last-child td{border-bottom:0}
+.ok{color:var(--palm);font-weight:700}.gap{color:var(--guava);font-weight:700}
+.tblwrap{overflow-x:auto}
+
+.flow{padding:clamp(18px,3vw,30px);margin-top:22px}
+.flow svg{width:100%;height:auto;display:block}
+.mech{margin-top:18px;padding:16px 20px;background:var(--lav);border-radius:12px;max-width:860px}
+
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 26px}
+.formula span{font:700 clamp(17px,2.2vw,24px) "Space Grotesk",sans-serif;color:var(--navy);padding:8px 18px;border-radius:999px;background:#fff}
+.formula i{font-style:normal;font-size:26px;font-weight:700;color:var(--sun)}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.keys button{font:inherit;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;cursor:pointer;text-align:left;min-height:92px}
+.keys button b{display:block;font:700 44px "Space Grotesk",sans-serif;line-height:.9;color:var(--purple)}
+.keys button span{font-size:14px;font-weight:700}
+.keys button[aria-selected=true]{background:var(--purple);color:#fff;border-color:var(--purple)}.keys button[aria-selected=true] b{color:var(--sun)}
+.tabp{padding:clamp(20px,3vw,30px);margin-top:14px;color:var(--ink)}
+.tabp h3{font-size:clamp(22px,2.6vw,30px)}
+.you{background:var(--lav);border-radius:12px;padding:14px 16px;margin-top:14px}.you b{color:var(--purple)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{border:1.5px solid var(--navy);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--navy);font-weight:600;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center;background:#fff}
+.links a:hover{background:var(--sun)}
+.vis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.vis a{display:block;text-decoration:none;color:var(--ink);background:#fbfaff;border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.vis a b{display:block;font:700 17px "Space Grotesk",sans-serif;color:var(--navy)}.vis a span{font-size:13.5px;color:var(--mute)}
+.proof{display:inline-block;background:var(--sun);color:var(--navy);font:600 12.5px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:6px;margin:0 6px 8px 0}
+@media(max-width:760px){.keys{gap:6px}.keys button{padding:10px 6px;min-height:72px}.keys button b{font-size:30px}.keys button span{font-size:11px}.vis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.disc{padding:16px 20px;margin:16px 0 6px;max-width:900px}
+.group{margin-top:40px}.group h3{font-size:clamp(22px,2.4vw,30px)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.idea{padding:22px;display:flex;flex-direction:column}
+.idea .num{align-self:flex-start;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;padding:4px 10px;border-radius:999px}
+.idea .num.u{background:var(--guava)}
+.idea h3{font-size:23px;margin:10px 0 6px}.idea p{font-size:15.5px;margin:0 0 8px}
+.idea .them{border-left:4px solid var(--purple);padding:6px 0 6px 12px;background:var(--lav);border-radius:0 8px 8px 0}
+.verdict{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.verdict button{font:600 14px Inter,sans-serif;border:1.5px dashed var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer}
+.verdict button[aria-pressed=true]{border-style:solid;background:var(--purple);border-color:var(--purple);color:#fff}
+.embs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.ew{background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.ew iframe{display:block;width:100%;height:560px;border:0;background:#fff}
+.ew a{display:block;padding:8px 12px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--navy);border-top:1.5px solid var(--line)}
+.ew>a:only-child{padding:16px 14px;background:var(--sun);border:0}
+.webnote{background:var(--purple);color:#fff;border-radius:12px;padding:14px 18px;margin:16px 0 0;max-width:900px}.webnote a{color:var(--sun);font-weight:700}
+@media(max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+
+.map{display:grid;gap:14px;margin-top:22px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);gap:16px;padding:18px 20px;align-items:start}
+.row .stage{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;justify-self:start}
+.s1{background:#e6f4ee;color:var(--palm)}.s2{background:#fde8ee;color:#b8365a}.s3{background:#fff4dc;color:#8a6110}
+.row h3{font-size:20px;margin:0 0 4px}.row p{margin:0;font-size:15px;color:var(--mute)}
+.row ul{margin:0;padding-left:18px;font-size:15px}.row li{margin:3px 0}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--navy);color:#d9d4ef;padding:clamp(36px,5vw,64px) max(5vw,18px)}
+footer .q{font:700 clamp(24px,3vw,36px) "Space Grotesk",sans-serif;color:#fff;max-width:30ch;line-height:1.2;margin:0 0 22px}
+footer b{color:#fff;font:700 24px "Space Grotesk",sans-serif;display:block}
+footer .tel{font-family:"IBM Plex Mono",monospace;color:var(--sun);margin-top:4px}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap grid">
+<div>
+<p class="kick">Content strategy</p>
+<h1>RAPVILLE x <span>Eli-Mac</span></h1>
+<p class="line">Island soul with the credentials to go global. Now the content has to turn people who watch you into people who stream you.</p>
+<p class="sub">Built around your third album, and your goal of taking the music to stages in other countries.</p>
+<div class="stats">
+<div class="stat"><b>227K</b><span>Spotify monthly listeners</span></div>
+<div class="stat"><b>126K</b><span>Instagram followers</span></div>
+<div class="stat"><b>Album 3</b><span>in mastering now</span></div>
+</div>
+</div>
+<div class="pics" aria-hidden="true">
+<div class="pic a"><img src="img/hero.jpg" alt=""></div>
+<div class="pic b"><img src="img/live.jpg" alt=""></div>
+<div class="sticker">Island soul</div>
+</div>
+</div></header>
+
+<nav class="nav" aria-label="Sections">
+<a href="#where">Where you are</a><a href="#working">What's working</a><a href="#world">Your world</a><a href="#problems">The problem</a><a href="#klt">Know, like, trust</a><a href="#infra">How it runs</a><a href="#hlevf">HLEVF</a><a href="#formats">Formats</a><a href="#songs">The song plan</a>
+</nav>
+
+<section class="band" id="where"><div class="wrap where">
+<div>
+<p class="kick">Where you are</p>
+<h2>You've already done what most artists never do</h2>
+<p>Eli-Mac is Camile spelled backwards. Filipino American, from Hawaii, and one of the few artists who can say they made the top 10 on American Idol and recorded at Tuff Gong in Jamaica with Stephen Marley.</p>
+<p>Your sound is island soul: roots reggae blended with hip-hop and R&amp;B. You tour the US, you're strong live, and Guava Jelly won Single of the Year at the Hawaii Music Awards.</p>
+<p>Your third album is in mastering now. You want to play shows in other countries and build a fanbase around the world. And you named the exact problem standing in the way: <b>"Converting views into fans who stream my music."</b></p>
+<p class="big">This page is about that one problem. None of the ideas here are final. They're strategic starting points so you can see what feels like you.</p>
+</div>
+<div class="facts">
+<div class="card fact"><b>Sound</b><span>Roots reggae, hip-hop and R&amp;B: island soul</span></div>
+<div class="card fact"><b>Credentials</b><span>American Idol top 10. Guava Jelly, recorded at Tuff Gong with Stephen Marley, Hawaii Music Award Single of the Year</span></div>
+<div class="card fact"><b>Live</b><span>Touring the US. A strong live performer</span></div>
+<div class="card fact"><b>Next</b><span>Album 3, in mastering now</span></div>
+<div class="card fact"><b>Goal</b><span>Shows in other countries and a global fanbase</span></div>
+<div class="songs"><span>Mr Sensi</span><span>Résumé ft. Collie Buddz</span><span>They Don't Know</span><span>Young Soul Rebel ft. Likkle Mai</span><span>Can't Get Enough</span><span>First Love</span><span>Dub Stop</span><span>Roots Girl ft. Paula Fuga &amp; Nattali Rize</span><span>Guava Jelly</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="working"><div class="wrap">
+<p class="kick">Credit where it's due</p>
+<h2>What's already working</h2>
+<div class="wgrid">
+<div class="card wk"><span class="tag">Credibility</span><h3>American Idol, top 10</h3><p>A national stage and a story people already half-know. Most artists would build a whole campaign out of that.</p></div>
+<div class="card wk"><span class="tag">Credibility</span><h3>Tuff Gong and Stephen Marley</h3><p>Recording Guava Jelly in Jamaica with Stephen Marley, then winning Single of the Year with it, puts you inside the culture, not next to it.</p></div>
+<div class="card wk"><span class="tag">Live</span><h3>A live show that works</h3><p>You tour the US and you're strong on stage. That's a superpower: the emotion in the room is content most artists can't create.</p></div>
+<div class="card wk"><span class="tag">Catalogue</span><h3>Songs ready to work again</h3><p>Mr Sensi, Résumé with Collie Buddz, Young Soul Rebel, Roots Girl. A catalogue with features and real songs we can remarket before album 3 lands.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<p class="kick">Your world</p>
+<h2>Who you look up to, and who you're talking to</h2>
+<p class="lead">Before we plan a single video, we agree on these. Fill them in here and bring them to our next call. Your answers stay in this browser.</p>
+<h3 style="margin-top:26px">Your Mount Rushmore</h3>
+<p class="lead" style="font-size:16px">The artists whose music and brand you most admire, and what you'd take from each.</p>
+<div class="rush" id="rush"></div>
+<h3 style="margin-top:34px">Your ideal listener</h3>
+<div class="yours" id="listener"></div>
+<h3 style="margin-top:34px">Your visual identity</h3>
+<p class="lead" style="font-size:16px">The look people would know with your face covered.</p>
+<div class="yours" id="identity"></div>
+<p class="saved">Your answers save in this browser only.</p>
+</div></section>
+
+<section class="band deep" id="problems"><div class="wrap">
+<p class="kick">The critical problem</p>
+<h2>Why views aren't turning into streams</h2>
+<p class="lead">People watch you. Then they leave without ever hearing a song. Here's where they drop off.</p>
+<div class="card leak"><svg viewBox="0 0 760 200" role="img" aria-label="A funnel from views to followers to listeners to fans, with leaks at each step">
+<g font-family="Inter" font-size="14" font-weight="700" fill="#1B2A4A">
+<path d="M20 30 H200 L180 170 H40Z" fill="#6B3FD4" opacity=".9"/><text x="110" y="105" text-anchor="middle" fill="#fff">Views</text>
+<path d="M220 45 H380 L362 155 H238Z" fill="#6B3FD4" opacity=".7"/><text x="300" y="105" text-anchor="middle" fill="#fff">Watched to the end</text>
+<path d="M400 60 H540 L525 140 H415Z" fill="#6B3FD4" opacity=".5"/><text x="470" y="105" text-anchor="middle" fill="#fff">Heard the song</text>
+<path d="M560 75 H680 L668 125 H572Z" fill="#2f8f6b"/><text x="620" y="105" text-anchor="middle" fill="#fff">Streams</text>
+<g fill="#e8577a" font-size="12.5"><text x="200" y="190" text-anchor="middle">No hook</text><text x="390" y="190" text-anchor="middle">No lyrics, no emotion</text><text x="550" y="190" text-anchor="middle">Not about the music</text></g>
+</g></svg></div>
+<div class="probs">
+<div class="pb"><span class="n">01</span><h3>The emotional gap</h3><p>The page is funny and relatable. The music is soulful and deep. Someone who laughs at a meme has no reason to think "I need to hear her song." The personality has to lead into the music, not replace it.</p></div>
+<div class="pb"><span class="n">02</span><h3>No lyrics on screen</h3><p>Most people scroll with the sound off. If the words aren't on screen, the song never reaches them. Your best lines are the thing people quote, comment and send to a friend.</p></div>
+<div class="pb"><span class="n">03</span><h3>No hooks into the song</h3><p>A view is the first second. Without a visual hook that stops the scroll and points at the song, the view ends before the music starts.</p></div>
+</div>
+<figure class="ev"><img src="img/ev1.jpg" alt="Recent meme-style post"><img src="img/ev2.jpg" alt="Recent meme-style post"><img src="img/ev3.jpg" alt="Recent meme-style post"><figcaption>Three recent posts. Funny and very you, and that's worth keeping. But none of them leads anyone to a song.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="klt"><div class="wrap">
+<p class="kick">Know, like, trust</p>
+<h2>People know you. They don't know your music yet.</h2>
+<p class="lead">Fans stream artists they know, like and trust. Right now that's true of the person, not the songs.</p>
+<div class="tblwrap"><table class="klt">
+<tr><th></th><th>You, the person</th><th>Your music</th></tr>
+<tr><td>Know</td><td><span class="ok">Strong.</span> Idol, Hawaii, your humour. People recognise you.</td><td><span class="gap">Weak.</span> Most viewers couldn't name one of your songs.</td></tr>
+<tr><td>Like</td><td><span class="ok">Strong.</span> Funny, warm, relatable. People enjoy you.</td><td><span class="gap">Untested.</span> They rarely hear enough of a song to decide.</td></tr>
+<tr><td>Trust</td><td><span class="ok">Strong.</span> Idol, Tuff Gong, Stephen Marley, a live show that works.</td><td><span class="gap">Hidden.</span> The credentials exist, but the content doesn't connect them to the songs.</td></tr>
+</table></div>
+</div></section>
+
+<section class="band" id="infra"><div class="wrap">
+<p class="kick">How it runs</p>
+<h2>You make the music. We run the content.</h2>
+<div class="card flow"><svg viewBox="0 0 900 170" role="img" aria-label="Eli-Mac feeds strategy, shoot, edit and post, which leads to being everywhere">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6B3FD4"/></marker></defs>
+<g font-family="Space Grotesk" font-weight="700" font-size="17" text-anchor="middle">
+<rect x="10" y="50" width="130" height="70" rx="16" fill="#1B2A4A"/><text x="75" y="91" fill="#fff">Eli-Mac</text>
+<g fill="#f3effc" stroke="#6B3FD4" stroke-width="2"><rect x="185" y="50" width="120" height="70" rx="16"/><rect x="335" y="50" width="120" height="70" rx="16"/><rect x="485" y="50" width="120" height="70" rx="16"/><rect x="635" y="50" width="100" height="70" rx="16"/></g>
+<text x="245" y="91" fill="#1B2A4A">Strategy</text><text x="395" y="91" fill="#1B2A4A">Shoot</text><text x="545" y="91" fill="#1B2A4A">Edit</text><text x="685" y="91" fill="#1B2A4A">Post</text>
+<rect x="770" y="40" width="120" height="90" rx="45" fill="#2f8f6b"/><text x="830" y="83" fill="#fff" font-size="15">Everywhere</text><text x="830" y="102" fill="#fff" font-size="12" font-family="Inter">every day</text>
+<g stroke="#6B3FD4" stroke-width="3" marker-end="url(#a)"><path d="M142 85H180"/><path d="M307 85H330"/><path d="M457 85H480"/><path d="M607 85H630"/><path d="M737 85H765"/></g>
+</g></svg></div>
+<div class="mech"><b>Think of a mechanic.</b> When your car breaks, you don't spend three months learning to fix it on YouTube. You take it to someone who does it every day. You stay the artist. We plan the content, film it, edit it and post it, so one shoot day becomes weeks of videos and you're everywhere while you focus on the album and the shows.</div>
+</div></section>
+
+<section class="band deep" id="hlevf"><div class="wrap">
+<p class="kick">The science</p>
+<h2>How a song actually breaks on short-form</h2>
+<div class="formula"><span>Creative diversity</span><i>×</i><span>Volume</span><i>+</i><span>Visual identity</span></div>
+<p class="lead">Every video we make for you is built on five things. Tap each letter.</p>
+<div class="keys" role="tablist" id="keys"></div>
+<div class="card tabp" role="tabpanel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="formats"><div class="wrap">
+<p class="kick">Formats</p>
+<h2>Ideas for album 3</h2>
+<div class="card disc">These aren't final. They're starting points so you can see what feels like you. Mark each one "That's me" or "Not me". There's no such thing as copying content: every format becomes yours once it carries your sound, your look and your world. The examples are from other genres on purpose; we translate each one into island soul.</div>
+<div class="webnote" id="webNote" hidden>The example videos play inside each idea on the web version of this page: <a href="https://rapville-case-studies.netlify.app/eli-mac-p7k3q/#formats">open it here</a>.</div>
+<div id="ideaGroups"></div>
+</div></section>
+
+<section class="band" id="songs"><div class="wrap">
+<p class="kick">The song plan</p>
+<h2>Which songs, in which order</h2>
+<p class="lead">Warm the audience with songs that already exist, then land the album 3 singles on people who are already listening.</p>
+<div class="map">
+<div class="card row"><span class="stage s1">1. Remarket</span><div><h3>Mr Sensi</h3><p>Warm the market first with a song that's already out.</p></div><ul><li>Skit hook, then the song: keep the humour, make it lead into the music</li><li>The headphone switch</li><li>Lyrics on screen, in one consistent font</li></ul></div>
+<div class="card row"><span class="stage s1">1. Remarket</span><div><h3>Résumé ft. Collie Buddz</h3><p>A feature that brings his audience to yours.</p></div><ul><li>The background story: someone acting out the song behind you</li><li>The split screen, if Collie Buddz joins in</li><li>Location switch on the beat</li></ul></div>
+<div class="card row"><span class="stage s1">1. Remarket</span><div><h3>Guava Jelly</h3><p>Your credentials, told as a story.</p></div><ul><li>The Tuff Gong story: how the song was made, then the song</li><li>Live capture with the crowd singing it back</li></ul></div>
+<div class="card row"><span class="stage s3">2. Test</span><div><h3>Album 3 snippets</h3><p>30 to 40% of an unreleased song, tested before release.</p></div><ul><li>Each snippet goes out in several formats</li><li>The one the audience reacts to becomes the first single</li><li>Your management controls which snippets we use and when</li></ul></div>
+<div class="card row"><span class="stage s2">3. Release</span><div><h3>Album 3 singles</h3><p>One at a time, each with its own run of formats.</p></div><ul><li>The winning format from the test, run with volume and variety</li><li>The island-to-the-world location switch</li><li>The listening party and live capture on tour</li></ul></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p class="q">The voice, the credentials and the live show are already there. Now we make sure every view finds the music.</p>
+<b>Isaac</b>Vice President, RAPVILLE
+<div class="tel">+1 332 260 6832</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem("eli_"+k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem("eli_"+k,v)}catch(e){}}};
+const bind=root=>root.querySelectorAll("[data-k]").forEach(t=>{t.value=store.get(t.dataset.k);t.addEventListener("input",()=>store.set(t.dataset.k,t.value))});
+
+const rush=document.getElementById("rush");
+rush.innerHTML=[1,2,3,4].map(i=>`<div class="card q"><input aria-label="Artist ${i}" placeholder="Artist ${i}" data-k="r${i}"><textarea aria-label="What you'd take from artist ${i}" placeholder="What would you take from them?" data-k="rw${i}"></textarea></div>`).join("");
+bind(rush);
+
+const L=[["Age","How old are they, roughly?"],["Gender","Mostly women, men, everyone?"],["Fashion","What are they wearing?"],["Where they find music","TikTok, Reels, Spotify playlists, radio, festivals?"],["Playlist neighbours","Which artists sit next to you on their playlists?"],["Where they live","Hawaii, the US mainland, and which countries next?"]];
+const lis=document.getElementById("listener");
+lis.innerHTML=L.map(([t,h],i)=>`<div class="card q"><h3>${t}</h3><p>${h}</p><textarea aria-label="${t}" data-k="l${i}"></textarea></div>`).join("");
+bind(lis);
+const V=[["Archetype","Who are you on screen? The island queen, the girl next door, the roots rebel?"],["Colour palette",""],["Hair, make-up and fashion",""],["Locations","Shorelines, studios, stages, the places you're from?"],["Lyric font","One font, every video."],["Signature motif or prop",""]];
+const vi=document.getElementById("identity");
+vi.innerHTML=V.map(([t,h],i)=>`<div class="card q"><h3>${t}</h3>${h?`<p>${h}</p>`:""}<textarea aria-label="${t}" data-k="v${i}"></textarea></div>`).join("");
+bind(vi);
+
+const A=(h,t)=>`<a href="${h}">${t}</a>`;
+const H=[
+{k:"H",t:"Hook",body:`<h3>Hook: earn the first second</h3><p><span class="proof">161M views</span>Citizen's video stacks three hooks in one: the Snapchat hook, the tape measure hook and the subway hook. Each one alone would stop a scroll.</p><div class="links">${A("https://www.instagram.com/reel/DZUUknXpo4S/","Watch the Citizen hook")}${A("https://miro.com/app/board/uXjVESQrQnI=/?share_link_id=69309936030","More hooks on our board")}</div><div class="you"><b>For you:</b> your humour is already a hook. The change is that the joke now opens the door to a song instead of ending the video.</div>`},
+{k:"L",t:"Lyrics",body:`<h3>Lyrics: let them read the line</h3><p>Most people scroll on mute. Lyrics on screen let someone feel the song with the sound off, and turn your best line into the thing people quote and share.</p><div class="you"><b>For you:</b> one consistent lyric font across every video. It's the fastest piece of visual identity you can own.</div>`},
+{k:"E",t:"Emotion",body:`<h3>Emotion: make them feel it</h3><p><span class="proof">10.6M views</span><span class="proof">500K followers</span>Dyce's video is in the comments for one reason: people say they got goosebumps. Emotional reactions, a colour palette built for the mood, and the musician at the centre.</p><div class="links">${A("https://www.instagram.com/reel/DRZu-hnCFRT/","Watch the Dyce video")}${A("https://www.instagram.com/reel/C2hh7-0M_-Z/","A show captured with emotion")}</div><div class="you"><b>For you:</b> your live show already creates this every night. We film the crowd, not just the stage.</div>`},
+{k:"V",t:"Visual identity",body:`<h3>Visual identity: one world, every post</h3><p>Every one of these artists calls out to their listener. Open any two of their videos and you'd know they belong together.</p><div class="vis">${A("https://www.instagram.com/jasonderulo/","<b>Jason Derulo</b><span>The superstar</span>")}${A("https://www.instagram.com/demxntia/","<b>Dementia</b><span>Indie pop-rock</span>")}${A("https://www.instagram.com/ayodyce/","<b>Dyce</b><span>The party boy</span>")}${A("https://www.instagram.com/caixukun/","<b>Cai Xukun</b><span>The rock star</span>")}${A("https://www.instagram.com/citizen_theartist/","<b>Citizen</b><span>The movie star</span>")}</div><div class="you"><b>For you:</b> island soul is already a world. We make it the thing people recognise from a single frame, everywhere you go.</div>`},
+{k:"F",t:"Frequency",body:`<h3>Frequency: find the format, then run it</h3><p><span class="proof">0 to 1M streams in a month</span><span class="proof">40+ posts, one song</span>Tyler Lewis posted over 40 unique videos around one song, tested formats, found the winner, then ran it. 118K followers, about 500K monthly listeners.</p><div class="links">${A("https://www.instagram.com/tylerlwsmusic/reels/","See Tyler's reels")}</div><div class="you"><b>For you:</b> every remarketed song and every album 3 single gets enough formats to find its winner.</div>`}
+];
+const keys=document.getElementById("keys"),panel=document.getElementById("panel");
+keys.innerHTML=H.map((h,i)=>`<button role="tab" aria-selected="${i===0}" aria-controls="panel"><b>${h.k}</b><span>${h.t}</span></button>`).join("");
+const show=i=>{keys.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j));panel.innerHTML=H[i].body};
+keys.querySelectorAll("button").forEach((b,i)=>{b.addEventListener("click",()=>show(i));b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=(i+(e.key==="ArrowRight"?1:4))%5;show(n);keys.children[n].focus()}})});
+show(0);
+
+const WEB=/netlify\.app$/.test(location.hostname);
+if(!WEB){const w=document.getElementById("webNote");if(w)w.hidden=false}
+const emb=u=>{let m=u.match(/instagram\.com\/(?:reels?|p)\/([^\/?]+)/);if(m)return `https://www.instagram.com/reel/${m[1]}/embed/`;m=u.match(/tiktok\.com\/.*\/video\/(\d+)/);if(m)return `https://www.tiktok.com/embed/v2/${m[1]}`;m=u.match(/youtu\.be\/([\w-]+)/);if(m)return `https://www.youtube.com/embed/${m[1]}`;return ""};
+const media=links=>WEB?`<div class="embs">${links.map(([u,t])=>{const e=emb(u);return e?`<div class="ew"><iframe loading="lazy" src="${e}" title="${esc(t)}" allowfullscreen scrolling="no"></iframe><a href="${u}" target="_blank" rel="noopener">${t}</a></div>`:`<div class="ew"><a href="${u}" target="_blank" rel="noopener">${t}</a></div>`}).join("")}</div>`:`<div class="links">${links.map(l=>A(l[0],l[1])).join("")}</div>`;
+
+const groups=[
+{h:"Unique to you",d:"Formats built from your own story.",u:1,ideas:[
+{t:"The Tuff Gong story",d:"Open on the story people don't know: you flew to Jamaica and recorded Guava Jelly at Tuff Gong with Stephen Marley. Tell it in one line over the visuals, then the song takes over.",them:"For you: your credentials become the hook, and the song is the payoff. Works for Guava Jelly and any song with a story behind it.",links:[]},
+{t:"Camile, backwards",d:"Eli-Mac is Camile spelled backwards. A video that plays in reverse, then snaps forward as the beat drops, with the name reveal on screen.",them:"For you: a signature format no one else can own, and an easy way to tell new listeners who you are.",links:[]},
+{t:"From the island to the world",d:"The same performance, cutting from the Hawaiian shoreline to new places on every beat drop. Each new location is a country you want to play.",them:"For you: your goal, turned into a format. Every new city you tour becomes a new location in the cut.",links:[["https://www.instagram.com/reel/DdgritgNi0a/","Location switch example"]]}
+]},
+{h:"Hooks that lead into the song",d:"Your personality stays. It just points at the music now.",ideas:[
+{t:"Skit hook, then the song",d:"A short skit in your usual humour, then the song takes over and the lyrics land on screen.",them:"For you: you already post skits. This version ends in Mr Sensi instead of ending on the joke.",links:[["https://www.instagram.com/reel/DQqiBJIkR3D/","Skit, then the song"]]},
+{t:"The headphone switch",d:"The headphones go on, the song drops, and the world switches with it. Simple to shoot, and the song is front and centre.",them:"For you: a must for every remarketed song and every new single.",links:[["https://www.instagram.com/reel/DckizFoNK6-/","Watch the example"]]},
+{t:"The Snapchat hook with an instrument",d:"Shot like a friend's Snapchat, somewhere the instrument has no business being, then the song takes over.",them:"For you: a guitar or ukulele in the ocean or on the beach.",links:[["https://www.instagram.com/reel/DYjHHS5IiGG/","Watch the April Kay video"]]}
+]},
+{h:"Make the songs feel as big as they are",d:"Performance with emotion, story and on-screen lyrics.",ideas:[
+{t:"Lyrics and performance",d:"A clean performance with the lyric on screen, big and clear. Nothing competes with the song.",them:"For you: the album 3 singles, one consistent font.",links:[["https://www.instagram.com/reel/DUeMsk7klXt/","Watch the example"]]},
+{t:"The background story",d:"You sing to camera while someone behind you acts out the story of the song.",them:"For you: made for Résumé and First Love.",links:[["https://www.instagram.com/reel/Dd4ugeTsuDt/","Watch the example"]]},
+{t:"The split screen",d:"Two halves of the frame, two sides of the same story at once.",them:"For you: a natural fit for your features. You on one side, Collie Buddz or Likkle Mai on the other, if they're up for it.",links:[["https://www.instagram.com/reel/Df830nIRE0A/","Split screen example"]]}
+]},
+{h:"Your live show",d:"Your biggest strength, filmed so it converts.",ideas:[
+{t:"Capture the show with emotion",d:"Planned capture at every show: the crowd's faces, the singalong, the moment a song hits.",them:"For you: every US date becomes content, and every new country becomes proof you're going global.",links:[["https://www.instagram.com/reel/C2hh7-0M_-Z/","A show captured with emotion"]]},
+{t:"The listening party",d:"A room full of people hearing a song for the first time, with the camera on their faces.",them:"For you: an album 3 song before anyone else hears it. Your management decides which one and when.",links:[["https://www.instagram.com/reel/DdWnhiMItui/","Watch the example"]]}
+]}
+];
+const gw=document.getElementById("ideaGroups");let n=0;
+gw.innerHTML=groups.map(g=>`<div class="group"><h3>${g.h}</h3><p class="lead">${g.d}</p><div class="ideas">${g.ideas.map(x=>{n++;return `<article class="card idea"><span class="num${g.u?" u":""}">${g.u?"Unique to you":"Idea "+n}</span><h3>${x.t}</h3><p>${x.d}</p><p class="them">${x.them}</p>${x.links.length?media(x.links):""}<div class="verdict" data-i="${n}"><button type="button" data-v="me" aria-pressed="false">That's me</button><button type="button" data-v="not" aria-pressed="false">Not me</button></div></article>`}).join("")}</div></div>`).join("");
+gw.querySelectorAll(".verdict").forEach(v=>{const k="idea"+v.dataset.i,cur=store.get(k);v.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===cur);b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";v.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",on);store.set(k,on?b.dataset.v:"")})})});
+}
+</script>
+</body>
+</html>
