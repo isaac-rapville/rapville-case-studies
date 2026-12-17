@@ -524,8 +524,11 @@ var APPLY_URL = "#apply";
     var raw; try { raw = typeof m.data === "string" ? m.data : JSON.stringify(m.data); } catch(e){ return; }
     if (!raw) return;
     try{console.log("[RV-whop] msg", m.origin, raw.slice(0,300));}catch(e){}
-    if (/booking-complete|appointment[-_ ]?(booked|created|confirmed)|booked/i.test(raw)) once("schedule");
-    else if (/survey[-_ ]?submit|form[-_ ]?submit|submitted/i.test(raw)) once("submit_application");
+    if (/booking-complete|appointment[-_ ]?(booked|created|confirmed)|booked/i.test(raw)) {
+      if (!fired.schedule && window.whop) { fired.schedule = 1; whop.track("schedule"); }
+    } else if (/survey[-_ ]?submit|form[-_ ]?submit|submitted/i.test(raw)) {
+      if (!fired.app && window.whop) { fired.app = 1; whop.track("submit_application"); }
+    }
   });
 })();
 function goApply(e){ if (e) e.preventDefault(); var t = document.getElementById("apply"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); if (window.whop) whop.track("view_content"); }
