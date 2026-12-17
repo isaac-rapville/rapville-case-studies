@@ -514,6 +514,20 @@ var APPLY_URL = "#apply";
   if (f) { f.id = paid ? "bGFX9eQIWEDZ0nFQwsvS" : "jlnv7RpHb2BeVh2w10gB"; f.src = src; }
   var sc = document.createElement("script"); sc.src = "https://app.rapville.uk/js/form_embed.js"; document.body.appendChild(sc);
 })();
+// Whop conversion events from the embedded GHL survey/calendar (iframe postMessage).
+// schedule = call booked (the event the Whop ad group optimises for); submit_application = survey sent.
+(function(){
+  var fired = {};
+  function once(ev){ if (fired[ev] || !window.whop) return; fired[ev] = 1; whop.track(ev); try{console.log("[RV-whop] fired", ev);}catch(e){} }
+  window.addEventListener("message", function(m){
+    if (!/rapville\.uk|leadconnectorhq|msgsndr|gohighlevel/.test(m.origin || "")) return;
+    var raw; try { raw = typeof m.data === "string" ? m.data : JSON.stringify(m.data); } catch(e){ return; }
+    if (!raw) return;
+    try{console.log("[RV-whop] msg", m.origin, raw.slice(0,300));}catch(e){}
+    if (/booking-complete|appointment[-_ ]?(booked|created|confirmed)|booked/i.test(raw)) once("schedule");
+    else if (/survey[-_ ]?submit|form[-_ ]?submit|submitted/i.test(raw)) once("submit_application");
+  });
+})();
 function goApply(e){ if (e) e.preventDefault(); var t = document.getElementById("apply"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); if (window.whop) whop.track("view_content"); }
 document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a.apply"); if (a) { var cm = document.getElementById("cm"); if (cm && cm.contains(a)) { var x = document.getElementById("cmX"); if (x) x.click(); } goApply(e); } });
 
