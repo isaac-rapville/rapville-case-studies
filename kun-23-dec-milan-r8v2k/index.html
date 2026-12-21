@@ -113,11 +113,11 @@ const IDEAS=[
  notes:["Train rushes in, reveals Kun as it stops or leaves","Film in the same setup as the timelapse"]},
 {n:"The grid",z:"Hotel",loc:"Penthouse, clean wall or window",o:"A",ly:"cre",d:"15 s",p:2,who:"Kun",
  notes:["Film separate parts, then build a music-video grid","Mouth, full body, top of head / hair, chest, shoes tapping","Each box cuts on a beat"]},
-{n:"TV transition: umbrella in the rain",z:"Street",loc:"Cinematic street or arcade (Galleria / Brera)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun",
+{n:"TV transition: umbrella in the rain",link:"https://www.facebook.com/reel/1659039022492405",link2:"vid/tv-transition-demo.mp4",l2name:"Our demo",z:"Street",loc:"Cinematic street or arcade (Galleria / Brera)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun",
  notes:["Authentic phone clip on a TV, then into the cinematic version","Kun walks sideways to camera, rain pouring on the umbrella","We already have the demo"],ex:"Needs artificial rain: rain machine or spray rig"},
 {n:"Paparazzi: horizontal",z:"Street",loc:"Wide pavement, Via Montenapoleone or Galleria",o:"B",ly:"cho",d:"12 s",p:1,who:"Kun, model, 2-3 as paparazzi",
  notes:["Three-way chase: the lady struts ahead","Kun almost chasing after her","Paparazzi chasing after Kun"],ex:"From the G-Eazy shoot"},
-{n:"Paparazzi: vertical reveal",z:"Street",loc:"Same street as the horizontal version",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model, paparazzi",
+{n:"Paparazzi: vertical reveal",link:"vid/paparazzi-vertical.mp4",z:"Street",loc:"Same street as the horizontal version",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model, paparazzi",
  notes:["Same chase, but she walks right past the camera","Her passing reveals Kun walking towards us","Film straight after the horizontal one"]},
 {n:"Makeup hook",z:"Hotel",loc:"Penthouse vanity or bathroom mirror",o:"A",ly:"cho",d:"10 s",p:1,who:"Kun, model",
  notes:["Flash of Kun in the background","The lady steps in front doing her makeup, then pops out","Camera keeps zooming into Kun the whole time","One lady, so she faces straight to camera"],ex:"From the G-Eazy shoot"},
@@ -239,17 +239,27 @@ function embedUrl(u){
  let m;
  if(m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/))return `https://www.instagram.com/reel/${m[1]}/embed`;
  if(m=u.match(/supercut\.ai\/(?:share|embed)\/([\w-]+)\/([\w-]+)/))return `https://supercut.ai/embed/${m[1]}/${m[2]}?embed=full`;
+ if(/facebook\.com|fb\.watch/.test(u))return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`;
  if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return `https://www.tiktok.com/embed/v2/${m[1]}`;
  if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))return `https://www.youtube.com/embed/${m[1]}`;
  return null}
 function norm(u){return (u||'').split('?')[0].replace(/\/$/,'')}
 function dupOf(k,u){const n=norm(u);for(let j=0;j<IDEAS.length;j++){if(j==k)continue;const o=get('link'+j);if(o&&norm(o)===n)return j}return -1}
+function mediaHTML(u){
+ if(/\.mp4(\?|$)/.test(u))return `<video src="${u}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000"></video>`;
+ const e=embedUrl(u);
+ if(e&&(/supercut/.test(e)||location.protocol.startsWith('http')&&!/claude|claudeusercontent/.test(location.host)))return `<iframe src="${e}" allowfullscreen loading="lazy"></iframe>`;
+ return null}
 function renderEmbed(el){
- const k=+el.dataset.k,u=get('link'+k);
+ const k=+el.dataset.k,u=get('link'+k),x=IDEAS[k];
  if(!u){el.className='embed';el.innerHTML=`<div class="hint">Paste the example video link</div><input placeholder="instagram.com/reel/..." onchange="saveLink(${k},this.value)">`;return}
- const d=dupOf(k,u),e=embedUrl(u),warn=d>=0?`<div class="dup">Already used on idea ${d+1}: ${IDEAS[d].n}</div>`:'';
- if(e&&(/supercut/.test(e)||location.protocol.startsWith('http')&&!/claude|claudeusercontent/.test(location.host))){el.className='embed has';el.innerHTML=`<button class="clear" onclick="clearLink(${k})">Change</button>${warn?'<div style="position:absolute;bottom:0;left:0;right:0;background:#fff;padding:6px">'+warn+'</div>':''}<iframe src="${e}" allowfullscreen loading="lazy"></iframe>`}
- else{el.className='embed';el.innerHTML=`<button class="clear" onclick="clearLink(${k})">Change</button><div class="hint">Example</div><a class="open" href="${u}" target="_blank" rel="noopener">${u}</a>${warn}<div class="hint" style="font-size:12px">Videos play on the hosted Netlify version</div>`}
+ const list=[[u,'Example']];if(x.link2)list.push([x.link2,x.l2name||'Example 2']);
+ const pick=+(el.dataset.pick||0),cu=list[Math.min(pick,list.length-1)][0];
+ const d=dupOf(k,u),warn=d>=0?`<div class="dup">Already used on idea ${d+1}: ${IDEAS[d].n}</div>`:'';
+ const tabs=list.length>1?`<div style="position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:6px">${list.map((l,j)=>`<button class="clear" style="position:static;${j==pick?'background:#6B3FD6;color:#fff':''}" onclick="this.closest('.embed').dataset.pick=${j};renderEmbed(this.closest('.embed'))">${l[1]}</button>`).join('')}</div>`:'';
+ const m=mediaHTML(cu);
+ if(m){el.className='embed has';el.innerHTML=`${tabs}<button class="clear" onclick="clearLink(${k})">Change</button>${warn?'<div style="position:absolute;bottom:0;left:0;right:0;background:#fff;padding:6px;z-index:2">'+warn+'</div>':''}${m}`}
+ else{el.className='embed';el.innerHTML=`${tabs}<button class="clear" onclick="clearLink(${k})">Change</button><div class="hint">Example</div><a class="open" href="${cu}" target="_blank" rel="noopener">${cu}</a>${warn}<div class="hint" style="font-size:12px">Videos play on the Netlify version</div>`}
 }
 function saveLink(k,v){v=v.trim();if(!v)return;set('link'+k,v);document.querySelectorAll('.embed').forEach(renderEmbed);tiles()}
 function clearLink(k){set('link'+k,'');document.querySelectorAll('.embed').forEach(renderEmbed);tiles()}
