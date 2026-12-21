@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUN x RAPVILLE: 23 Dec Milan shoot</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--navy:#1B2A4A;--purple:#6B3FD6;--soft:#F3EFFC;--line:#E3DDF2;--mute:#6b6b78;--red:#C8303A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.top{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#fff;z-index:5}
+.brand{font-family:'Space Grotesk';font-weight:700;color:var(--navy);letter-spacing:.02em}
+.brand b{color:var(--purple)}
+.ctrls{display:flex;gap:8px;align-items:center;font-family:'IBM Plex Mono';font-size:13px;color:var(--mute)}
+.ctrls button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--navy)}
+.ctrls button:hover{background:var(--soft)}
+.deck{position:fixed;top:52px;bottom:40px;left:0;right:0;overflow:auto}
+.slide{display:none;max-width:1180px;margin:0 auto;padding:34px 40px 40px;min-height:100%}
+.slide.on{display:block}
+.kicker{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+h1{font-family:'Space Grotesk';font-size:44px;line-height:1.05;color:var(--navy);margin:8px 0 18px}
+h2{font-family:'Space Grotesk';font-size:22px;color:var(--navy);margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:36px;align-items:start}
+.embed{border:2px dashed var(--line);border-radius:16px;aspect-ratio:9/16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:var(--soft);text-align:center;overflow:hidden;position:relative}
+.embed.has{border-style:solid;background:#000;padding:0}
+.embed iframe{width:100%;height:100%;border:0}
+.embed input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:13px 'IBM Plex Mono'}
+.embed .hint{font-size:13px;color:var(--mute)}
+.embed .open{color:var(--red);font-weight:600;word-break:break-all;font-size:13px}
+.embed .clear{position:absolute;top:8px;right:8px;font:12px 'IBM Plex Mono';background:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;z-index:2}
+.dup{color:var(--red);font-weight:600;font-size:13px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.chip .l{font:11px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.chip .v{font-weight:600;color:var(--navy);margin-top:3px;font-size:14px}
+.notes{font-size:17px;line-height:1.55}
+.notes li{margin-bottom:6px}
+.lyric{border-left:4px solid var(--purple);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;margin:14px 0}
+.lyric b{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);display:block;margin-bottom:3px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;font:14px Inter;resize:vertical}
+.tag{display:inline-block;font:11px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:20px;margin-right:6px}
+.tag.p1{background:#1B2A4A;color:#fff}.tag.p2{background:var(--soft);color:var(--purple)}.tag.p3{background:#eee;color:#666}.tag.ask{background:#FCE9EA;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:11px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+tr.brk td{background:var(--soft);color:var(--purple);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-family:'Space Grotesk';margin:0 0 6px;color:var(--navy)}
+.small{font-size:14px;color:var(--mute)}
+.flag{border:1px solid #F3C6C9;background:#FDF3F4;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.flag b{color:var(--red)}
+.ov{display:none;position:fixed;inset:52px 0 40px;overflow:auto;background:#fff;z-index:4;padding:24px 40px}
+.ov.on{display:block}
+.ov .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ov .t{border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-size:14px}
+.ov .t:hover{background:var(--soft)}
+.ov .t .n{font:11px 'IBM Plex Mono';color:var(--purple)}
+.ov .t.done{border-color:var(--purple)}
+.foot{position:fixed;bottom:0;left:0;right:0;height:40px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:12px 'IBM Plex Mono';color:var(--mute);background:#fff}
+.bar{position:fixed;top:52px;left:0;height:3px;background:var(--purple);transition:width .2s;z-index:6}
+@media (max-width:820px){.grid,.cols,.cols3{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}h1{font-size:32px}.slide{padding:24px 18px}.embed{max-width:340px;margin:0 auto}}
+@media print{
+ @page{size:A5 landscape;margin:8mm}
+ .top,.foot,.bar,.ov,.ctrls,input,.clear,textarea{display:none!important}
+ .deck{position:static;overflow:visible}
+ .slide{display:block!important;page-break-after:always;padding:0;max-width:none;min-height:0}
+ h1{font-size:24px;margin:4px 0 8px}.notes{font-size:11px}.chip .v{font-size:11px}
+ .grid{grid-template-columns:150px 1fr;gap:14px}
+ .embed{aspect-ratio:9/16;max-height:120mm}
+ table{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="brand">KUN <b>x</b> RAPVILLE · 23 Dec Milan shoot</div>
+ <div class="ctrls"><span id="count"></span><button id="prev">&larr;</button><button id="next">&rarr;</button><button id="ovb">All ideas (G)</button><button onclick="window.print()">Print A5</button></div>
+</div>
+<div class="bar" id="bar"></div>
+<div class="deck" id="deck"></div>
+<div class="ov" id="ov"><h1 style="font-size:30px">All slides</h1><p class="small">Purple border = video link added. Click any slide to jump to it.</p><div class="tiles" id="tiles"></div></div>
+<div class="foot">Left and right arrow keys to move · G for every slide · Paste a link into a box and it saves in this browser</div>
+
+<script>
+const LYR={
+ beg:{t:"Beginning (smooth lead-up)",l:"[Isaac to paste the opening lyrics]"},
+ cho:{t:"Chorus",l:"So I cry, cry in the rain / I know it won't be the same / Cry in the rain / I hide the pain in my feelings"},
+ cre:{t:"End crescendo (heavy beats, for switches)",l:"[Isaac to paste the crescendo lyrics] Cut on each big beat"}
+};
+const OUT={A:"Look A · morning",B:"Look B · afternoon",C:"Look C · dusk"};
+// p: 1 must, 2 strong, 3 if time; ask = film it, then ask Kun's team before posting
+const IDEAS=[
+{n:"Driving with the lady",z:"Car",loc:"Chauffeur car, back seat, Milan centre (Corso Venezia / Via Montenapoleone)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun, model, driver",
+ notes:["Chauffeur drives, Kun and the lady in the back","Two angles of the same take: front rear-view mirror and side wing mirror","Play the song in the car, she reacts, he stays cool"],ex:"Use both mirror angles as one video with a cut, not two posts"},
+{n:"Lift shot",link:"https://supercut.ai/share/rapville/3U3PECiQlRm8SwAr0iot8Q",z:"Hotel",loc:"Penthouse hotel lift",o:"A",ly:"cho",d:"12 s",p:1,who:"Kun, model",
+ notes:["Doors close, Kun and the lady vibing inside, doors open","Camera high in the corner, like the lift's security camera","Lift into the multi-shot with the love interest, like the Jasmine lift"]},
+{n:"Open boot hook",link:"https://www.instagram.com/reel/DZpWEraN7lU/",z:"Car",loc:"Car boot, quiet side street or hotel drive",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun",
+ notes:["Camera sits inside the boot","Boot opens, Kun looks straight down the lens and starts the chorus","Reference: Adri's open-boot hook"]},
+{n:"Headphone switch 2.0",link:"https://www.instagram.com/reel/DckizFoNK6-/",z:"Street / subway",loc:"Milan streets or a metro platform",o:"C",ly:"cho",d:"15 s",p:1,who:"Kun with the model or Jack",
+ notes:["Redo of the beach version, now somewhere organic","AirPods this time, not big headphones","He hands one AirPod over at the chorus"],ex:"Bring the new pair of Apple earphones"},
+{n:"Bandwagon in the car",link:"https://www.instagram.com/reels/DdgjfSbCwOZ/",z:"Car",loc:"Parked chauffeur car, street with a view",o:"B",ly:"beg",d:"25 s",p:1,who:"Kun, model",
+ notes:["Full acting scene. Feet on the bonnet, vibing to his song","She knocks on the window: \"Can I listen to the song?\"","He lets her in, a little skeptical","Starts near the beginning of the song; at \"So I cry\" he turns it up to max","She looks at him in awe as the chorus hits"],ex:"Runs from the beginning into the chorus. Check the hire firm allows feet on the bonnet"},
+{n:"Location switch: pouring",link:"https://www.instagram.com/reels/DdgritgNi0a/",z:"No new filming",loc:"Existing footage from the shoot",o:"-",ly:"cre",d:"12 s",p:1,who:"Edit only",
+ notes:["Built from footage we already have","Switch location on each pour and each beat"],ex:"Nothing to film on the 23rd"},
+{n:"Location switch: performance",z:"All zones",loc:"One line of the song, sung in every location of the day",o:"A/B/C",ly:"cre",d:"12 s",p:1,who:"Kun",
+ notes:["Same framing, same line, new location each beat","Grab one take in every zone as we move: suite, car, street, rooftop, subway"],ex:"Collect through the whole day"},
+{n:"Train timelapse",link:"https://www.instagram.com/reel/Dgru2AjJa5F/",z:"Subway",loc:"Milan metro platform",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun",
+ notes:["Kun still on the platform while trains and people blur past","Only Kun on the platform means very early or very late","Or do it later in the day and accept a crowd watching"]},
+{n:"Incoming train hook",link:"https://www.instagram.com/p/Dfh7OIwiwCe/",z:"Subway",loc:"Same platform as the timelapse",o:"C",ly:"cho",d:"10 s",p:1,who:"Kun",
+ notes:["Train rushes in, reveals Kun as it stops or leaves","Film in the same setup as the timelapse"]},
+{n:"The grid",z:"Hotel",loc:"Penthouse, clean wall or window",o:"A",ly:"cre",d:"15 s",p:2,who:"Kun",
+ notes:["Film separate parts, then build a music-video grid","Mouth, full body, top of head / hair, chest, shoes tapping","Each box cuts on a beat"]},
+{n:"TV transition: umbrella in the rain",z:"Street",loc:"Cinematic street or arcade (Galleria / Brera)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun",
+ notes:["Authentic phone clip on a TV, then into the cinematic version","Kun walks sideways to camera, rain pouring on the umbrella","We already have the demo"],ex:"Needs artificial rain: rain machine or spray rig"},
+{n:"Paparazzi: horizontal",z:"Street",loc:"Wide pavement, Via Montenapoleone or Galleria",o:"B",ly:"cho",d:"12 s",p:1,who:"Kun, model, 2-3 as paparazzi",
+ notes:["Three-way chase: the lady struts ahead","Kun almost chasing after her","Paparazzi chasing after Kun"],ex:"From the G-Eazy shoot"},
+{n:"Paparazzi: vertical reveal",z:"Street",loc:"Same street as the horizontal version",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model, paparazzi",
+ notes:["Same chase, but she walks right past the camera","Her passing reveals Kun walking towards us","Film straight after the horizontal one"]},
+{n:"Makeup hook",z:"Hotel",loc:"Penthouse vanity or bathroom mirror",o:"A",ly:"cho",d:"10 s",p:1,who:"Kun, model",
+ notes:["Flash of Kun in the background","The lady steps in front doing her makeup, then pops out","Camera keeps zooming into Kun the whole time","One lady, so she faces straight to camera"],ex:"From the G-Eazy shoot"},
+{n:"Wine glass actress",z:"Hotel / bar",loc:"Suite terrace or the bar",o:"A",ly:"beg",d:"10 s",p:2,who:"Model, Kun",
+ notes:["The actress with a wine glass, simple and slow","Kun comes into focus behind the glass"],ex:"Reference: Russ. The link Isaac pasted is the same one as the location switch, so a different example is needed"},
+{n:"Red car 1: heels on the roof",z:"Car",loc:"Car parked on a quiet cinematic street",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, model",
+ notes:["She sits on the roof; only knees to heels, dangling past the window","Kun visible through the window","Never see her face or body"],ex:"Check the hire firm allows someone on the roof"},
+{n:"Red car 2: lady on the bonnet",z:"Car",loc:"Same car, front three-quarter",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, model",
+ notes:["Kun in the foreground in front of the car","The lady sits on the bonnet behind him on a phone call"]},
+{n:"Red car 3: heels out the window",z:"Car",loc:"Same car, side profile",o:"B",ly:"beg",d:"10 s",p:2,who:"Kun, model",
+ notes:["She is in the front seat: only knees and heels out of the window","Kun in the back seat"]},
+{n:"Walking through Milan",z:"Street",loc:"Brera side streets or Duomo square",o:"C",ly:"beg",d:"15 s",p:3,who:"Kun",
+ notes:["Headphones in, vibing to the song, Tyler Lewis style","Low priority; grab between setups"]},
+{n:"Fisheye",z:"Any",loc:"Any zone",o:"-",ly:"cho",d:"8 s",p:3,who:"Kun",
+ notes:["Fisheye lens performance","Low priority; only if time"]},
+{n:"Top-down: the bed",z:"Hotel",loc:"Penthouse bedroom",o:"A",ly:"beg",d:"12 s",p:1,who:"Kun",
+ notes:["Straight-down shot, Kun lying on the bed","Laptop open, wired earphones plugged in, listening to the song"]},
+{n:"Top-down: the rooftop",z:"Rooftop",loc:"Hotel rooftop or terrace",o:"C",ly:"beg",d:"12 s",p:1,who:"Kun",
+ notes:["Same idea, on the ground on the rooftop","Blanket down, laptop connected to wired earphones","Drone if allowed for the big pull-out"]},
+{n:"Below the tall building",z:"Street",loc:"Porta Nuova towers (Bosco Verticale / UniCredit)",o:"B",ly:"cho",d:"8 s",p:2,who:"Kun",
+ notes:["Kun crouching, looking down into the camera","Camera low, the whole tall building above him","Still shot"]},
+{n:"Dash cam into performance",z:"Car",loc:"Chauffeur car, moving",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, driver",
+ notes:["Starts as dash cam footage","Cuts into Kun performing in the back seat"]},
+{n:"Gadget table",z:"Hotel",loc:"Penthouse table",o:"A",ly:"cho",d:"10 s",p:"ask",who:"Props",
+ notes:["Camera, MacBook, iPhone, iPad all on the table","Each one plays a different part of the music video","Shows the music video in a great light"],ex:"Film it, then ask Kun's team if they want it posted"},
+{n:"iPhone lyric video",z:"Hotel",loc:"Penthouse table",o:"A",ly:"cho",d:"10 s",p:"ask",who:"Props",
+ notes:["Two iPhones; the hook is pressing play on both","One shows the lyrics at the top, one shows the video at the bottom"],ex:"Film it, then ask Kun's team if they want it posted"},
+{n:"Appear from nowhere",z:"Street",loc:"A cinematic background (Galleria, Duomo, Brera)",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun",
+ notes:["Empty frame, then Kun walks into camera from nowhere","Only needs a great location"]},
+{n:"BTS vs the shot: iPhone",z:"Any",loc:"Any setup with the main camera",o:"-",ly:"cho",d:"10 s",p:2,who:"Kun, camera op, iPhone",
+ notes:["Someone films on an iPhone, filming the cameraman filming Kun","Cameraman-behind-cameraman is already done; this is the new version"]},
+{n:"BTS vs the shot: split screen",z:"Any",loc:"Any setup with room for a big action",o:"-",ly:"cre",d:"10 s",p:2,who:"Kun",
+ notes:["Top half: the cinematic shot. Bottom half: the BTS","Needs one big action from Kun (like the tennis-racket example)"],ex:"Decide the big action on the day"},
+{n:"Split screen: him and her",z:"Hotel / street",loc:"Two matching spots",o:"A/B",ly:"cho",d:"12 s",p:1,who:"Kun, model",
+ notes:["Male and female split screen, Dementia style","Mirror their movements across the line"]},
+{n:"Water reflection",z:"Navigli",loc:"Naviglio Grande canal",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun, model",
+ notes:["Reflection in the river, Jason Derulo style","Male and female split in the water"],ex:"Navigli is a travel move; only if the route allows"},
+{n:"Focus switch",z:"Street",loc:"Any street with depth",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun, model",
+ notes:["Focus pulls from her to him (or him to her) on the beat"]},
+{n:"Glasses on the bench",z:"Street",loc:"Bench across a street or piazza",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model",
+ notes:["Someone on a bench puts on glasses, like clearing their vision","They see Kun across the street, headphones in, singing \"So I cry\"","Or Kun is standing still, staring straight at them"]},
+{n:"Sunglasses tears",z:"Hotel / street",loc:"Close-up, soft light",o:"A",ly:"cho",d:"8 s",p:1,who:"Kun",
+ notes:["Sunglasses on, lip-syncing \"So I cry\"","A tear rolls down from under the lenses","We never see his eyes"],ex:"Look A Balenciaga shades. Tear drops: spray bottle or glycerin"},
+{n:"Mirror tears",z:"Hotel",loc:"Penthouse bathroom mirror",o:"A",ly:"cho",d:"10 s",p:1,who:"Kun",
+ notes:["Kun in front of the mirror lip-syncing, not crying","His reflection has a still face with tears running down","Reflection stares back at him"],ex:"Two passes locked off, then composite"}
+];
+
+// Bonus info slides
+const day=[
+["09:00","Glam, wardrobe, crew call at the hotel","",""],
+["10:00","ZONE 1 · Hotel penthouse (Look A)","Makeup hook, lift, mirror tears, sunglasses tears, top-down bed, grid, gadget table, iPhone lyric, wine glass, split screen (inside half)","2 h 30"],
+["12:30","Lunch + change to Look B","","45 min"],
+["13:15","ZONE 2 · Chauffeur car (Look B)","Driving with the lady, bandwagon, open boot, dash cam, red car 1-3","1 h 15"],
+["14:30","ZONE 3 · Streets (Look B)","Paparazzi x2, appear from nowhere, glasses on the bench, focus switch, below the building, TV transition (umbrella + rain)","1 h 15"],
+["15:45","Break + change to Look C","","20 min"],
+["16:05","ZONE 4 · Rooftop at sunset, about 16:45 (Look C)","Top-down rooftop, location switch takes, BTS split screen","50 min"],
+["16:55","Travel to the metro","","20 min"],
+["17:15","ZONE 5 · Subway at dark (Look C)","Headphone switch 2.0, incoming train hook, train timelapse, walking through Milan, fisheye","45 min"],
+["18:00","Wrap","",""]
+];
+
+let slides=[];
+function cover(){return `<div class="kicker">Content day · Tuesday 23 December · Milan</div><h1>Cry In The Rain:<br>the 23rd, idea by idea</h1>
+<div class="cols"><div class="notes"><p>${IDEAS.length} ideas. One idea per page. Press the right arrow to move on.</p>
+<p>Every idea has a box on the left. Paste the Instagram, TikTok or YouTube example link into it. It saves in this browser, and the page warns you if a link is used twice.</p>
+<p><span class="tag p1">Must</span><span class="tag p2">Strong</span><span class="tag p3">If time</span><span class="tag ask">Film, ask to post</span></p></div>
+<div class="card"><h3>Rules for every video</h3><ul class="notes" style="font-size:15px"><li>Use the beginning, the chorus or the end crescendo</li><li>Every video has its lyric and its duration</li><li>Every video is unique. No "versions" unless they sit inside one idea</li><li>Never use the same example link twice</li><li>Three outfits, matched to the time of day</li><li>Breaks and lunch on the call sheet</li></ul></div></div>`}
+function ideaSlide(x,i){
+ const pt={1:'<span class="tag p1">Must</span>',2:'<span class="tag p2">Strong</span>',3:'<span class="tag p3">If time</span>',ask:'<span class="tag ask">Film, ask to post</span>'}[x.p];
+ const L=LYR[x.ly];
+ return `<div class="kicker">Idea ${i+1} of ${IDEAS.length} · ${x.z}</div><h1>${x.n}</h1>
+<div class="grid"><div class="embed" data-k="${i}"></div>
+<div><div class="meta"><div class="chip"><div class="l">Location</div><div class="v">${x.loc}</div></div><div class="chip"><div class="l">Outfit</div><div class="v">${x.o==='-'?'Any':x.o.split('/').map(o=>OUT[o]).join(' / ')}</div></div><div class="chip"><div class="l">Duration</div><div class="v">${x.d}</div></div><div class="chip"><div class="l">Who</div><div class="v">${x.who}</div></div></div>
+${pt}
+<ul class="notes">${x.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+${x.ex?`<div class="flag"><b>Note:</b> ${x.ex}</div>`:''}
+<div class="lyric"><b>${L.t}</b>${L.l}</div>
+<textarea data-n="${i}" placeholder="Your notes for this idea"></textarea></div></div>`}
+function daySlide(){return `<div class="kicker">Run of day · draft</div><h1>10:00 to 18:00</h1>
+<table><tr><th>Time</th><th>Zone</th><th>Ideas</th><th>Length</th></tr>${day.map(r=>`<tr class="${r[2]?'':'brk'}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>
+<div class="flag"><b>Note:</b> sunset in Milan is about 16:45, so the rooftop is at golden hour and the subway is after dark.</div>`}
+function altSlide(){return `<div class="kicker">Note page · alternative day</div><h1>Day, rest, then night</h1>
+<div class="cols"><div class="card"><h3>Plan A · 10:00 to 18:00</h3><p class="notes">The run of day on the last page. Simple, one push, finishes at dark.</p></div>
+<div class="card"><h3>Plan B · split day</h3><ul class="notes"><li>09:00 to 15:00: hotel, car and streets in daylight</li><li>16:00 to 19:00: rest, food, reset glam</li><li>19:00 to 22:00: night shots. Rooftop with city lights, subway, headphone switch, paparazzi with flash</li></ul><p class="small">Night gives a whole new look to the same ideas. Costs: a longer day for Kun, crew overtime and the model held all evening.</p></div></div>`}
+function outfitSlide(){return `<div class="kicker">Wardrobe · from the styling board</div><h1>Three looks for the day</h1>
+<div class="cols3">
+<div class="card"><h3>Look A · morning, hotel</h3><p class="small">Board option 1</p><p class="notes" style="font-size:15px">YSL studded-collar leather biker, Andersson Bell "FRAME 001" tee over a mesh long-sleeve, Blindnoplan leather cargos, Sankuanz beanie, Balenciaga shield sunglasses, Diesel stacked belts, Our Legacy gloves, Diesel or Our Legacy boots.</p><p class="small">The black Balenciaga shades suit the sunglasses tears shot.</p></div>
+<div class="card"><h3>Look B · afternoon, car and streets</h3><p class="small">Board option 4</p><p class="notes" style="font-size:15px">Tears of Joy printed long-sleeve (the shirt leads this look), washed denim, YSL leather biker, Tears of Joy cap, Gentle Monster tinted rimless glasses, Blindnoplan belts, Diesel boots.</p><p class="small">Jacket open or off so the shirt is the hero, and so it reads differently from Look A's leather on camera.</p></div>
+<div class="card"><h3>Look C · dusk, rooftop and subway</h3><p class="small">Board option 6</p><p class="notes" style="font-size:15px">Tears of Joy black feather hoodie, Tears of Joy printed denim, Miu Miu glasses, Diesel stacked belts, Pro-Keds green trainers.</p><p class="small">The only look with no leather jacket. The feathers stand out on a platform and against a sunset.</p></div></div>
+<div class="flag"><b>Note:</b> Looks A and B both have a YSL leather biker. Keep B's jacket open or off so the two looks don't blur together in the feed.</div>
+<p class="small">Model's three outfits: to dial in once Kun confirms the model today.</p>`}
+function carSlide(){return `<div class="kicker">Cars</div><h1>Chauffeur car options</h1>
+<table><tr><th>Car</th><th>Why</th><th>Watch out</th></tr>
+<tr><td><b>Mercedes-Maybach S-Class, black</b></td><td>Modern, the real chauffeur car of rich Milan. Big back seat for two plus a camera</td><td>Easiest to hire with a driver</td></tr>
+<tr><td><b>Rolls-Royce Ghost or Phantom</b></td><td>Most iconic; the doors and the bonnet sell it in one frame</td><td>Owners rarely allow feet on the bonnet or someone on the roof</td></tr>
+<tr><td><b>Cadillac Escalade, black</b></td><td>Keeps Kun's Cadillac idea, but modern, so it matches modern outfits</td><td>Less European look</td></tr>
+<tr><td><b>Bentley Flying Spur</b></td><td>Luxe and less obvious than a Rolls</td><td>Fewer in Milan</td></tr>
+<tr><td><b>Red classic for the red-car ideas</b> (e.g. 1960s-70s Alfa Romeo or Mercedes SL)</td><td>Gives the three red-car ideas their own look</td><td>A second car and second cost. Option: shoot red-car ideas on the main car instead</td></tr></table>
+<div class="flag"><b>Recommendation:</b> one black Maybach S-Class with driver for the whole afternoon. Ask the hire firm in writing: feet on the bonnet (bandwagon), someone on the roof (red car 1), and filming from the open boot. The broken Cadillac does not fit modern outfits, so it is out.</div>`}
+function locSlide(){return `<div class="kicker">Locations to lock today</div><h1>Where we shoot</h1>
+<div class="cols"><div class="card"><h3>Hotel penthouse: kills most birds</h3><p class="notes" style="font-size:15px">Needs: bedroom (top-down), lift, mirror, table, terrace or rooftop, ideally a piano.</p><p class="small">Shortlist: Principe di Savoia Presidential Suite (terrace, pool), Bvlgari Suite (rooftop garden), Four Seasons Penthouse (private lift), Excelsior Gallia Katara Royal Suite (two terraces), Mandarin Oriental Terrace Suite, VIU Balcony Suite (rooftop). Ask each one about a piano.</p></div>
+<div class="card"><h3>The rest</h3><ul class="notes" style="font-size:15px"><li>Subway / Milan train platform: permit or a quiet station</li><li>Chauffeur car: see the car page</li><li>Streets: Montenapoleone, Galleria, Brera, Porta Nuova</li><li>Bar (optional): Armani Bamboo Bar sits next to the Armani rooftop</li><li>Studio (backup if it rains): Superstudio 13</li></ul></div></div>`}
+function propsSlide(){return `<div class="kicker">To-do for Isaac</div><h1>Props and bookings</h1>
+<div class="cols"><div class="card"><h3>Bring</h3><ul class="notes" style="font-size:15px"><li>New pair of Apple AirPods / earphones</li><li>Wired earphones + laptop (top-down shots)</li><li>Rain machine or rain rig, spray bottle, glycerin for tears</li><li>Umbrella (TV transition)</li><li>Glasses / binoculars (bench idea)</li><li>Camera, MacBook, iPhone, iPad (gadget table); two iPhones (lyric video)</li><li>Wine glass and wine</li><li>Blanket (rooftop)</li><li>Instruments, or a suite with a piano</li></ul></div>
+<div class="card"><h3>Lock today (with Akshita)</h3><ul class="notes" style="font-size:15px"><li>Hotel penthouse</li><li>Car and driver, and written OK for bonnet, roof and boot</li><li>Model, plus her 3 outfits once Kun picks her</li><li>Subway or train permission</li></ul><h3 style="margin-top:14px">22 December</h3><ul class="notes" style="font-size:15px"><li>Print and laminate 7 A5 copies, one per person on set</li><li>Final call sheet with breaks and lunch</li></ul></div></div>`}
+
+function build(){
+ slides=[{t:"Cover",h:cover()}];
+ IDEAS.forEach((x,i)=>slides.push({t:x.n,h:ideaSlide(x,i),i}));
+ slides.push({t:"Run of day",h:daySlide()},{t:"Alternative day",h:altSlide()},{t:"Three looks",h:outfitSlide()},{t:"Cars",h:carSlide()},{t:"Locations",h:locSlide()},{t:"Props and to-do",h:propsSlide()});
+ document.getElementById('deck').innerHTML=slides.map((s,k)=>`<section class="slide" id="s${k}">${s.h}</section>`).join('');
+ document.querySelectorAll('.embed').forEach(renderEmbed);
+ document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=get('note'+t.dataset.n)||'';t.oninput=()=>set('note'+t.dataset.n,t.value)});
+}
+function get(k){let v=null;try{v=localStorage.getItem('kun23_'+k)}catch(e){}if(v===null){const m=k.match(/^link(\d+)$/);if(m&&IDEAS[+m[1]])return IDEAS[+m[1]].link||null}return v===''?null:v}
+function set(k,v){try{localStorage.setItem('kun23_'+k,v)}catch(e){}}
+function del(k){try{localStorage.removeItem('kun23_'+k)}catch(e){}}
+function embedUrl(u){
+ let m;
+ if(m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/))return `https://www.instagram.com/reel/${m[1]}/embed`;
+ if(m=u.match(/supercut\.ai\/(?:share|embed)\/([\w-]+)\/([\w-]+)/))return `https://supercut.ai/embed/${m[1]}/${m[2]}?embed=full`;
+ if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return `https://www.tiktok.com/embed/v2/${m[1]}`;
+ if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))return `https://www.youtube.com/embed/${m[1]}`;
+ return null}
+function norm(u){return (u||'').split('?')[0].replace(/\/$/,'')}
+function dupOf(k,u){const n=norm(u);for(let j=0;j<IDEAS.length;j++){if(j==k)continue;const o=get('link'+j);if(o&&norm(o)===n)return j}return -1}
+function renderEmbed(el){
+ const k=+el.dataset.k,u=get('link'+k);
+ if(!u){el.className='embed';el.innerHTML=`<div class="hint">Paste the example video link</div><input placeholder="instagram.com/reel/..." onchange="saveLink(${k},this.value)">`;return}
+ const d=dupOf(k,u),e=embedUrl(u),warn=d>=0?`<div class="dup">Already used on idea ${d+1}: ${IDEAS[d].n}</div>`:'';
+ if(e&&(/supercut/.test(e)||location.protocol.startsWith('http')&&!/claude|claudeusercontent/.test(location.host))){el.className='embed has';el.innerHTML=`<button class="clear" onclick="clearLink(${k})">Change</button>${warn?'<div style="position:absolute;bottom:0;left:0;right:0;background:#fff;padding:6px">'+warn+'</div>':''}<iframe src="${e}" allowfullscreen loading="lazy"></iframe>`}
+ else{el.className='embed';el.innerHTML=`<button class="clear" onclick="clearLink(${k})">Change</button><div class="hint">Example</div><a class="open" href="${u}" target="_blank" rel="noopener">${u}</a>${warn}<div class="hint" style="font-size:12px">Videos play on the hosted Netlify version</div>`}
+}
+function saveLink(k,v){v=v.trim();if(!v)return;set('link'+k,v);document.querySelectorAll('.embed').forEach(renderEmbed);tiles()}
+function clearLink(k){set('link'+k,'');document.querySelectorAll('.embed').forEach(renderEmbed);tiles()}
+
+let cur=0;
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===cur));
+ document.getElementById('count').textContent=`${cur+1} / ${slides.length}`;document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+ document.getElementById('deck').scrollTop=0;set('cur',cur);history.replaceState(null,'','#'+(cur+1))}
+function tiles(){document.getElementById('tiles').innerHTML=slides.map((s,k)=>`<div class="t ${s.i!==undefined&&get('link'+s.i)?'done':''}" onclick="ov(false);show(${k})"><div class="n">${k+1}</div>${s.t}</div>`).join('')}
+function ov(on){document.getElementById('ov').classList.toggle('on',on)}
+build();tiles();
+show(location.hash?+location.hash.slice(1)-1:(+get('cur')||0));
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('ovb').onclick=()=>{tiles();ov(!document.getElementById('ov').classList.contains('on'))};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1)}
+ else if(e.key==='ArrowLeft'){show(cur-1)}
+ else if(e.key==='g'||e.key==='G'){tiles();ov(!document.getElementById('ov').classList.contains('on'))}
+ else if(e.key==='Escape')ov(false)});
+</script>
+</body>
+</html>
