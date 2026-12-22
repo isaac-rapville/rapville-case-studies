@@ -77,7 +77,7 @@ tr.brk td{background:var(--soft);color:var(--purple);font-weight:600}
 <body>
 <div class="top">
  <div class="brand">KUN <b>x</b> RAPVILLE · 23 Dec Milan shoot</div>
- <div class="ctrls"><span id="count"></span><button id="prev">&larr;</button><button id="next">&rarr;</button><button id="ovb">All ideas (G)</button><button onclick="window.print()">Print A5</button></div>
+ <div class="ctrls"><span id="count"></span><button onclick="show(0)">Menu</button><button id="prev">&larr;</button><button id="next">&rarr;</button><button id="ovb">All ideas (G)</button><button onclick="window.print()">Print A5</button></div>
 </div>
 <div class="bar" id="bar"></div>
 <div class="deck" id="deck"></div>
@@ -95,9 +95,9 @@ const OUT={A:"Look A · morning",B:"Look B · afternoon",C:"Look C · dusk"};
 const IDEAS=[
 {n:"Lift shot",link:"https://supercut.ai/share/rapville/3U3PECiQlRm8SwAr0iot8Q",z:"Hotel",loc:"Penthouse hotel lift",o:"A",ly:"cho",d:"12 s",p:1,who:"Kun, model",
  notes:["Doors close, Kun and the lady vibing inside, doors open","Camera high in the corner, like the lift's security camera","Lift into the multi-shot with the love interest, like the Jasmine lift"]},
-{n:"Location switch: pouring",link:"https://www.instagram.com/reels/DdgritgNi0a/",z:"No new filming",loc:"Existing footage from the shoot",o:"-",ly:"cre",d:"12 s",p:1,who:"Edit only",
+{n:"Location switch: pouring",z:"No new filming",loc:"Existing footage from the shoot",o:"-",ly:"cre",d:"12 s",p:1,who:"Edit only",
  notes:["Built from footage we already have","Switch location on each pour and each beat"],ex:"Nothing to film on the 23rd"},
-{n:"Location switch: performance",z:"All zones",loc:"One line of the song, sung in every location of the day",o:"A/B/C",ly:"cre",d:"12 s",p:1,who:"Kun",
+{n:"Location switch: performance",link:"https://www.instagram.com/reels/DdgritgNi0a/",z:"All zones",loc:"One line of the song, sung in every location of the day",o:"A/B/C",ly:"cre",d:"12 s",p:1,who:"Kun",
  notes:["Same framing, same line, new location each beat","Grab one take in every zone as we move: suite, car, street, rooftop, subway"],ex:"Collect through the whole day"},
 {n:"The grid",z:"Hotel",loc:"Penthouse, clean wall or window",o:"A",ly:"cre",d:"15 s",p:2,who:"Kun",
  notes:["Film separate parts, then build a music-video grid","Mouth, full body, top of head / hair, chest, shoes tapping","Each box cuts on a beat"]},
@@ -157,37 +157,40 @@ const IDEAS=[
 
 // Bonus info slides
 const day=[
-["09:00","Glam and wardrobe at the hotel. Isaac and camera team pre-light every hotel setup before Kun is on set","",""],
-["10:00","ZONE 1 · Hotel penthouse (Look A)","Makeup hook, lift, mirror tears, sunglasses tears, top-down bed, the grid, wine glass, split screen him and her, BTS vs the shot (iPhone), location switch take","2 h 30"],
-["12:30","Lunch + change to Look B. Camera team travels ahead and lights the studio","","45 min"],
-["13:15","ZONE 2 · Studio (Look B)","Colour backgrounds, projector lyrics, TV transition with the rain rig, appear from nowhere, BTS split screen, location switch take","2 h"],
-["15:15","Break + change to Look C. Camera team travels ahead to the bar","","30 min"],
-["15:45","ZONE 3 · Bar (Look C)","Glasses across the bar, focus switch, location switch take","1 h"],
-["16:45","Kun's call: if he's well, short outdoor block. If not, wrap","","5 min"],
-["16:50","ZONE 4 · Outdoor, optional (Look C)","Headphone switch 2.0, incoming train hook, train timelapse, paparazzi x2, walking through Milan","1 h 10"],
-["18:00","Wrap","",""]
+["09:00","Glam and wardrobe at the hotel. Crew pre-lights the first setups","",""],
+["10:00","INDOOR 1 · Hotel penthouse, daylight (Look A)","Makeup hook, lift, mirror tears, sunglasses tears, top-down bed, the grid, wine glass, split screen him and her, BTS vs the shot (iPhone), gadget table, iPhone lyric video","2 h 30"],
+["12:30","Lunch + change to Look B. Crew moves ahead to the studio","","45 min"],
+["13:15","INDOOR 2 · Studio (Look B)","Colour backgrounds, projector lyrics, TV transition with the rain rig, appear from nowhere, BTS split screen, fisheye","2 h"],
+["15:15","Travel","","20 min"],
+["15:35","OUTSIDE 1 · Golden hour into sunset, about 16:45 (Look B)","Top-down rooftop at sunset, below the tall building, water reflection, walking through Milan, paparazzi horizontal and vertical","1 h 25"],
+["17:00","REST · warm, food, glam reset, change to Look C","","1 h 30"],
+["18:30","OUTSIDE 2 · Milan at night (Look C)","Headphone switch 2.0, incoming train hook, train timelapse, focus switch on a lit street","1 h 15"],
+["19:45","INDOOR 3 · Bar (Look C)","Glasses across the bar, location switch takes, anything we missed","1 h 15"],
+["21:00","Wrap","",""]
 ];
 
 let slides=[];
-function cover(){return `<div class="kicker">Content day · Tuesday 23 December · Milan</div><h1>Cry In The Rain:<br>the 23rd, idea by idea</h1>
-<div class="cols"><div class="notes"><p>${IDEAS.length} ideas. One idea per page. Press the right arrow to move on.</p>
-<p>Every idea has a box on the left. Paste the Instagram, TikTok or YouTube example link into it. It saves in this browser, and the page warns you if a link is used twice.</p>
-<p><span class="tag p1">Must</span><span class="tag p2">Strong</span><span class="tag p3">If time</span><span class="tag ask">Film, ask to post</span></p></div>
-<div class="card"><h3>Rules for every video</h3><ul class="notes" style="font-size:15px"><li>Use the beginning, the chorus or the end crescendo</li><li>Every video has its lyric and its duration</li><li>Three outfits, matched to the time of day</li></ul></div></div>`}
+function cover(){
+ const logi=[["Run of day","Run of day"],["Three looks","Three looks"],["Locations","Locations to book"],["20 location ideas","20 location ideas"],["To-do","To-do"]];
+ return `<div class="kicker">Content day · Tuesday 23 December · Milan · Menu</div><h1>Cry In The Rain: the 23rd</h1>
+<div class="cols" style="grid-template-columns:1fr 2fr"><div class="card"><h3>Logistics</h3>${logi.map(l=>`<div class="t" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--navy);font-weight:600" onclick="go('${l[0]}')">${l[1]}</div>`).join('')}
+<h3 style="margin-top:16px">Rules for every video</h3><ul class="notes" style="font-size:14px"><li>Use the beginning, the chorus or the end crescendo</li><li>Every video has its lyric and its duration</li><li>Three outfits, matched to the time of day</li></ul></div>
+<div class="card"><h3>Ideas (${IDEAS.length})</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px">${IDEAS.map((x,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px" onclick="go('${x.n.replace(/'/g,"\\'")}')"><span style="font:11px 'IBM Plex Mono';color:var(--purple)">${String(i+1).padStart(2,'0')}</span> ${x.n} <span style="font:10px 'IBM Plex Mono';color:${get('link'+i)?'#6B3FD6':'#C8303A'}">${get('link'+i)?'· example':'· needs example'}</span>${x.out?' <span style="font:10px IBM Plex Mono;color:#6b6b78">· outdoor</span>':''}</div>`).join('')}</div></div></div>`}
+function go(t){const k=slides.findIndex(s=>s.t===t);if(k>=0)show(k)}
 function ideaSlide(x,i){
  const pt={1:'<span class="tag p1">Must</span>',2:'<span class="tag p2">Strong</span>',3:'<span class="tag p3">If time</span>',ask:'<span class="tag ask">Film, ask to post</span>'}[x.p];
  const L=LYR[x.ly];
  return `<div class="kicker">Idea ${i+1} of ${IDEAS.length} · ${x.z}</div><h1>${x.n}</h1>
 <div class="grid"><div class="embed" data-k="${i}"></div>
 <div><div class="meta"><div class="chip"><div class="l">Location</div><div class="v">${x.loc}</div></div><div class="chip"><div class="l">Outfit</div><div class="v">${x.o==='-'?'Any':x.o.split('/').map(o=>OUT[o]).join(' / ')}</div></div><div class="chip"><div class="l">Duration</div><div class="v">${x.d}</div></div><div class="chip"><div class="l">Who</div><div class="v">${x.who}</div></div></div>
-${pt}${x.out?'<span class="tag ask">Outdoor: only if Kun is up to it</span>':'<span class="tag p2">Indoor</span>'}
+${pt}${x.out?'<span class="tag ask">Outdoor</span>':'<span class="tag p2">Indoor</span>'}
 <ul class="notes">${x.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
 ${x.ex?`<div class="flag"><b>Note:</b> ${x.ex}</div>`:''}
 <div class="lyric"><b>${L.t}</b>${L.l}</div>
 <textarea data-n="${i}" placeholder="Your notes for this idea"></textarea></div></div>`}
-function daySlide(){return `<div class="kicker">Run of day · draft</div><h1>10:00 to 18:00</h1>
+function daySlide(){return `<div class="kicker">Run of day · draft</div><h1>Indoor, outside, rest, night, indoor</h1>
 <table><tr><th>Time</th><th>Zone</th><th>Ideas</th><th>Length</th></tr>${day.map(r=>`<tr class="${r[2]?'':'brk'}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>
-<div class="flag"><b>Note:</b> sunset in Milan is about 16:45, so the rooftop is at golden hour and the subway is after dark.</div>`}
+<div class="flag"><b>Note:</b> sunset in Milan is about 16:45. Kun rests through the cold early evening, then we shoot the night look. Every outside block is short, and the warm indoor blocks bracket the day.</div>`}
 function altSlide(){return `<div class="kicker">Note page · alternative day</div><h1>Day, rest, then night</h1>
 <div class="cols"><div class="card"><h3>Plan A · 10:00 to 18:00</h3><p class="notes">The run of day on the last page. Simple, one push, finishes at dark.</p></div>
 <div class="card"><h3>Plan B · split day</h3><ul class="notes"><li>09:00 to 15:00: hotel, car and streets in daylight</li><li>16:00 to 19:00: rest, food, reset glam</li><li>19:00 to 22:00: night shots. Rooftop with city lights, subway, headphone switch, paparazzi with flash</li></ul><p class="small">Night gives a whole new look to the same ideas. Costs: a longer day for Kun, crew overtime and the model held all evening.</p></div></div>`}
@@ -198,19 +201,7 @@ function outfitSlide(){return `<div class="kicker">Wardrobe · from the styling 
 <div class="card"><img src="img/look-c.jpg" alt="Look C" style="width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:10px"><h3>Look C · late afternoon, bar and outdoors</h3><p class="small">Board option 6</p><p class="notes" style="font-size:15px">Tears of Joy black feather hoodie, Tears of Joy printed denim, Miu Miu glasses, Diesel stacked belts, Pro-Keds green trainers.</p><p class="small">The only look with no leather jacket. The feathers stand out in the bar and on a platform.</p></div></div>
 <div class="flag"><b>Note:</b> Looks A and B both have a YSL leather biker. Keep B's jacket open or off so the two looks don't blur together in the feed.</div>
 <p class="small">Model's three outfits: to dial in once Kun confirms the model today.</p>`}
-function carSlide(){return `<div class="kicker">Kun is unwell · how we work on the 23rd</div><h1>Camera ready, Kun just shoots</h1>
-<div class="cols"><div class="card"><h3>On set</h3><ul class="notes" style="font-size:16px">
-<li>Every setup is lit, framed and focused before Kun walks in</li>
-<li>Isaac (or Jack) stands in: tests the position and shows the action. Kun never tests a shot</li>
-<li>Kun sees a demo on the phone of every idea before he does it</li>
-<li>5 to 10 minutes of Kun's time per idea, max</li>
-<li>Camera team moves to the next zone ahead of him during lunch and breaks</li>
-<li>Warm room, water, tea and a chair at every setup</li></ul></div>
-<div class="card"><h3>Indoors first</h3><ul class="notes" style="font-size:16px">
-<li>Hotel, studio and bar cover ${IDEAS.filter(x=>!x.out).length} of the ${IDEAS.length} ideas</li>
-<li>Outdoor ideas are last and optional, on Kun's call at 16:45</li>
-<li>No cars in shot. Kun is a Kia brand ambassador, so every car idea is parked in the Miscellaneous doc</li></ul></div></div>`}
-function indoorSlide(){return `<div class="kicker">Indoor locations to book today</div><h1>Where we shoot indoors</h1>
+function indoorSlide(){return `<div class="kicker">Locations to book</div><h1>Where we shoot</h1>
 <table><tr><th>Location</th><th>What it gives us</th><th>Options</th></tr>
 <tr><td><b>1. Hotel penthouse</b> (must)</td><td>Bedroom, lift, mirror, vanity, table, terrace, ideally a piano. The morning block</td><td>Principe di Savoia, Bvlgari, Four Seasons, Excelsior Gallia, Mandarin Oriental, VIU</td></tr>
 <tr><td><b>2. Studio</b> (must)</td><td>Colour backgrounds, projector, rain rig with no weather risk, big action space</td><td>Superstudio 13 (Studio 3 white cyc, 270 m²), MediaMaking, Sharpen</td></tr>
@@ -218,22 +209,19 @@ function indoorSlide(){return `<div class="kicker">Indoor locations to book toda
 <tr><td>4. Design apartment / Airbnb</td><td>Backup for the hotel, cheaper, a second interior look</td><td>Search Airbnb and Giggster Milan for "film shoot" listings</td></tr>
 <tr><td>5. Piano bar or jazz club</td><td>A piano and a stage in one room if the suite has no piano</td><td>Ask the bars above; Blue Note Milano for daytime hire</td></tr>
 <tr><td>6. Recording studio</td><td>Kun at the mic with headphones: authentic, on-brand, warm</td><td>Any Milan studio with day hire</td></tr>
-<tr><td>7. Galleria Vittorio Emanuele II</td><td>Covered but public: paparazzi and walking ideas out of the rain</td><td>Fan risk, so early morning only</td></tr></table>
-<div class="flag"><b>Recommendation:</b> book three: hotel penthouse, Superstudio 13 Studio 3, and one bar with exclusive hire. That covers every indoor idea and keeps travel to two moves.</div>`}
-function locSlide(){return `<div class="kicker">Locations to lock today</div><h1>Where we shoot</h1>
-<div class="cols"><div class="card"><h3>Hotel penthouse: kills most birds</h3><p class="notes" style="font-size:15px">Needs: bedroom (top-down), lift, mirror, table, terrace or rooftop, ideally a piano.</p><p class="small">Shortlist: Principe di Savoia Presidential Suite (terrace, pool), Bvlgari Suite (rooftop garden), Four Seasons Penthouse (private lift), Excelsior Gallia Katara Royal Suite (two terraces), Mandarin Oriental Terrace Suite, VIU Balcony Suite (rooftop). Ask each one about a piano.</p></div>
-<div class="card"><h3>The rest</h3><ul class="notes" style="font-size:15px"><li>Subway / Milan train platform: permit or a quiet station</li><li>Transport only: Kun's own driver between zones (no car in shot)</li><li>Streets: Montenapoleone, Galleria, Brera, Porta Nuova</li><li>Bar (optional): Armani Bamboo Bar sits next to the Armani rooftop</li><li>Studio (backup if it rains): Superstudio 13</li></ul></div></div>`}
+<tr><td>7. Galleria Vittorio Emanuele II</td><td>Covered but public: paparazzi and walking ideas out of the rain</td><td>Fan risk, so early or late only</td></tr><tr><td><b>8. Night spots</b> (strong)</td><td>Metro platform, lit streets, rooftop with the skyline</td><td>Milan metro (permission), Porta Nuova, Brera at night</td></tr></table>
+<div class="flag"><b>Recommendation:</b> book three: hotel penthouse, Superstudio 13 Studio 3, and one bar with exclusive hire. Then add one night spot. That fills the day from 10:00 to 21:00.</div>`}
+function locSlide(){return `<div class="kicker">20 location ideas</div><h1>More places to fill the day</h1><div class="cols"><ol class="notes" style="font-size:16px"><li>Hotel penthouse suite</li><li>Hotel lift, corridor and stairwell</li><li>Hotel spa or indoor pool</li><li>Photo studio with a white backdrop</li><li>Studio with colour paper rolls</li><li>Recording studio</li><li>Rehearsal room with instruments</li><li>Piano bar or jazz club</li><li>Cocktail bar or speakeasy</li><li>Old-school café</li></ol><ol class="notes" start="11" style="font-size:16px"><li>Restaurant private dining room</li><li>Design apartment or loft</li><li>Rooftop terrace</li><li>Covered shopping arcade</li><li>Metro platform</li><li>Train station hall</li><li>Record shop</li><li>Vintage clothing shop</li><li>Old cinema or theatre</li><li>Museum or gallery hall</li></ol></div>`}
 const TODO=[
- ["Book",[["Hotel penthouse (ask about a piano)"],["Studio: Superstudio 13, Studio 3"],["Bar with exclusive hire"],["Kun's driver between zones (no car in shot)"],["Model",1],["Model's 3 outfits, once Kun confirms her"]]],
- ["Buy or grab",[["New light for Jack"],["New pair of Apple AirPods / earphones"],["Rain machine or rain prop"],["Spray bottle and glycerin (tears, rain)"],["Umbrella (TV transition)"],["Projector and coloured gels (studio)"],["Wired earphones and a laptop (top-down shots)"],["Glasses (bar idea)"],["Wine glass and wine"],["Blanket (rooftop, if outdoor happens)"],["Camera, MacBook, iPhone, iPad (gadget table)"],["Two iPhones (lyric video)"],["Instruments? Only if the suite has no piano"]]],
- ["Prep",[["Shoot brief for the team: camera dialled before Kun steps in, Isaac demos every shot"],["Final call sheet"],["Print and laminate 7 A5 copies of the deck, one per person (22 Dec)"]]]
+ ["Book",[["Hotel penthouse (ask about a piano)"],["Studio: Superstudio 13, Studio 3"],["Bar with exclusive hire"],["Night location: metro platform or a lit street"],["Model",1],["Model's 3 outfits, once Kun confirms her"]]],
+ ["Buy or grab",[["New light for Jack"],["AirPods: ask Katherine if Kun has a pair"],["Apple wired earphones: buy a new pair"],["Laptop (top-down shots)"],["Rain machine or rain prop"],["Spray bottle and glycerin (tears, rain)"],["Umbrella (TV transition)"],["Projector and coloured gels (studio)"],["Glasses (bar idea)"],["Wine glass and wine",1],["Blanket (rooftop)"],["Gadgets for the gadget table",1],["Two iPhones (lyric video)",1],["Instruments? Only if the suite has no piano"]]],
+ ["Prep",[["Crew brief"],["Final call sheet"],["Print and laminate 7 A5 copies of the deck, one per person (22 Dec)"]]]
 ];
 function propsSlide(){return `<div class="kicker">To-do · tap to tick, saves in this browser</div><h1>Book, grab, prep</h1>
 <div class="cols3">${TODO.map((g,gi)=>`<div class="card"><h3>${g[0]}</h3>${g[1].map((t,ti)=>{const k='todo'+gi+'_'+ti,v=get(k),on=v===null?!!t[1]:v==='1';return `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer;border-bottom:1px solid var(--line)"><input type="checkbox" ${on?'checked':''} onchange="set('${k}',this.checked?'1':'0')" style="margin-top:3px;accent-color:#6B3FD6"><span>${t[0]}</span></label>`}).join('')}</div>`).join('')}</div>`}
 function build(){
- slides=[{t:"Cover",h:cover()},{t:"How we work (Kun unwell)",h:carSlide()}];
+ slides=[{t:"Menu",h:cover()},{t:"Run of day",h:daySlide()},{t:"Three looks",h:outfitSlide()},{t:"Locations",h:indoorSlide()},{t:"20 location ideas",h:locSlide()},{t:"To-do",h:propsSlide()}];
  IDEAS.forEach((x,i)=>slides.push({t:x.n,h:ideaSlide(x,i),i}));
- slides.push({t:"Run of day",h:daySlide()},{t:"Alternative day",h:altSlide()},{t:"Three looks",h:outfitSlide()},{t:"Indoor locations",h:indoorSlide()},{t:"Locations",h:locSlide()},{t:"To-do",h:propsSlide()});
  document.getElementById('deck').innerHTML=slides.map((s,k)=>`<section class="slide" id="s${k}">${s.h}</section>`).join('');
  document.querySelectorAll('.embed').forEach(renderEmbed);
  document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=get('note'+t.dataset.n)||'';t.oninput=()=>set('note'+t.dataset.n,t.value)});
