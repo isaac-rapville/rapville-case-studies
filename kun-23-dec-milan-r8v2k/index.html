@@ -292,7 +292,8 @@ function show(n){cur=Math.max(0,Math.min(slides.length-1,n));document.querySelec
  document.getElementById('deck').scrollTop=0;set('cur',cur);history.replaceState(null,'','#'+(cur+1))}
 function tiles(){document.getElementById('tiles').innerHTML=slides.map((s,k)=>`<div class="t ${s.i!==undefined&&get('link'+s.i)?'done':''}" onclick="ov(false);show(${k})"><div class="n">${k+1}</div>${s.t}</div>`).join('')}
 function ov(on){document.getElementById('ov').classList.toggle('on',on)}
-function exportNotes(){let out=[];IDEAS.forEach((x,i)=>{const n=get('note'+i);if(n)out.push((i+1)+'. '+x.n+': '+n)});const t=out.join('\n')||'No notes yet';
+function exportNotes(){let out=[];IDEAS.forEach((x,i)=>{const n=get('note'+i);if(n)out.push((i+1)+'. '+x.n+': '+n)});try{for(let j=0;j<localStorage.length;j++){const k=localStorage.key(j);if(/^kun23_note\d+$/.test(k)&&localStorage.getItem(k))out.push('(older note, slot '+k.slice(10)+'): '+localStorage.getItem(k))}}catch(e){}
+ const t=out.join('\n')||'No notes yet';
  let o=document.getElementById('notesbox');if(!o){o=document.createElement('div');o.id='notesbox';o.style.cssText='position:fixed;inset:80px 15% auto;background:#fff;border:1px solid #E3DDF2;border-radius:14px;padding:18px;z-index:20;box-shadow:0 10px 40px rgba(0,0,0,.15)';document.body.appendChild(o)}
  o.innerHTML='<h3 style="margin:0 0 8px;font-family:Space Grotesk;color:#1B2A4A">Your notes</h3><p class="small">Copied. Paste them into the chat with Claude.</p><textarea style="min-height:260px">'+t.replace(/</g,'&lt;')+'</textarea><button class="clear" style="position:static;margin-top:8px" onclick="this.parentNode.remove()">Close</button>';
  try{navigator.clipboard.writeText(t)}catch(e){}}
