@@ -93,74 +93,62 @@ const LYR={
 const OUT={A:"Look A · morning",B:"Look B · afternoon",C:"Look C · dusk"};
 // p: 1 must, 2 strong, 3 if time; ask = film it, then ask Kun's team before posting
 const IDEAS=[
-{n:"Driving with the lady",z:"Car",loc:"Chauffeur car, back seat, Milan centre (Corso Venezia / Via Montenapoleone)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun, model, driver",
- notes:["Chauffeur drives, Kun and the lady in the back","Two angles of the same take: front rear-view mirror and side wing mirror","Play the song in the car, she reacts, he stays cool"],ex:"Use both mirror angles as one video with a cut, not two posts"},
 {n:"Lift shot",link:"https://supercut.ai/share/rapville/3U3PECiQlRm8SwAr0iot8Q",z:"Hotel",loc:"Penthouse hotel lift",o:"A",ly:"cho",d:"12 s",p:1,who:"Kun, model",
  notes:["Doors close, Kun and the lady vibing inside, doors open","Camera high in the corner, like the lift's security camera","Lift into the multi-shot with the love interest, like the Jasmine lift"]},
-{n:"Open boot hook",link:"https://www.instagram.com/reel/DZpWEraN7lU/",z:"Car",loc:"Car boot, quiet side street or hotel drive",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun",
- notes:["Camera sits inside the boot","Boot opens, Kun looks straight down the lens and starts the chorus","Reference: Adri's open-boot hook"]},
-{n:"Headphone switch 2.0",link:"https://www.instagram.com/reel/DckizFoNK6-/",z:"Street / subway",loc:"Milan streets or a metro platform",o:"C",ly:"cho",d:"15 s",p:1,who:"Kun with the model or Jack",
- notes:["Redo of the beach version, now somewhere organic","AirPods this time, not big headphones","He hands one AirPod over at the chorus"],ex:"Bring the new pair of Apple earphones"},
-{n:"Bandwagon in the car",link:"https://www.instagram.com/reels/DdgjfSbCwOZ/",z:"Car",loc:"Parked chauffeur car, street with a view",o:"B",ly:"beg",d:"25 s",p:1,who:"Kun, model",
- notes:["Full acting scene. Feet on the bonnet, vibing to his song","She knocks on the window: \"Can I listen to the song?\"","He lets her in, a little skeptical","Starts near the beginning of the song; at \"So I cry\" he turns it up to max","She looks at him in awe as the chorus hits"],ex:"Runs from the beginning into the chorus. Check the hire firm allows feet on the bonnet"},
 {n:"Location switch: pouring",link:"https://www.instagram.com/reels/DdgritgNi0a/",z:"No new filming",loc:"Existing footage from the shoot",o:"-",ly:"cre",d:"12 s",p:1,who:"Edit only",
  notes:["Built from footage we already have","Switch location on each pour and each beat"],ex:"Nothing to film on the 23rd"},
 {n:"Location switch: performance",z:"All zones",loc:"One line of the song, sung in every location of the day",o:"A/B/C",ly:"cre",d:"12 s",p:1,who:"Kun",
  notes:["Same framing, same line, new location each beat","Grab one take in every zone as we move: suite, car, street, rooftop, subway"],ex:"Collect through the whole day"},
-{n:"Train timelapse",link:"https://www.instagram.com/reel/Dgru2AjJa5F/",z:"Subway",loc:"Milan metro platform",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun",
- notes:["Kun still on the platform while trains and people blur past","Only Kun on the platform means very early or very late","Or do it later in the day and accept a crowd watching"]},
-{n:"Incoming train hook",link:"https://www.instagram.com/p/Dfh7OIwiwCe/",z:"Subway",loc:"Same platform as the timelapse",o:"C",ly:"cho",d:"10 s",p:1,who:"Kun",
- notes:["Train rushes in, reveals Kun as it stops or leaves","Film in the same setup as the timelapse"]},
 {n:"The grid",z:"Hotel",loc:"Penthouse, clean wall or window",o:"A",ly:"cre",d:"15 s",p:2,who:"Kun",
  notes:["Film separate parts, then build a music-video grid","Mouth, full body, top of head / hair, chest, shoes tapping","Each box cuts on a beat"]},
-{n:"TV transition: umbrella in the rain",link:"https://www.facebook.com/reel/1659039022492405",link2:"vid/tv-transition-demo.mp4",l2name:"Our demo",z:"Street",loc:"Cinematic street or arcade (Galleria / Brera)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun",
- notes:["Authentic phone clip on a TV, then into the cinematic version","Kun walks sideways to camera, rain pouring on the umbrella","We already have the demo"],ex:"Needs artificial rain: rain machine or spray rig"},
-{n:"Paparazzi: horizontal",z:"Street",loc:"Wide pavement, Via Montenapoleone or Galleria",o:"B",ly:"cho",d:"12 s",p:1,who:"Kun, model, 2-3 as paparazzi",
- notes:["Three-way chase: the lady struts ahead","Kun almost chasing after her","Paparazzi chasing after Kun"],ex:"From the G-Eazy shoot"},
-{n:"Paparazzi: vertical reveal",link:"vid/paparazzi-vertical.mp4",z:"Street",loc:"Same street as the horizontal version",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model, paparazzi",
- notes:["Same chase, but she walks right past the camera","Her passing reveals Kun walking towards us","Film straight after the horizontal one"]},
+{n:"TV transition: umbrella in the rain",link:"https://www.facebook.com/reel/1659039022492405",link2:"vid/tv-transition-demo.mp4",l2name:"Our demo",z:"Street",loc:"Studio with the rain rig (controlled, indoors)",o:"B",ly:"cho",d:"15 s",p:1,who:"Kun",
+ notes:["Authentic phone clip on a TV, then into the cinematic version","Kun walks sideways to camera, rain pouring on the umbrella","We already have the demo"],ex:"Moved indoors: rain rig in the studio, so Kun stays dry between takes"},
 {n:"Makeup hook",link:"vid/makeup-hook.mp4",z:"Hotel",loc:"Penthouse vanity or bathroom mirror",o:"A",ly:"cho",d:"10 s",p:1,who:"Kun, model",
  notes:["Flash of Kun in the background","The lady steps in front doing her makeup, then pops out","Camera keeps zooming into Kun the whole time","One lady, so she faces straight to camera"],ex:"From the G-Eazy shoot"},
-{n:"Wine glass actress",link:"https://www.instagram.com/reel/DefKlHfBvfW/",z:"Hotel / bar",loc:"Suite terrace or the bar",o:"A",ly:"beg",d:"10 s",p:2,who:"Model, Kun",
+{n:"Wine glass actress",link:"https://www.instagram.com/reel/DefKlHfBvfW/",z:"Hotel / bar",loc:"Inside the suite or the bar",o:"A",ly:"beg",d:"10 s",p:2,who:"Model, Kun",
  notes:["The actress with a wine glass, simple and slow","Kun comes into focus behind the glass"],ex:"Reference: Russ"},
-{n:"Red car 1: heels on the roof",link:"https://www.instagram.com/p/DbEGZl1sA9Q/",z:"Car",loc:"Car parked on a quiet cinematic street",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, model",
- notes:["She sits on the roof; only knees to heels, dangling past the window","Kun visible through the window","Never see her face or body"],ex:"Check the hire firm allows someone on the roof"},
-{n:"Red car 2: lady on the bonnet",link:"https://www.instagram.com/p/Db_V5Abpfiu/",z:"Car",loc:"Same car, front three-quarter",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, model",
- notes:["Kun in the foreground in front of the car","The lady sits on the bonnet behind him on a phone call"]},
-{n:"Red car 3: heels out the window",link:"https://www.instagram.com/p/Da3OZgsR_yE/",z:"Car",loc:"Same car, side profile",o:"B",ly:"beg",d:"10 s",p:2,who:"Kun, model",
- notes:["She is in the front seat: only knees and heels out of the window","Kun in the back seat"]},
-{n:"Walking through Milan",link:"https://www.instagram.com/reel/DgqBfmepNKZ/",z:"Street",loc:"Brera side streets or Duomo square",o:"C",ly:"beg",d:"15 s",p:3,who:"Kun",
- notes:["Headphones in, vibing to the song, Tyler Lewis style","Low priority; grab between setups"]},
 {n:"Fisheye",z:"Any",loc:"Any zone",o:"-",ly:"cho",d:"8 s",p:3,who:"Kun",
  notes:["Fisheye lens performance","Low priority; only if time"]},
 {n:"Top-down: the bed",z:"Hotel",loc:"Penthouse bedroom",o:"A",ly:"beg",d:"12 s",p:1,who:"Kun",
  notes:["Straight-down shot, Kun lying on the bed","Laptop open, wired earphones plugged in, listening to the song"]},
-{n:"Top-down: the rooftop",z:"Rooftop",loc:"Hotel rooftop or terrace",o:"C",ly:"beg",d:"12 s",p:1,who:"Kun",
- notes:["Same idea, on the ground on the rooftop","Blanket down, laptop connected to wired earphones","Drone if allowed for the big pull-out"]},
-{n:"Below the tall building",link:"https://supercut.ai/share/rapville/WUH1DWN7X578mge3N1GNCc",z:"Street",loc:"Porta Nuova towers (Bosco Verticale / UniCredit)",o:"B",ly:"cho",d:"8 s",p:2,who:"Kun",
- notes:["Kun crouching, looking down into the camera","Camera low, the whole tall building above him","Still shot"]},
-{n:"Dash cam into performance",z:"Car",loc:"Chauffeur car, moving",o:"B",ly:"cho",d:"10 s",p:2,who:"Kun, driver",
- notes:["Starts as dash cam footage","Cuts into Kun performing in the back seat"]},
-{n:"Appear from nowhere",z:"Street",loc:"A cinematic background (Galleria, Duomo, Brera)",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun",
+{n:"Appear from nowhere",z:"Studio / hotel",loc:"Studio colour wall, or the suite corridor",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun",
  notes:["Empty frame, then Kun walks into camera from nowhere","Only needs a great location"]},
 {n:"BTS vs the shot: iPhone",link:"https://www.instagram.com/reel/DP1iaP8kc24/",z:"Any",loc:"Any setup with the main camera",o:"-",ly:"cho",d:"10 s",p:2,who:"Kun, camera op, iPhone",
  notes:["Someone films on an iPhone, filming the cameraman filming Kun","Cameraman-behind-cameraman is already done; this is the new version"]},
-{n:"BTS vs the shot: split screen",z:"Any",loc:"Any setup with room for a big action",o:"-",ly:"cre",d:"10 s",p:2,who:"Kun",
+{n:"BTS vs the shot: split screen",z:"Any",loc:"Studio: room for a big action",o:"-",ly:"cre",d:"10 s",p:2,who:"Kun",
  notes:["Top half: the cinematic shot. Bottom half: the BTS","Needs one big action from Kun (like the tennis-racket example)"],ex:"Decide the big action on the day"},
-{n:"Split screen: him and her",z:"Hotel / street",loc:"Two matching spots",o:"A/B",ly:"cho",d:"12 s",p:1,who:"Kun, model",
+{n:"Split screen: him and her",z:"Hotel",loc:"Two matching spots",o:"A/B",ly:"cho",d:"12 s",p:1,who:"Kun, model",
  notes:["Male and female split screen, Dementia style","Mirror their movements across the line"]},
-{n:"Water reflection",z:"Navigli",loc:"Naviglio Grande canal",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun, model",
- notes:["Reflection in the river, Jason Derulo style","Male and female split in the water"],ex:"Navigli is a travel move; only if the route allows"},
-{n:"Focus switch",z:"Street",loc:"Any street with depth",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun, model",
+{n:"Focus switch",z:"Bar / hotel",loc:"Bar or suite, anywhere with depth",o:"B",ly:"cho",d:"8 s",p:1,who:"Kun, model",
  notes:["Focus pulls from her to him (or him to her) on the beat"]},
-{n:"Glasses on the bench",z:"Street",loc:"Bench across a street or piazza",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model",
- notes:["Someone on a bench puts on glasses, like clearing their vision","They see Kun across the street, headphones in, singing \"So I cry\"","Or Kun is standing still, staring straight at them"]},
-{n:"Sunglasses tears",z:"Hotel / street",loc:"Close-up, soft light",o:"A",ly:"cho",d:"8 s",p:1,who:"Kun",
+{n:"Glasses across the bar",z:"Bar",loc:"Across the bar: someone at the far end puts on glasses",o:"C",ly:"cho",d:"10 s",p:1,who:"Kun, model",
+ notes:["Someone across the bar puts on glasses, like clearing their vision","They see Kun at the other end, headphones in, singing \"So I cry\"","Or Kun is standing still, staring straight at them"]},
+{n:"Sunglasses tears",z:"Hotel",loc:"Close-up, soft light",o:"A",ly:"cho",d:"8 s",p:1,who:"Kun",
  notes:["Sunglasses on, lip-syncing \"So I cry\"","A tear rolls down from under the lenses","We never see his eyes"],ex:"Look A Balenciaga shades. Tear drops: spray bottle or glycerin"},
 {n:"Mirror tears",z:"Hotel",loc:"Penthouse bathroom mirror",o:"A",ly:"cho",d:"10 s",p:1,who:"Kun",
  notes:["Kun in front of the mirror lip-syncing, not crying","His reflection has a still face with tears running down","Reflection stares back at him"],ex:"Two passes locked off, then composite"},
-{n:"Projector lyrics",link:"https://www.instagram.com/reel/DVyhvuTiZGy/",z:"Studio",loc:"Studio with a projector (Superstudio 13), or a dark wall in the suite",o:"C",ly:"cho",d:"12 s",p:2,who:"Kun",
+{n:"Colour backgrounds",z:"Studio",loc:"Studio with colour paper rolls or a lit cyclorama",o:"B",ly:"cre",d:"12 s",p:1,who:"Kun",
+ notes:["Kun performs one line, the background colour changes on every beat","Paper rolls swapped, or one white cyc relit with coloured gels (faster)","Same framing each time so the cut is clean"],ex:"Gels on a white cyc is quickest: no set changes, Kun stays still"},
+{n:"Projector lyrics",link:"https://www.instagram.com/reel/DVyhvuTiZGy/",z:"Studio",loc:"Studio with a projector (Superstudio 13), or a dark wall in the suite",o:"B",ly:"cho",d:"12 s",p:2,who:"Kun",
  notes:["Lyrics projected large on the wall behind","Kun in the foreground singing, lit by the projector","The words land on him as they play"],ex:"Needs a studio or a projector and a dark wall. Not in the run of day yet"},
+{n:"Headphone switch 2.0",out:1,link:"https://www.instagram.com/reel/DckizFoNK6-/",z:"Street / subway",loc:"Milan streets or a metro platform",o:"C",ly:"cho",d:"15 s",p:1,who:"Kun with the model or Jack",
+ notes:["Redo of the beach version, now somewhere organic","AirPods this time, not big headphones","He hands one AirPod over at the chorus"],ex:"Bring the new pair of Apple earphones"},
+{n:"Train timelapse",out:1,link:"https://www.instagram.com/reel/Dgru2AjJa5F/",z:"Subway",loc:"Milan metro platform",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun",
+ notes:["Kun still on the platform while trains and people blur past","Only Kun on the platform means very early or very late","Or do it later in the day and accept a crowd watching"]},
+{n:"Incoming train hook",out:1,link:"https://www.instagram.com/p/Dfh7OIwiwCe/",z:"Subway",loc:"Same platform as the timelapse",o:"C",ly:"cho",d:"10 s",p:1,who:"Kun",
+ notes:["Train rushes in, reveals Kun as it stops or leaves","Film in the same setup as the timelapse"]},
+{n:"Paparazzi: horizontal",out:1,z:"Street",loc:"Wide pavement, Via Montenapoleone or Galleria",o:"B",ly:"cho",d:"12 s",p:1,who:"Kun, model, 2-3 as paparazzi",
+ notes:["Three-way chase: the lady struts ahead","Kun almost chasing after her","Paparazzi chasing after Kun"],ex:"From the G-Eazy shoot"},
+{n:"Paparazzi: vertical reveal",out:1,link:"vid/paparazzi-vertical.mp4",z:"Street",loc:"Same street as the horizontal version",o:"B",ly:"cho",d:"10 s",p:1,who:"Kun, model, paparazzi",
+ notes:["Same chase, but she walks right past the camera","Her passing reveals Kun walking towards us","Film straight after the horizontal one"]},
+{n:"Walking through Milan",out:1,link:"https://www.instagram.com/reel/DgqBfmepNKZ/",z:"Street",loc:"Brera side streets or Duomo square",o:"C",ly:"beg",d:"15 s",p:3,who:"Kun",
+ notes:["Headphones in, vibing to the song, Tyler Lewis style","Low priority; grab between setups"]},
+{n:"Top-down: the rooftop",out:1,z:"Rooftop",loc:"Hotel rooftop or terrace",o:"C",ly:"beg",d:"12 s",p:1,who:"Kun",
+ notes:["Same idea, on the ground on the rooftop","Blanket down, laptop connected to wired earphones","Drone if allowed for the big pull-out"]},
+{n:"Below the tall building",out:1,link:"https://supercut.ai/share/rapville/WUH1DWN7X578mge3N1GNCc",z:"Street",loc:"Porta Nuova towers (Bosco Verticale / UniCredit)",o:"B",ly:"cho",d:"8 s",p:2,who:"Kun",
+ notes:["Kun crouching, looking down into the camera","Camera low, the whole tall building above him","Still shot"]},
+{n:"Water reflection",out:1,z:"Navigli",loc:"Naviglio Grande canal",o:"C",ly:"beg",d:"10 s",p:2,who:"Kun, model",
+ notes:["Reflection in the river, Jason Derulo style","Male and female split in the water"],ex:"Navigli is a travel move; only if the route allows"},
 {n:"Gadget table",link:"https://www.instagram.com/reel/DWouUkNkz7G/",z:"Hotel",loc:"Penthouse table",o:"A",ly:"cho",d:"10 s",p:"ask",who:"Props",
  notes:["Camera, MacBook, iPhone, iPad all on the table","Each one plays a different part of the music video","Shows the music video in a great light"],ex:"Film it, then ask Kun's team if they want it posted"},
 {n:"iPhone lyric video",link:"https://www.instagram.com/reel/DTqswEYEk9m/",z:"Hotel",loc:"Penthouse table",o:"A",ly:"cho",d:"10 s",p:"ask",who:"Props",
@@ -169,15 +157,14 @@ const IDEAS=[
 
 // Bonus info slides
 const day=[
-["09:00","Glam, wardrobe, crew call at the hotel","",""],
-["10:00","ZONE 1 · Hotel penthouse (Look A)","Makeup hook, lift, mirror tears, sunglasses tears, top-down bed, grid, gadget table, iPhone lyric, wine glass, split screen (inside half)","2 h 30"],
-["12:30","Lunch + change to Look B","","45 min"],
-["13:15","ZONE 2 · Chauffeur car (Look B)","Driving with the lady, bandwagon, open boot, dash cam, red car 1-3","1 h 15"],
-["14:30","ZONE 3 · Streets (Look B)","Paparazzi x2, appear from nowhere, glasses on the bench, focus switch, below the building, TV transition (umbrella + rain)","1 h 15"],
-["15:45","Break + change to Look C","","20 min"],
-["16:05","ZONE 4 · Rooftop at sunset, about 16:45 (Look C)","Top-down rooftop, location switch takes, BTS split screen","50 min"],
-["16:55","Travel to the metro","","20 min"],
-["17:15","ZONE 5 · Subway at dark (Look C)","Headphone switch 2.0, incoming train hook, train timelapse, walking through Milan, fisheye","45 min"],
+["09:00","Glam and wardrobe at the hotel. Isaac and camera team pre-light every hotel setup before Kun is on set","",""],
+["10:00","ZONE 1 · Hotel penthouse (Look A)","Makeup hook, lift, mirror tears, sunglasses tears, top-down bed, the grid, wine glass, split screen him and her, BTS vs the shot (iPhone), location switch take","2 h 30"],
+["12:30","Lunch + change to Look B. Camera team travels ahead and lights the studio","","45 min"],
+["13:15","ZONE 2 · Studio (Look B)","Colour backgrounds, projector lyrics, TV transition with the rain rig, appear from nowhere, BTS split screen, location switch take","2 h"],
+["15:15","Break + change to Look C. Camera team travels ahead to the bar","","30 min"],
+["15:45","ZONE 3 · Bar (Look C)","Glasses across the bar, focus switch, location switch take","1 h"],
+["16:45","Kun's call: if he's well, short outdoor block. If not, wrap","","5 min"],
+["16:50","ZONE 4 · Outdoor, optional (Look C)","Headphone switch 2.0, incoming train hook, train timelapse, paparazzi x2, walking through Milan","1 h 10"],
 ["18:00","Wrap","",""]
 ];
 
@@ -186,14 +173,14 @@ function cover(){return `<div class="kicker">Content day · Tuesday 23 December 
 <div class="cols"><div class="notes"><p>${IDEAS.length} ideas. One idea per page. Press the right arrow to move on.</p>
 <p>Every idea has a box on the left. Paste the Instagram, TikTok or YouTube example link into it. It saves in this browser, and the page warns you if a link is used twice.</p>
 <p><span class="tag p1">Must</span><span class="tag p2">Strong</span><span class="tag p3">If time</span><span class="tag ask">Film, ask to post</span></p></div>
-<div class="card"><h3>Rules for every video</h3><ul class="notes" style="font-size:15px"><li>Use the beginning, the chorus or the end crescendo</li><li>Every video has its lyric and its duration</li><li>Every video is unique. No "versions" unless they sit inside one idea</li><li>Never use the same example link twice</li><li>Three outfits, matched to the time of day</li><li>Breaks and lunch on the call sheet</li></ul></div></div>`}
+<div class="card"><h3>Rules for every video</h3><ul class="notes" style="font-size:15px"><li>Use the beginning, the chorus or the end crescendo</li><li>Every video has its lyric and its duration</li><li>Every video is unique. No "versions" unless they sit inside one idea</li><li>Never use the same example link twice</li><li>Camera dialled before Kun steps in; Isaac demos every shot</li><li>Three outfits, matched to the time of day</li><li>Breaks and lunch on the call sheet</li></ul></div></div>`}
 function ideaSlide(x,i){
  const pt={1:'<span class="tag p1">Must</span>',2:'<span class="tag p2">Strong</span>',3:'<span class="tag p3">If time</span>',ask:'<span class="tag ask">Film, ask to post</span>'}[x.p];
  const L=LYR[x.ly];
  return `<div class="kicker">Idea ${i+1} of ${IDEAS.length} · ${x.z}</div><h1>${x.n}</h1>
 <div class="grid"><div class="embed" data-k="${i}"></div>
 <div><div class="meta"><div class="chip"><div class="l">Location</div><div class="v">${x.loc}</div></div><div class="chip"><div class="l">Outfit</div><div class="v">${x.o==='-'?'Any':x.o.split('/').map(o=>OUT[o]).join(' / ')}</div></div><div class="chip"><div class="l">Duration</div><div class="v">${x.d}</div></div><div class="chip"><div class="l">Who</div><div class="v">${x.who}</div></div></div>
-${pt}
+${pt}${x.out?'<span class="tag ask">Outdoor: only if Kun is up to it</span>':'<span class="tag p2">Indoor</span>'}
 <ul class="notes">${x.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
 ${x.ex?`<div class="flag"><b>Note:</b> ${x.ex}</div>`:''}
 <div class="lyric"><b>${L.t}</b>${L.l}</div>
@@ -211,25 +198,39 @@ function outfitSlide(){return `<div class="kicker">Wardrobe · from the styling 
 <div class="card"><h3>Look C · dusk, rooftop and subway</h3><p class="small">Board option 6</p><p class="notes" style="font-size:15px">Tears of Joy black feather hoodie, Tears of Joy printed denim, Miu Miu glasses, Diesel stacked belts, Pro-Keds green trainers.</p><p class="small">The only look with no leather jacket. The feathers stand out on a platform and against a sunset.</p></div></div>
 <div class="flag"><b>Note:</b> Looks A and B both have a YSL leather biker. Keep B's jacket open or off so the two looks don't blur together in the feed.</div>
 <p class="small">Model's three outfits: to dial in once Kun confirms the model today.</p>`}
-function carSlide(){return `<div class="kicker">Cars</div><h1>Chauffeur car options</h1>
-<table><tr><th>Car</th><th>Why</th><th>Watch out</th></tr>
-<tr><td><b>Mercedes-Maybach S-Class, black</b></td><td>Modern, the real chauffeur car of rich Milan. Big back seat for two plus a camera</td><td>Easiest to hire with a driver</td></tr>
-<tr><td><b>Rolls-Royce Ghost or Phantom</b></td><td>Most iconic; the doors and the bonnet sell it in one frame</td><td>Owners rarely allow feet on the bonnet or someone on the roof</td></tr>
-<tr><td><b>Cadillac Escalade, black</b></td><td>Keeps Kun's Cadillac idea, but modern, so it matches modern outfits</td><td>Less European look</td></tr>
-<tr><td><b>Bentley Flying Spur</b></td><td>Luxe and less obvious than a Rolls</td><td>Fewer in Milan</td></tr>
-<tr><td><b>Red classic for the red-car ideas</b> (e.g. 1960s-70s Alfa Romeo or Mercedes SL)</td><td>Gives the three red-car ideas their own look</td><td>A second car and second cost. Option: shoot red-car ideas on the main car instead</td></tr></table>
-<div class="flag"><b>Recommendation:</b> one black Maybach S-Class with driver for the whole afternoon. Ask the hire firm in writing: feet on the bonnet (bandwagon), someone on the roof (red car 1), and filming from the open boot. The broken Cadillac does not fit modern outfits, so it is out.</div>`}
+function carSlide(){return `<div class="kicker">Kun is unwell · how we work on the 23rd</div><h1>Camera ready, Kun just shoots</h1>
+<div class="cols"><div class="card"><h3>On set</h3><ul class="notes" style="font-size:16px">
+<li>Every setup is lit, framed and focused before Kun walks in</li>
+<li>Isaac (or Jack) stands in: tests the position and shows the action. Kun never tests a shot</li>
+<li>Kun sees a demo on the phone of every idea before he does it</li>
+<li>5 to 10 minutes of Kun's time per idea, max</li>
+<li>Camera team moves to the next zone ahead of him during lunch and breaks</li>
+<li>Warm room, water, tea and a chair at every setup</li></ul></div>
+<div class="card"><h3>Indoors first</h3><ul class="notes" style="font-size:16px">
+<li>Hotel, studio and bar cover ${IDEAS.filter(x=>!x.out).length} of the ${IDEAS.length} ideas</li>
+<li>Outdoor ideas are last and optional, on Kun's call at 16:45</li>
+<li>No cars in shot. Kun is a Kia brand ambassador, so every car idea is parked in the Miscellaneous doc</li></ul></div></div>`}
+function indoorSlide(){return `<div class="kicker">Indoor locations to book today</div><h1>Where we shoot indoors</h1>
+<table><tr><th>Location</th><th>What it gives us</th><th>Options</th></tr>
+<tr><td><b>1. Hotel penthouse</b> (must)</td><td>Bedroom, lift, mirror, vanity, table, terrace, ideally a piano. The morning block</td><td>Principe di Savoia, Bvlgari, Four Seasons, Excelsior Gallia, Mandarin Oriental, VIU</td></tr>
+<tr><td><b>2. Studio</b> (must)</td><td>Colour backgrounds, projector, rain rig with no weather risk, big action space</td><td>Superstudio 13 (Studio 3 white cyc, 270 m²), MediaMaking, Sharpen</td></tr>
+<tr><td><b>3. Bar</b> (strong)</td><td>Long bar for the glasses idea, warm light, focus pulls</td><td>Milanese 1899 bar (exclusive hire, filming allowed), Belle Époque speakeasy (listed for shoots), Armani Bamboo Bar</td></tr>
+<tr><td>4. Design apartment / Airbnb</td><td>Backup for the hotel, cheaper, a second interior look</td><td>Search Airbnb and Giggster Milan for "film shoot" listings</td></tr>
+<tr><td>5. Piano bar or jazz club</td><td>A piano and a stage in one room if the suite has no piano</td><td>Ask the bars above; Blue Note Milano for daytime hire</td></tr>
+<tr><td>6. Recording studio</td><td>Kun at the mic with headphones: authentic, on-brand, warm</td><td>Any Milan studio with day hire</td></tr>
+<tr><td>7. Galleria Vittorio Emanuele II</td><td>Covered but public: paparazzi and walking ideas out of the rain</td><td>Fan risk, so early morning only</td></tr></table>
+<div class="flag"><b>Recommendation:</b> book three: hotel penthouse, Superstudio 13 Studio 3, and one bar with exclusive hire. That covers every indoor idea and keeps travel to two moves.</div>`}
 function locSlide(){return `<div class="kicker">Locations to lock today</div><h1>Where we shoot</h1>
 <div class="cols"><div class="card"><h3>Hotel penthouse: kills most birds</h3><p class="notes" style="font-size:15px">Needs: bedroom (top-down), lift, mirror, table, terrace or rooftop, ideally a piano.</p><p class="small">Shortlist: Principe di Savoia Presidential Suite (terrace, pool), Bvlgari Suite (rooftop garden), Four Seasons Penthouse (private lift), Excelsior Gallia Katara Royal Suite (two terraces), Mandarin Oriental Terrace Suite, VIU Balcony Suite (rooftop). Ask each one about a piano.</p></div>
-<div class="card"><h3>The rest</h3><ul class="notes" style="font-size:15px"><li>Subway / Milan train platform: permit or a quiet station</li><li>Chauffeur car: see the car page</li><li>Streets: Montenapoleone, Galleria, Brera, Porta Nuova</li><li>Bar (optional): Armani Bamboo Bar sits next to the Armani rooftop</li><li>Studio (backup if it rains): Superstudio 13</li></ul></div></div>`}
+<div class="card"><h3>The rest</h3><ul class="notes" style="font-size:15px"><li>Subway / Milan train platform: permit or a quiet station</li><li>Transport only: Kun's own driver between zones (no car in shot)</li><li>Streets: Montenapoleone, Galleria, Brera, Porta Nuova</li><li>Bar (optional): Armani Bamboo Bar sits next to the Armani rooftop</li><li>Studio (backup if it rains): Superstudio 13</li></ul></div></div>`}
 function propsSlide(){return `<div class="kicker">To-do for Isaac</div><h1>Props and bookings</h1>
-<div class="cols"><div class="card"><h3>Bring</h3><ul class="notes" style="font-size:15px"><li>New pair of Apple AirPods / earphones</li><li>Wired earphones + laptop (top-down shots)</li><li>Rain machine or rain rig, spray bottle, glycerin for tears</li><li>Umbrella (TV transition)</li><li>Glasses / binoculars (bench idea)</li><li>Camera, MacBook, iPhone, iPad (gadget table); two iPhones (lyric video)</li><li>Wine glass and wine</li><li>Blanket (rooftop)</li><li>Instruments, or a suite with a piano</li></ul></div>
-<div class="card"><h3>Lock today (with Akshita)</h3><ul class="notes" style="font-size:15px"><li>Hotel penthouse</li><li>Car and driver, and written OK for bonnet, roof and boot</li><li>Model, plus her 3 outfits once Kun picks her</li><li>Subway or train permission</li></ul><h3 style="margin-top:14px">22 December</h3><ul class="notes" style="font-size:15px"><li>Print and laminate 7 A5 copies, one per person on set</li><li>Final call sheet with breaks and lunch</li></ul></div></div>`}
+<div class="cols"><div class="card"><h3>Bring</h3><ul class="notes" style="font-size:15px"><li>New pair of Apple AirPods / earphones</li><li>Wired earphones + laptop (top-down shots)</li><li>Rain machine or rain rig, spray bottle, glycerin for tears</li><li>Umbrella (TV transition)</li><li>Glasses (bar idea)</li><li>Projector and coloured gels (studio)</li><li>Camera, MacBook, iPhone, iPad (gadget table); two iPhones (lyric video)</li><li>Wine glass and wine</li><li>Blanket (rooftop)</li><li>Instruments, or a suite with a piano</li></ul></div>
+<div class="card"><h3>Lock today (with Akshita)</h3><ul class="notes" style="font-size:15px"><li>Hotel penthouse (ask about a piano)</li><li>Studio (Superstudio 13) and one bar with exclusive hire</li><li>Model, plus her 3 outfits once Kun picks her</li><li>Subway or train permission</li></ul><h3 style="margin-top:14px">22 December</h3><ul class="notes" style="font-size:15px"><li>Print and laminate 7 A5 copies, one per person on set</li><li>Final call sheet with breaks and lunch</li></ul></div></div>`}
 
 function build(){
- slides=[{t:"Cover",h:cover()}];
+ slides=[{t:"Cover",h:cover()},{t:"How we work (Kun unwell)",h:carSlide()}];
  IDEAS.forEach((x,i)=>slides.push({t:x.n,h:ideaSlide(x,i),i}));
- slides.push({t:"Run of day",h:daySlide()},{t:"Alternative day",h:altSlide()},{t:"Three looks",h:outfitSlide()},{t:"Cars",h:carSlide()},{t:"Locations",h:locSlide()},{t:"Props and to-do",h:propsSlide()});
+ slides.push({t:"Run of day",h:daySlide()},{t:"Alternative day",h:altSlide()},{t:"Three looks",h:outfitSlide()},{t:"Indoor locations",h:indoorSlide()},{t:"Locations",h:locSlide()},{t:"Props and to-do",h:propsSlide()});
  document.getElementById('deck').innerHTML=slides.map((s,k)=>`<section class="slide" id="s${k}">${s.h}</section>`).join('');
  document.querySelectorAll('.embed').forEach(renderEmbed);
  document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=get('note'+t.dataset.n)||'';t.oninput=()=>set('note'+t.dataset.n,t.value)});
