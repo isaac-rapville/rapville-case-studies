@@ -146,7 +146,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);bac
 </style>
 </head>
 <body>
-<header class="top"><div class="teambar" id="teambar" hidden>Team view: KUN examples are showing. Use the link without ?team for prospects until the music video is out.</div><div class="bar">
+<header class="top"><div class="bar">
  <div class="brand">RAPVILLE</div>
  <div class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-v="lib">Format library</button>
@@ -371,7 +371,6 @@ function renderPlan(){const P=S.plan||[];const el=$("#plan");
 $("#copy").onclick=()=>{const g=k=>S[k]||"—";const lines=[`ARTIST AUDIT: ${g("name")}`,`Genre: ${g("genre")} | Monthly listeners: ${g("ml")} | Followers: ${g("fol")}`,`Goal: ${g("goal")} | Pushing: ${g("song")} | Posting now: ${g("freq")}`,`Why they make music: ${g("why")}`,S.ext?`External notes: ${S.ext}`:"","",`ICONS`,...[1,2,3,4].filter(i=>S["i"+i+"_n"]).map(i=>`- ${S["i"+i+"_n"]}: said "${S["i"+i+"_s"]||""}" / take: ${S["i"+i+"_t"]||""}`),"",`IDEAL LISTENER`,`Age ${g("l_age")} | ${g("l_gender")} | ${g("l_rel")}`,`Personality: ${g("l_pers")}`,`Fashion: ${g("l_fashion")}`,`Going through: ${g("l_going")}`,`Streams: ${g("l_artists")}`,`Finds music: ${g("l_find")}`,`Listens: ${[...(S.where||[]),S.l_where].filter(Boolean).join(", ")||"—"}`,"",`VISUAL IDENTITY`,...BUILD.map((b,i)=>S["v"+i]?`- ${b[0]}: ${S["v"+i]}`:"").filter(Boolean),S.v_words?`In their words: ${S.v_words}`:"","",`PROBLEMS (${(S.prob||[]).length})`,...(S.prob||[]).map(p=>"- "+p),S.p_notes?`Notes: ${S.p_notes}`:"","",`HLEVF`,...HL.map(h=>`${h[0]}: ${S["h_"+h[0]]||"—"}`),"",`FORMAT PLAN`,...(S.plan||[]).map((p,i)=>{const f=FORMATS.find(x=>x.id===p.id);return `${i+1}. ${f?f.n:p.id}${p.note?": "+p.note:""}`})];
  const t=lines.filter(x=>x!==undefined).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Summary copied")).catch(()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Summary copied")}catch(e){}ta.remove()})};
 let armed=0;$("#reset").onclick=()=>{const rb=$("#reset");if(!armed){armed=1;rb.textContent="Tap again to clear everything";setTimeout(()=>{armed=0;rb.textContent="Start a new artist"},3000);return}armed=0;rb.textContent="Start a new artist";if(!S.name&&!(S.plan||[]).length&&!(S.prob||[]).length){toast("Already empty");return}S={plan:[],prob:[],where:[]};save();bind();renderWhere();$$("[data-p]").forEach(c=>c.checked=false);pcount();renderPlan();$$("[data-add].on").forEach(b=>{b.classList.remove("on");b.textContent="Add to the artist's plan"});toast("Cleared for a new artist")};
-if(TEAM)$("#teambar").hidden=false;
 function fixTop(){const h=document.querySelector("header.top").offsetHeight;document.querySelector(".amenu").style.top=h+"px";document.documentElement.style.scrollPaddingTop=(h+60)+"px"}addEventListener("resize",fixTop);fixTop();
 bind();renderWhere();pcount();renderPlan();
 if(location.hash==="#aud")go("aud");
