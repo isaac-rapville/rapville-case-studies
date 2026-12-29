@@ -113,6 +113,11 @@ textarea{min-height:70px;resize:vertical}input:focus,textarea:focus{outline:2px 
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .links a{font-size:13px;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--ice)}.links a:hover{border-color:var(--cyan)}
 .links em{font-size:13px;color:var(--mute);font-style:normal}
+.embeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+.ef{position:relative;aspect-ratio:9/16;max-height:620px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.ef iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ef .lz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:10px;background:linear-gradient(160deg,#141633,#07081a)}
+.ef b{position:absolute;left:8px;bottom:8px;z-index:2;font-size:11px;background:rgba(7,8,26,.8);padding:3px 8px;border-radius:999px;pointer-events:none}
 .tog{margin-top:auto;display:flex;gap:8px}
 .tog button{flex:1;background:transparent;border:1px solid var(--line);color:var(--ice);border-radius:10px;padding:9px;font:inherit;font-size:14px;cursor:pointer}
 .tog button[aria-pressed=true].y{background:var(--cyan);color:#07081a;border-color:var(--cyan)}
@@ -307,13 +312,23 @@ $("#probs").innerHTML=D.problems.map(p=>`<div class="pr"><b>${esc(p[0])}</b><p>$
 const HL=[["H","Hook","Win the first second with a visual hook, not just text. Citizen stacked three hooks in one video: 161M views.",[["https://www.instagram.com/reel/DZUUknXpo4S/","Citizen: triple hook"]],"For you: the window, the peephole, the knock: every hook pulls people into your world in New York."],["L","Lyrics","About 75% of people scroll on mute. Lyrics on screen, in type that matches your visual identity, give them a reason to unmute.",[],"For you: your records flip hooks people already know. Put the words on screen and they'll recognise the song, then remember who flipped it."],["E","Emotion","The music can be emotional, but are the visuals? Dyce: 10.6M views on 500K followers, comments full of goosebumps.",[["https://www.instagram.com/reel/DRZu-hnCFRT/","Dyce"]],"For you: real people reacting to your records. That's the emotion of a DJ's life."],["V","Visual identity","One world, every post: Jason Derulo the superstar, Dementia, Dyce the party boy, Cai Xukun the rock star, Citizen the movie star.",[["https://www.instagram.com/citizen_theartist/","Citizen"],["https://www.instagram.com/ayodyce/","Dyce"],["https://www.instagram.com/demxntia/","Dementia"]],"For you: the fur coat, the curls, New York at night."],["F","Frequency","Find the format, then run it. Tyler Lewis: 40+ unique posts on one song, 0 to 1M streams in a month.",[["https://www.instagram.com/tylerlwsmusic/reels/","Tyler Lewis"]],"For you: you already post three to five times a day. Now every post gets a reason to exist."]];
 $("#hl").innerHTML=HL.map(h=>`<button type="button" class="hc" aria-expanded="false"><div class="L">${h[0]}</div><b>${h[1]}</b><div class="more"><p>${h[2]}</p>${h[3].map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a> `).join("")}<p class="for">${h[4]}</p></div></button>`).join("");
 $$(".hc").forEach(b=>b.onclick=e=>{if(e.target.tagName==="A")return;b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")});
+function embedUrl(u){let m;
+ if(m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/))return `https://www.instagram.com/reel/${m[1]}/embed`;
+ if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return `https://www.tiktok.com/embed/v2/${m[1]}`;
+ if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))return `https://www.youtube.com/embed/${m[1]}`;
+ return null}
+function media(links){const e=links.filter(l=>embedUrl(l[0])),o=links.filter(l=>!embedUrl(l[0]));
+ return (e.length?`<div class="embeds">${e.map(l=>`<div class="ef"><div class="lz" data-src="${embedUrl(l[0])}" data-t="${esc(l[1])}">Loading ${esc(l[1])}</div></div>`).join("")}</div>`:"")
+ +`<div class="links">${o.map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("")}${links.length?"":`<em>Example: we will show you on our next call</em>`}</div>`}
 // ideas
 S.pick=S.pick||{};
 const G=[["solo","You, solo or with one or two people","Brand + sound"],["world","The world around you","People + emotion"]];
 let n=0;
-$("#groups").innerHTML=G.map(([k,t,tag])=>`<div class="grp ${k}"><h3>${t}<i>${tag}</i></h3><div class="ideas">${D.ideas.filter(x=>x[0]===k).map(x=>{n++;const id="idea"+n;return `<article class="idea" id="${id}"><span class="num">${String(n).padStart(2,"0")}</span><h4>${esc(x[1])}</h4><div class="why"><small>Why it works for you</small>${esc(x[2])}</div><p class="how">${esc(x[3])}</p>${x[5]?`<div class="proof">${esc(x[5])}</div>`:""}<div class="links">${x[4].length?x[4].map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join(""):`<em>Example: we will show you on our next call</em>`}</div><div class="tog" role="group" aria-label="${esc(x[1])}"><button type="button" class="y" data-i="${esc(x[1])}" data-v="y" aria-pressed="${S.pick[x[1]]==="y"}">That's me</button><button type="button" class="n" data-i="${esc(x[1])}" data-v="n" aria-pressed="${S.pick[x[1]]==="n"}">Not me</button></div></article>`}).join("")}</div></div>`).join("");
+$("#groups").innerHTML=G.map(([k,t,tag])=>`<div class="grp ${k}"><h3>${t}<i>${tag}</i></h3><div class="ideas">${D.ideas.filter(x=>x[0]===k).map(x=>{n++;const id="idea"+n;return `<article class="idea" id="${id}"><span class="num">${String(n).padStart(2,"0")}</span><h4>${esc(x[1])}</h4><div class="why"><small>Why it works for you</small>${esc(x[2])}</div><p class="how">${esc(x[3])}</p>${x[5]?`<div class="proof">${esc(x[5])}</div>`:""}${media(x[4])}<div class="tog" role="group" aria-label="${esc(x[1])}"><button type="button" class="y" data-i="${esc(x[1])}" data-v="y" aria-pressed="${S.pick[x[1]]==="y"}">That's me</button><button type="button" class="n" data-i="${esc(x[1])}" data-v="n" aria-pressed="${S.pick[x[1]]==="n"}">Not me</button></div></article>`}).join("")}</div></div>`).join("");
 function cnt(){const v=Object.values(S.pick);$("#count").textContent=`${D.ideas.length} ideas · ${v.filter(x=>x==="y").length} that's me · ${v.filter(x=>x==="n").length} not me`}
 $$(".tog button").forEach(b=>b.onclick=()=>{const k=b.dataset.i;S.pick[k]=S.pick[k]===b.dataset.v?undefined:b.dataset.v;if(!S.pick[k])delete S.pick[k];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.pick[k]===x.dataset.v));save();cnt()});
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const d=e.target;io.unobserve(d);d.outerHTML=`<iframe src="${d.dataset.src}" allow="encrypted-media; picture-in-picture; autoplay" allowfullscreen loading="lazy" title="${d.dataset.t}"></iframe>`}}),{rootMargin:"800px 0px"}):null;
+$$(".lz").forEach(d=>io?io.observe(d):d.outerHTML=`<iframe src="${d.dataset.src}" allowfullscreen title="${d.dataset.t}"></iframe>`);
 cnt();bind();
 </script>
 </body>
