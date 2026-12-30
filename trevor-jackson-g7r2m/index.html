@@ -132,6 +132,31 @@ footer .sig{color:var(--mute)}
 @media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.note{grid-template-columns:1fr}.icons,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.flips{grid-template-columns:repeat(3,minmax(0,1fr))}.work,.hl,.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas,.probs,.ranks,.mona{grid-template-columns:1fr}.road{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.wrap{padding:0 16px}section{padding:60px 0}.hero .bg{grid-template-columns:1fr}.hero .bg div:last-child{display:none}.icons,.fields,.work,.hl,.disc,.plan{grid-template-columns:minmax(0,1fr)}.flips,.strip,.road{grid-template-columns:repeat(2,minmax(0,1fr))}.rk{padding-left:62px}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}html{scroll-behavior:auto}}
+
+/* light theme: white blended into the GREEDY amber */
+body{background:#fff;color:#1a1410}
+:root{--mute:#6e6359;--line:rgba(26,20,16,.12);--card:#fff}
+nav.top{background:rgba(255,255,255,.9)}nav.top a{color:#6e6359}nav.top a:hover{color:#1a1410}
+section{background:#fff}
+section:nth-of-type(even){background:linear-gradient(180deg,#fff 0%,#fbf3ec 45%,#f6e6d8 100%)}
+section#problems{background:linear-gradient(180deg,#fff 0%,#fbf1e9 60%,#fff 100%)}
+.hero{background:#0b0908;color:var(--bone)}
+.hero .bg:after{background:linear-gradient(180deg,rgba(11,9,8,.1) 0%,rgba(11,9,8,.5) 45%,rgba(11,9,8,.85) 78%,#fff 100%),radial-gradient(55% 45% at 25% 30%,rgba(212,100,42,.28),transparent 70%)}
+.hero p.pos,.hero h1{color:var(--bone)}.hero .stats{margin-bottom:40px}
+.stat{background:rgba(11,9,8,.72);color:var(--bone)}.stat span{color:#cbbfb2}
+.ic,.rk,.pr,.idea,.pl,.hc,.disc div,.mona figure{background:#fff;box-shadow:0 1px 2px rgba(26,20,16,.04),0 8px 24px rgba(212,100,42,.06)}
+input,textarea{background:#fff;color:#1a1410}
+.chip{color:#1a1410}.links a{color:#1a1410}.tog button{color:#1a1410}
+.tog button[aria-pressed=true].n{background:#e9e1d8;border-color:#e9e1d8}
+.rest{background:rgba(201,162,74,.1)}.words{background:rgba(212,100,42,.08)}
+.wk{background:#fff}.wk b{color:#a0711f}.pl b{color:#a0711f}.proof{color:#a0711f}
+.disc div b,.idea h4{color:#1a1410}
+.mona svg rect:first-child{fill:#1a1410}
+.ef .lz{background:linear-gradient(160deg,#f6e6d8,#fff);color:#6e6359}
+.st b{color:#1a1410}
+footer{background:linear-gradient(180deg,#fff 0%,#f6e6d8 40%,#0b0908 100%);color:var(--bone)}
+footer .q{color:var(--bone)}footer .sig{color:#cbbfb2}
+.miro{color:#fff}
 </style>
 </head>
 <body>
@@ -271,7 +296,7 @@ footer .sig{color:var(--mute)}
 <section id="ideas"><div class="wrap">
  <span class="mono kick">09 · Ideas for you</span>
  <h2>27 ideas for GREEDY</h2>
- <div class="disc"><div><b style="color:var(--bone)">Not final.</b> These are strategic starting points to see what aligns. Tick "That's me" or "Not me" on each one.</div><div><b style="color:var(--bone)">There's no such thing as copying content.</b> You and your music are always unique. What matters is knowing why a format works, and shooting it in a way only you could.</div></div>
+ <div class="disc"><div><b style="color:#1a1410">Not final.</b> These are strategic starting points to see what aligns. Tick "That's me" or "Not me" on each one.</div><div><b style="color:#1a1410">There's no such thing as copying content.</b> You and your music are always unique. What matters is knowing why a format works, and shooting it in a way only you could.</div></div>
  <div class="ideas" id="ideasA"></div>
  <h3 class="subh">More to show you on our call</h3>
  <p class="lead">These formats come from our own recent shoots. We'll walk you through the footage live.</p>
