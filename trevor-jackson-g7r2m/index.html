@@ -157,10 +157,28 @@ input,textarea{background:#fff;color:#1a1410}
 footer{background:linear-gradient(180deg,#fff 0%,#f6e6d8 40%,#0b0908 100%);color:var(--bone)}
 footer .q{color:var(--bone)}footer .sig{color:#cbbfb2}
 .miro{color:#fff}
+
+.price{background:linear-gradient(180deg,#fff 0%,#fbf3ec 50%,#f6e6d8 100%)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.tier{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(212,100,42,.08);display:flex;flex-direction:column}
+.tier.best{border:2px solid var(--amber)}
+.tier .badge{position:absolute;top:-13px;left:28px;background:var(--amber);color:#fff;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.tier h3{font-size:30px}.tier .sub2{color:var(--mute);margin:4px 0 16px}
+.amt{font-family:"Bodoni Moda";font-size:56px;font-weight:700;line-height:1}.amt small{font-family:Inter;font-size:15px;color:var(--mute);font-weight:500}
+.was{color:var(--mute);margin:6px 0 18px}.was s{opacity:.8}
+.tier ul{list-style:none;padding:0;margin:0}.tier li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.tier li:before{content:"";position:absolute;left:4px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.tier li b{color:#1a1410}
+.incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.incl div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.incl b{display:block;margin-bottom:4px}.incl p{margin:0;font-size:14px;color:var(--mute)}
+.fin{margin-top:22px;border-left:4px solid var(--gold);background:#fff;padding:16px 20px;border-radius:0 14px 14px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.steps div{border-top:3px solid var(--amber);padding-top:10px;font-size:14px;color:var(--mute)}.steps b{display:block;color:#1a1410;font-size:15px}
+@media(max-width:980px){.tiers,.incl{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Sections"><div class="wrap"><b>TREVOR JACKSON</b><a href="#note">A note</a><a href="#album">The album</a><a href="#icons">Icons</a><a href="#listener">Ideal listener</a><a href="#identity">Visual identity</a><a href="#working">Working</a><a href="#problems">Problems</a><a href="#hlevf">HLEVF</a><a href="#rollout">Rollout</a><a href="#ideas">Ideas</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="wrap"><b>TREVOR JACKSON</b><a href="#note">A note</a><a href="#album">The album</a><a href="#icons">Icons</a><a href="#listener">Ideal listener</a><a href="#identity">Visual identity</a><a href="#working">Working</a><a href="#problems">Problems</a><a href="#hlevf">HLEVF</a><a href="#rollout">Rollout</a><a href="#ideas">Ideas</a><a href="#pricing">Working together</a></div></nav>
 
 <header class="hero">
  <div class="bg"><div style="background-image:url(img/smoke.jpg);background-position:50% 20%"></div><div style="background-image:url(img/portrait.jpg);background-position:50% 25%"></div></div>
@@ -303,6 +321,53 @@ footer .q{color:var(--bone)}footer .sig{color:#cbbfb2}
  <div class="ideas" id="ideasB"></div>
  <div class="count" id="count" aria-live="polite"></div>
  <a class="miro" href="https://miro.com/app/board/uXjVESQrQnI=/?share_link_id=69309936030" target="_blank" rel="noopener">More ideas on our board</a>
+</div></section>
+
+<section id="pricing" class="price"><div class="wrap">
+ <span class="mono kick">10 · Working together</span>
+ <h2>What you get, and the investment</h2>
+ <p class="lead">Every shoot focuses on two songs. Three months covers four songs from GREEDY; six months covers eight, so the whole rollout from Mr Fantastic to the album drop is taken care of.</p>
+ <div class="tiers">
+  <div class="tier">
+   <h3>3 months</h3><p class="sub2">4 songs</p>
+   <div class="amt">$13,000 <small>USD</small></div><p class="was">One 90-day block</p>
+   <ul>
+    <li><b>Branding session</b> within 48 hours: ideal listener, visual identity, the GREEDY world, and which songs we lead with</li>
+    <li><b>2 content strategies</b>, 30 fully scripted concepts each, with hooks, locations, props and a visual example for every idea</li>
+    <li><b>2 shoot days</b> with a creative director and videographer. We come to you, and locations are paid for by us</li>
+    <li><b>About 200 posts:</b> 60 unique videos plus about 140 trial reel versions testing hooks, songs, edits and fonts</li>
+    <li><b>2 behind-the-scenes films</b>, one long-form YouTube video and 15 short clips per shoot</li>
+   </ul>
+  </div>
+  <div class="tier best">
+   <span class="badge">Best value: the full album rollout</span>
+   <h3>6 months</h3><p class="sub2">8 songs</p>
+   <div class="amt">$20,000 <small>USD</small></div><p class="was"><s>$26,000</s> · you save $6,000 by committing to both blocks</p>
+   <ul>
+    <li><b>Everything in 3 months, twice over</b>, through to the GREEDY release in June</li>
+    <li><b>4 content strategies</b>, 30 concepts each</li>
+    <li><b>4 shoot days</b>, so every single gets its own world</li>
+    <li><b>About 400 posts:</b> 120 unique videos plus about 280 trial reel versions</li>
+    <li><b>4 behind-the-scenes films</b> with 15 clips each, building the story of the album</li>
+   </ul>
+  </div>
+ </div>
+ <h3 class="serif" style="font-size:26px;margin-top:40px">Included in both</h3>
+ <div class="incl">
+  <div><b>Editing</b><p>Every video edited in your world, with custom fonts and colour grading. Unlimited revisions: nothing goes out until you're happy.</p></div>
+  <div><b>Posting and management</b><p>Scheduling, trial reels, automations and comment replies on Instagram and TikTok, done for you.</p></div>
+  <div><b>Monetisation funnel</b><p>Comment and DM automations that send viewers straight from viral posts to Spotify and Apple Music, plus tickets, merch and email sign-ups for the summer tour.</p></div>
+  <div><b>Performance audit</b><p>Halfway through each block a strategist reviews what worked and we double down on the winning songs and formats.</p></div>
+  <div><b>Monthly strategy calls</b><p>On request, to plan around releases, shows and your filming schedule.</p></div>
+  <div><b>A dedicated group chat</b><p>Direct contact with the team for you, Ian and Cam, every day.</p></div>
+ </div>
+ <div class="fin"><b>Financing available.</b> Pay in full, or spread the investment with one of our financing partners at checkout. We'll walk you through the options on our call.</div>
+ <div class="steps">
+  <div><b>1. Agreement</b>Sign and start</div>
+  <div><b>2. Branding session</b>Within 48 hours</div>
+  <div><b>3. Strategy</b>Within 3 to 7 days</div>
+  <div><b>4. Shoot and edit</b>First content live within weeks, in time for Mr Fantastic and All Over Me</div>
+ </div>
 </div></section>
 
 <footer><div class="wrap">
