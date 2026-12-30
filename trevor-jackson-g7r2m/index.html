@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trevor Jackson x RAPVILLE: GREEDY content strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0908;--ink2:#15110e;--amber:#d4642a;--gold:#c9a24a;--bone:#f2ebe1;--mute:#a89d90;--line:rgba(242,235,225,.13);--card:rgba(242,235,225,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.serif{font-family:"Bodoni Moda",Georgia,serif;margin:0;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+a{color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(11,9,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding:12px 24px;scrollbar-width:none}
+nav.top b{font-family:"Bodoni Moda";font-size:15px;color:var(--gold);margin-right:6px;letter-spacing:.08em}
+nav.top a{color:var(--mute);text-decoration:none;font-size:13px}nav.top a:hover{color:var(--bone)}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.kick{color:var(--amber);display:block;margin-bottom:14px}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.04;margin-bottom:18px;font-weight:700}
+.lead{color:var(--mute);max-width:740px;font-size:18px}
+/* hero */
+.hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;padding:0;border:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.hero .bg div{background-size:cover;background-position:center}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,8,.1) 0%,rgba(11,9,8,.55) 50%,var(--ink) 97%),radial-gradient(55% 45% at 25% 30%,rgba(212,100,42,.28),transparent 70%)}
+.hero .wrap{position:relative;padding-bottom:60px;width:100%}
+.hero h1{font-size:clamp(52px,10vw,132px);line-height:.88;font-weight:900}
+.hero h1 em{display:block;font-style:italic;font-weight:500;color:var(--gold);font-size:.42em;margin-top:14px;letter-spacing:.02em}
+.hero p.pos{font-size:clamp(18px,2.2vw,23px);max-width:660px;margin:22px 0 28px}
+.pill{display:inline-block;background:rgba(11,9,8,.7);padding:6px 12px;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:940px}
+.stat{border:1px solid var(--line);background:rgba(11,9,8,.66);padding:14px 16px;border-radius:14px}
+.stat b{display:block;font-family:"Bodoni Moda";font-size:clamp(20px,2.8vw,30px)}
+.stat span{color:var(--mute);font-size:13px}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--amber),var(--gold),transparent)}
+/* note */
+.note{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:center}
+.note blockquote{margin:0;font-size:19px;line-height:1.75}.note blockquote p{margin:0 0 16px}
+.note img{width:100%;border-radius:4px}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:999px;font-size:13px}
+/* album */
+.thesis{font-family:"Bodoni Moda";font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:900px;margin:10px 0 34px;font-style:italic}
+.ranks{counter-reset:r;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rk{position:relative;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 18px 18px 74px}
+.rk:before{counter-increment:r;content:counter(r,decimal-leading-zero);position:absolute;left:18px;top:14px;font-family:"Bodoni Moda";font-size:30px;color:var(--amber);font-weight:700}
+.rk b{display:block;font-size:18px;margin-bottom:4px}.rk p{margin:0;color:var(--mute);font-size:15px}
+.rest{margin-top:22px;border-left:3px solid var(--gold);padding:14px 18px;background:rgba(201,162,74,.06);border-radius:0 12px 12px 0}
+.rest p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chiprow span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ic h3{font-size:22px;margin-bottom:8px}.ic q{color:var(--mute);display:block;margin-bottom:10px;font-style:normal;font-size:15px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
+input,textarea{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;color:var(--bone);font:inherit;padding:10px 12px}
+textarea{min-height:70px;resize:vertical}input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+/* flips */
+.flips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 34px}
+.flip{perspective:1200px;height:330px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px;display:flex;flex-direction:column}
+.front{background:var(--bone);color:#1b1033;align-items:center}.front svg{height:200px;width:auto}
+.front .hint{align-self:flex-start;font-size:11px;font-family:"IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:#7a6f6a}
+.tg{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:auto}.tg span{font-size:11px;background:#1b1033;color:#fff;padding:3px 7px;border-radius:999px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--amber),#5a1f0e);justify-content:center}
+.back b{font-family:"Bodoni Moda";font-size:22px;margin-bottom:8px}.back p{font-size:14px;margin:0}.flip:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.words{border-left:3px solid var(--amber);background:rgba(212,100,42,.08);padding:18px 20px;border-radius:0 14px 14px 0;margin:10px 0 24px}
+.words p{margin:0 0 8px}.words small{color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.cap{color:var(--mute);font-size:13px;margin-top:8px}
+/* working + problems */
+.work{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.wk{border:1px solid rgba(201,162,74,.4);background:rgba(201,162,74,.06);border-radius:14px;padding:16px}
+.wk b{display:block;color:var(--gold);margin-bottom:6px}.wk p{margin:0;font-size:14px;color:var(--mute)}
+.probs{counter-reset:p;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.pr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 66px}
+.pr:before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:18px;top:14px;font-family:"Bodoni Moda";color:var(--amber);font-size:24px;font-weight:700}
+.pr b{display:block;margin-bottom:6px}.pr p{margin:0;color:var(--mute);font-size:15px}
+.mona{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.mona figure{margin:0;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.mona figcaption{color:var(--mute);font-size:14px;margin-top:10px}.mona svg{width:100%;height:auto}
+/* rollout */
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:28px}
+.st{border-top:3px solid var(--amber);padding-top:12px}.st:last-child{border-color:var(--gold)}
+.st .mono{color:var(--mute);font-size:11px}.st b{display:block;font-family:"Bodoni Moda";font-size:19px;margin:4px 0}.st span{font-size:13px;color:var(--mute)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.pl b{display:block;margin-bottom:6px;color:var(--gold)}.pl p{margin:0;font-size:15px;color:var(--mute)}
+/* hlevf */
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.hc .L{font-family:"Bodoni Moda";font-size:52px;color:var(--amber);line-height:1;font-weight:900}
+.hc b{display:block;margin:6px 0}.hc .more{display:none;font-size:14px;color:var(--mute)}.hc[aria-expanded=true] .more{display:block}
+.hc .for{color:var(--bone);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.formula{margin-top:26px;font-family:"Bodoni Moda";font-size:clamp(18px,2.6vw,28px);text-align:center;padding:20px;border:1px dashed var(--line);border-radius:14px}.formula span{color:var(--amber)}
+/* ideas */
+.disc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.disc div{border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--mute);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.idea .num{font-family:"IBM Plex Mono";color:var(--mute);font-size:12px}
+.idea h4{font-size:22px;margin:6px 0 10px;line-height:1.2}
+.idea p.how{color:var(--mute);margin:0 0 12px;font-size:15px}
+.proof{font-size:13px;color:var(--gold);margin-bottom:10px}
+.embeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+.ef{position:relative;aspect-ratio:9/16;max-height:620px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.ef iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ef .lz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:10px;background:linear-gradient(160deg,#1d1612,#0b0908)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.links a{font-size:13px;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--bone)}
+.links em{font-size:13px;color:var(--mute);font-style:normal}
+.tog{margin-top:auto;display:flex;gap:8px}
+.tog button{flex:1;background:transparent;border:1px solid var(--line);color:var(--bone);border-radius:10px;padding:9px;font:inherit;font-size:14px;cursor:pointer}
+.tog button[aria-pressed=true].y{background:var(--gold);color:#0b0908;border-color:var(--gold)}
+.tog button[aria-pressed=true].n{background:#3a302a;border-color:#3a302a}
+.subh{margin-top:48px;font-size:26px}
+.count{margin-top:22px;font-family:"IBM Plex Mono";font-size:13px;color:var(--mute)}
+.miro{margin-top:30px;display:inline-block;padding:14px 20px;border-radius:10px;background:var(--amber);color:#fff;text-decoration:none;font-weight:600}
+footer{padding:84px 0 100px;text-align:center}
+footer .q{font-family:"Bodoni Moda";font-style:italic;font-size:clamp(24px,3.6vw,38px);max-width:840px;margin:0 auto 20px;line-height:1.25}
+footer .sig{color:var(--mute)}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.note{grid-template-columns:1fr}.icons,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.flips{grid-template-columns:repeat(3,minmax(0,1fr))}.work,.hl,.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.ideas,.probs,.ranks,.mona{grid-template-columns:1fr}.road{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 16px}section{padding:60px 0}.hero .bg{grid-template-columns:1fr}.hero .bg div:last-child{display:none}.icons,.fields,.work,.hl,.disc,.plan{grid-template-columns:minmax(0,1fr)}.flips,.strip,.road{grid-template-columns:repeat(2,minmax(0,1fr))}.rk{padding-left:62px}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap"><b>TREVOR JACKSON</b><a href="#note">A note</a><a href="#album">The album</a><a href="#icons">Icons</a><a href="#listener">Ideal listener</a><a href="#identity">Visual identity</a><a href="#working">Working</a><a href="#problems">Problems</a><a href="#hlevf">HLEVF</a><a href="#rollout">Rollout</a><a href="#ideas">Ideas</a></div></nav>
+
+<header class="hero">
+ <div class="bg"><div style="background-image:url(img/smoke.jpg);background-position:50% 20%"></div><div style="background-image:url(img/portrait.jpg);background-position:50% 25%"></div></div>
+ <div class="wrap">
+  <span class="mono kick pill">RAPVILLE content strategy · Born Art</span>
+  <h1>Trevor Jackson<em>GREEDY: a world as big as the music</em></h1>
+  <p class="pos">The best music you've ever made deserves to be everywhere. This is how we make it impossible for Trevor Jackson not to be on people's feeds.</p>
+  <div class="stats">
+   <div class="stat"><b>2.2M</b><span>Instagram followers</span></div>
+   <div class="stat"><b>~300K</b><span>Spotify monthly listeners (peak 1.2M)</span></div>
+   <div class="stat"><b>17</b><span>Tracks on GREEDY, out in June</span></div>
+   <div class="stat"><b>1M</b><span>Monthly listener target in six months</span></div>
+  </div>
+ </div>
+</header>
+<div class="rule" aria-hidden="true"></div>
+
+<section id="note"><div class="wrap note">
+ <div>
+  <span class="mono kick">A note first</span>
+  <blockquote>
+   <p>Trevor, Ian, Cam: I listened to the entire album, top to bottom. You weren't exaggerating. This is some of the best music you've made, and the music is not the problem whatsoever.</p>
+   <p>What you said on our call is exactly right: it's getting it in front of new people. Below is my breakdown of the album, the problems holding the content back, and every idea I'd use to make GREEDY the most visible R&B rollout of the year.</p>
+   <p>None of this is final. These are strategic starting points to see what aligns. Tick what feels like you, cross out what doesn't.</p>
+  </blockquote>
+  <span class="tag">Isaac, Vice President, RAPVILLE</span>
+ </div>
+ <img src="img/intimate.jpg" alt="Trevor Jackson in a dark editorial portrait">
+</div></section>
+
+<section id="album"><div class="wrap">
+ <span class="mono kick">01 · The album</span>
+ <h2>My breakdown of GREEDY</h2>
+ <p class="thesis">"The ones at the top are the most special, unique and marketable to me. That's not to say the rest are bad songs. Absolutely not."</p>
+ <div class="ranks" id="ranks"></div>
+ <div class="rest"><b>The rest of the album, in order</b><div class="chiprow" id="rest"></div><p>Every one of these is a good record. The songs above simply stood out as the most marketable, so they're where I'd point short-form first.</p></div>
+</div></section>
+
+<section id="icons"><div class="wrap">
+ <span class="mono kick">02 · Your icons</span>
+ <h2>Your Mount Rushmore</h2>
+ <p class="lead">The artists who shaped how you see music and the business behind it. Not to copy, but to decide what you take from each.</p>
+ <div class="icons">
+  <div class="ic"><h3>Michael Jackson</h3><q>You said: the biggest artist in the world when you were young, and every time he opened his mouth he was talking about love and unity.</q><label class="f" for="i1">What will you take from him?</label><textarea id="i1" data-k="i1"></textarea></div>
+  <div class="ic"><h3>Drake</h3><q>You said: that's what Drake does. He puts the money back in, so the record is everywhere, everywhere, everywhere.</q><label class="f" for="i2">What will you take from him?</label><textarea id="i2" data-k="i2"></textarea></div>
+  <div class="ic"><h3>Your pick</h3><q>Who else belongs up here?</q><label class="f" for="i3">Name, and what you take from them</label><textarea id="i3" data-k="i3"></textarea></div>
+  <div class="ic"><h3>Your pick</h3><q>And one more.</q><label class="f" for="i4">Name, and what you take from them</label><textarea id="i4" data-k="i4"></textarea></div>
+ </div>
+</div></section>
+
+<section id="listener"><div class="wrap">
+ <span class="mono kick">03 · The ideal listener</span>
+ <h2>Who is GREEDY for?</h2>
+ <p class="lead">You bake a cake for a wedding, a funeral or a birthday, never for "anyone". Music and content work the same way. We fill this in together, because every idea is built on it.</p>
+ <div class="fields">
+  <div><label class="f" for="l1">Age</label><input id="l1" data-k="l_age"></div>
+  <div><label class="f" for="l2">Gender</label><input id="l2" data-k="l_gender"></div>
+  <div><label class="f" for="l3">Where they live</label><input id="l3" data-k="l_where" placeholder="Your data says the UK and Africa are your biggest fan bases"></div>
+  <div><label class="f" for="l4">Characteristics and personality</label><textarea id="l4" data-k="l_pers"></textarea></div>
+  <div><label class="f" for="l5">Relationship phase</label><textarea id="l5" data-k="l_rel"></textarea></div>
+  <div><label class="f" for="l6">What they're going through</label><textarea id="l6" data-k="l_going"></textarea></div>
+  <div><label class="f" for="l7">Fashion sense</label><textarea id="l7" data-k="l_fashion"></textarea></div>
+  <div><label class="f" for="l8">Artists already in their playlist</label><textarea id="l8" data-k="l_artists"></textarea></div>
+  <div><label class="f" for="l9">Where they discover music</label><textarea id="l9" data-k="l_find"></textarea></div>
+ </div>
+ <label class="f">Where they listen to your music</label>
+ <div class="chips" id="chips"></div>
+</div></section>
+
+<section id="identity"><div class="wrap">
+ <span class="mono kick">04 · Visual identity</span>
+ <h2>Recognised from one frame</h2>
+ <p class="lead">Guess who each look belongs to, then tap to check. The greats are recognisable from a silhouette, before you see a face or hear a note.</p>
+ <div class="flips" id="flips"></div>
+ <h3 class="serif" style="font-size:28px;margin-bottom:12px">Now we build yours</h3>
+ <div class="words">
+  <p>"I always wanted things to feel cinematic, and feel like people can watch it and not just see the usual. I always want people to dive a little bit deeper."</p>
+  <p>"I can't change my face. Even this new album, I wanted to go bald. I can't, I'm on a TV show."</p>
+  <small>You, on our call</small>
+ </div>
+ <div class="fields" id="vfields"></div>
+ <div class="strip">
+  <img src="img/portrait.jpg" alt="Trevor in a black coat against a burnt orange background">
+  <img src="img/smoke.jpg" alt="Trevor in a black suit and glasses in smoke">
+  <img src="img/motion.jpg" alt="Trevor mid-motion in a black blazer, head back">
+  <img src="img/intimate.jpg" alt="Trevor in a dark editorial shot with a hand on his shoulder">
+ </div>
+ <p class="cap">From your own page: black tailoring, silver chains, smoke and burnt orange light. The editorial world already exists. The short-form just hasn't joined it yet.</p>
+</div></section>
+
+<section id="working"><div class="wrap">
+ <span class="mono kick">05 · What's already working</span>
+ <h2>Keep these</h2>
+ <div class="work" id="work"></div>
+</div></section>
+
+<section id="problems"><div class="wrap">
+ <span class="mono kick">06 · The problems</span>
+ <h2>Why great music is under-performing</h2>
+ <p class="lead">The quality is all there. The machine behind it isn't. Every problem below is fixable, and most come from one root cause: treating short-form as a cut-down music video.</p>
+ <div class="mona">
+  <figure>
+   <svg viewBox="0 0 300 200" role="img" aria-label="A single painting on an empty wall"><rect width="300" height="200" fill="#15110e"/><rect x="115" y="50" width="70" height="90" fill="#2a1d14" stroke="#c9a24a" stroke-width="4"/><circle cx="150" cy="85" r="14" fill="#d4642a"/><rect x="138" y="100" width="24" height="30" fill="#d4642a"/><line x1="20" y1="170" x2="280" y2="170" stroke="#3a302a" stroke-width="2"/><text x="150" y="190" fill="#a89d90" font-size="11" text-anchor="middle" font-family="Inter">no one in the room</text></svg>
+   <figcaption><b>The Mona Lisa alone.</b> A music video with no short-form around it: a masterpiece hanging in an empty room.</figcaption>
+  </figure>
+  <figure>
+   <svg viewBox="0 0 300 200" role="img" aria-label="A gallery full of people walking to the painting"><rect width="300" height="200" fill="#15110e"/><rect x="115" y="40" width="70" height="90" fill="#2a1d14" stroke="#c9a24a" stroke-width="4"/><circle cx="150" cy="75" r="14" fill="#d4642a"/><rect x="138" y="90" width="24" height="30" fill="#d4642a"/><g fill="#f2ebe1"><circle cx="40" cy="150" r="6"/><rect x="35" y="157" width="10" height="20"/><circle cx="80" cy="155" r="6"/><rect x="75" y="162" width="10" height="20"/><circle cx="120" cy="152" r="6"/><rect x="115" y="159" width="10" height="20"/><circle cx="185" cy="152" r="6"/><rect x="180" y="159" width="10" height="20"/><circle cx="225" cy="156" r="6"/><rect x="220" y="163" width="10" height="20"/><circle cx="262" cy="150" r="6"/><rect x="257" y="157" width="10" height="20"/></g><text x="150" y="196" fill="#a89d90" font-size="11" text-anchor="middle" font-family="Inter">short-form brings the crowd</text></svg>
+   <figcaption><b>The gallery.</b> Short-form built for the feed, with hooks and stories, that sends people to the music video and the song.</figcaption>
+  </figure>
+ </div>
+ <div class="probs" id="probs"></div>
+</div></section>
+
+<section id="hlevf"><div class="wrap">
+ <span class="mono kick">07 · Our content philosophy</span>
+ <h2>HLEVF, in every video</h2>
+ <p class="lead">Five things every piece of content needs. Tap each letter.</p>
+ <div class="hl" id="hl"></div>
+ <div class="formula">Creative diversity <span>x</span> Volume <span>+</span> Visual identity</div>
+</div></section>
+
+<section id="rollout"><div class="wrap">
+ <span class="mono kick">08 · Built around GREEDY</span>
+ <h2>The rollout, and how short-form drives it</h2>
+ <div class="road" id="road"></div>
+ <div class="plan">
+  <div class="pl"><b>Short-form first</b><p>Put out the fishing rod: short-form across the strongest songs on the album, then double down on whichever one catches before spending big on a video.</p></div>
+  <div class="pl"><b>One world, every post</b><p>Every idea below is shot in the GREEDY world: black tailoring, chains, smoke and burnt orange light, so the acting and the music finally look like one artist.</p></div>
+  <div class="pl"><b>Built for your schedule</b><p>Most of these ideas can be shot in one day or between set calls, using the home studio and the footage you already have from the Halloween shoot.</p></div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+ <span class="mono kick">09 · Ideas for you</span>
+ <h2>27 ideas for GREEDY</h2>
+ <div class="disc"><div><b style="color:var(--bone)">Not final.</b> These are strategic starting points to see what aligns. Tick "That's me" or "Not me" on each one.</div><div><b style="color:var(--bone)">There's no such thing as copying content.</b> You and your music are always unique. What matters is knowing why a format works, and shooting it in a way only you could.</div></div>
+ <div class="ideas" id="ideasA"></div>
+ <h3 class="subh">More to show you on our call</h3>
+ <p class="lead">These formats come from our own recent shoots. We'll walk you through the footage live.</p>
+ <div class="ideas" id="ideasB"></div>
+ <div class="count" id="count" aria-live="polite"></div>
+ <a class="miro" href="https://miro.com/app/board/uXjVESQrQnI=/?share_link_id=69309936030" target="_blank" rel="noopener">More ideas on our board</a>
+</div></section>
+
+<footer><div class="wrap">
+ <p class="q">"Greatness requires everything except doubting yourself."</p>
+ <p class="sig">Isaac, Vice President, RAPVILLE</p>
+</div></footer>
+
+<script>
+const D={"ideas": [["Snapchat hook with an instrument", "Open on a phone-camera moment that makes no sense yet: you walking into a pool, the ocean or a car wash with your guitar, singing the hook of On Sight or Close. The absurd image stops the scroll; your voice keeps them.", [["https://www.instagram.com/reel/DYjHHS5IiGG/", "April Kay: walks into a pool with a guitar"]], "April Kay: 3.3M views"], ["Multi-screen hook", "Every screen shows a different part of making the record in the home studio: you on the mic, the guitar take, the drums, the harmony stack, the mix. Proof in one frame that you write, produce, sing and play.", [["https://www.instagram.com/reel/DWUOJK5kwig/", "Zach Doa: every screen on the table"]], ""], ["The distraction hook (infinite pour)", "Something that shouldn't keep going does: a drink that never stops pouring while you sing Shots or Bedroom straight to camera. People watch to the end to see when it stops.", [["https://www.tiktok.com/@paulbrady773/video/7668723998011837728", "Paul Brady: beer pour hook"]], "Paul Brady: 300K views"], ["Skit hook", "A ten-second acted scene, which you can do better than any artist on the app, that lands straight into the song. Girls Trip writes the skit for you.", [["https://www.instagram.com/reel/DQqiBJIkR3D/", "Citizen: skit, then the song"]], ""], ["Slap hook", "A sharp, acted moment of drama (a slap, a door slammed, a phone thrown) that cuts straight into the most emotional line of Close or Everything.", [["https://www.instagram.com/reel/DERoXQtxVnj/", "Citizen: the slap"]], ""], ["Appear from nowhere", "An empty frame, then you are suddenly in it, already singing. Clean, cinematic and easy to shoot between set days.", [["https://www.instagram.com/p/Db_V5Abpfiu/", "Appear from nowhere"]], ""], ["Incoming train hook", "The train pulls in, the doors open, and you are standing there mid-verse. Built for All Over Me, the global tune.", [["https://www.instagram.com/p/Dfh7OIwiwCe/", "Incoming train"]], ""], ["Fisheye peephole", "Someone looks through the peephole of your door and sees you in the home studio cooking the album. The viewer is invited into your world.", [["https://www.instagram.com/reels/DSFy2ymDCHz/", "Fisheye"]], ""], ["Mirror punch hook", "You sing to your reflection, then the mirror breaks the moment. Made for the alternative rock R&B songs like Stand By You.", [["https://www.instagram.com/reel/DdwlKEdhk1I/", "Mirror punch"]], ""], ["Headphone switch", "One headphone on, normal world. Switch, and the world becomes the record: a basic room flips into a cinematic set. One song, endless locations.", [["https://www.instagram.com/reel/DckizFoNK6-/", "Dementia: headphone switch"]], "Dementia: 24K to 197K followers in about five weeks"], ["TV transition", "Start in an authentic phone shot at home, walk into the TV and come out in a cinematic world. The bridge between the raw content Cam asked for and the high-production you are known for.", [["https://www.instagram.com/reel/Dc1dDeCxSJc/", "TV transition: night to sunrise"]], ""], ["Location switch", "Same move, same line, five different locations, each cut on the beat. Ideal for days when you only have a lunch break between scenes.", [["https://www.instagram.com/reel/DdgritgNi0a/", "Location switch"]], ""], ["Empty to full", "The venue before doors, then the same angle packed out and screaming the words. Your sold-out 300 to 500-cap rooms, finally captured as proof.", [["https://www.instagram.com/reel/DgEflDYxcJG/", "Empty to full"]], ""], ["Background character", "You sing in the foreground while someone behind you goes from not caring to completely captured by the song.", [["https://www.instagram.com/reel/DefKlHfBvfW/", "Russ: background character"]], ""], ["Background story", "A story plays out behind you (an argument, a breakup, a reunion) while you perform in front. Close and Everything were written for this.", [["https://www.instagram.com/reel/Dd4ugeTsuDt/", "Season 25: the girl arguing behind him"]], ""], ["Two sides of the door", "Split the frame: the same door from both sides, two people, one song. Pure acting meets music.", [["https://www.tiktok.com/@lizzie.crane/video/7630301103669792014", "Two sides of the door"]], ""], ["Cinematic walk", "Slow, confident walks through beautiful locations with the track on top. Same look every time so it reads as you.", [["https://www.instagram.com/reel/DgqBfmepNKZ/", "Tyler Lewis: cinematic walk"]], "Tyler Lewis: 40+ unique posts on one song, 0 to 1M streams in a month"], ["Water mirror", "Your reflection in still water, shot upside down so the world flips when the beat drops.", [["https://www.instagram.com/reel/DTqTiEPjLB-/", "Jason Derulo: water mirror (shot by Citizen)"]], ""], ["Bandwagon effect: listening party", "One person hears the record and stops. Then another. By the end the whole room is singing. The end state for an artist with your live energy.", [["https://www.instagram.com/reel/DdWnhiMItui/", "Dyce: listening party"], ["https://www.instagram.com/reel/DRZu-hnCFRT/", "Dyce: goosebumps"]], "Dyce: 10.6M views on 500K followers"], ["The crowd's reaction", "Turn the camera around at your shows. The fans singing your words back is the emotion the clipped music videos are missing.", [["https://www.instagram.com/reel/C2hh7-0M_-Z/", "Live show captured with emotion"]], ""], ["Second person rehook", "A second person cuts in around the five-second mark to reset attention right before the best part of the song.", [], ""], ["Stair descending hook", "A slow, cinematic walk down a grand staircase into the first line. Movie-star energy, which is exactly what you are.", [], ""], ["Burst onto the balcony hook", "Doors fly open and you step onto a balcony right on the drop. Big, bright and instantly cinematic.", [], ""], ["Knock-knock hook", "A knock on the door, a reveal, and straight into the performance.", [], ""], ["Solo chair hook", "One chair, one light, you. A stripped-back performance that lets the voice carry everything.", [], ""], ["Close-up hook", "Tight on your face for the most emotional line. Your acting lives in the close-up, so let the camera stay there.", [], ""], ["Alternative mirror reflection", "The reflection does something different to you: it sings the harmony, or it's the other side of the story.", [], ""]], "problems": [["Zero hooks", "Genuinely no hooks across the content, and it's the single biggest thing killing the views. Whether cinematic or raw and authentic, a hook in the first second would make every post perform significantly better."], ["Music videos cut into short-form", "The Mona Lisa vs the gallery: a music video is a masterpiece, but short-form is the gallery that brings people to it. Cutting the video into clips is the most common pattern across the page."], ["No short-form strategy", "Short-form first lets you test the strongest songs and double down on the one that catches, before spending on a music video. Right now every song goes straight to the video."], ["Minimal creative diversity", "Each song is marketed one way: same outfit, same action, same format. Different hooks, locations and stories for the same song are what let the algorithm find new people."], ["Music video concepts not creative enough", "Close has around 600K views, but the concept (you in a dark studio with smoke and a dancer) doesn't match the level of the song. With $13K behind Mr Fantastic, the budget can buy far more diversity."], ["Lyrics and typography inconsistent", "Lyrics are on some videos and not others, and the font changes from post to post. Lyrics should be on screen every time, in one typeface that belongs to your world."], ["Live shows captured badly", "You sell out rooms and the energy is clearly there, but the shows aren't captured properly. There's no crowd, no singalong and no moment."], ["Split visual identity", "Acting promo and music sit side by side without one world tying them together. We can keep both and still build one identity for the music."], ["No call to action", "Nothing sends a viewer from a post to the song. Every music post needs a reason and a route to stream."], ["Followers not converting to listeners", "2.2M followers against about 300K monthly listeners. We want that ratio at 1 to 2x, as we discussed."]], "working": [["That voice", "Boy, oh boy, can you sing. You can perform, and the emotion comes through in every single video."], ["The BTS content", "Getting ready for the BET Awards, and moments like that. It shows the person behind the music."], ["Step to the mic", "The performance content is strong and should be a pillar."], ["A cinematic eye", "You think in movies, and the editorial photography is already world class."], ["A world to build", "Born Art, the shark, \"Greatness requires everything except doubting yourself\". Most artists don't have a world this clear."]], "albumtop": [["Dropping", "Track 17. A universal track, something my mum could listen to. I added it to my playlist straight away."], ["Stand By You", "I love these almost alternative rock R&B songs. They give a unique spin, with Post Malone vibes."], ["Everything", "A much deeper song. I like it a lot."], ["Shots", "Very catchy and easy to dance to."], ["On Sight", "An amazing song. Beautiful melody, a bumpy beat, and you flowed very nicely on it."], ["Bedroom", "A very well-layered song. Club special for sure, especially with that beat."], ["Girls Trip", "Because of what the song means, it is very easy for it to go viral. Very marketable."], ["Close", "Super catchy and emotional, easy to sing to, very marketable."], ["All Over Me", "A global tune."], ["Way Too Much", "Super solid."]], "albumrest": ["Greedy", "Never Ending Story", "15 Minutes", "Spoiled Brat", "Slut Me Out", "Rest of Your Life", "Spin", "All The Girls", "Mr Fantastic"], "rollout": [["17 Nov", "Close", "Out now"], ["25 Dec", "Close (acoustic)", "Out"], ["Mid-Jan", "Mr Fantastic", "Music video ready"], ["Feb", "All Over Me", "Around 16 Feb"], ["Mar", "Dropping", ""], ["Spring", "I Like It, then Never Ending Story", ""], ["June", "GREEDY", "17 tracks, then a summer tour"]]};
+const fig=o=>`<svg viewBox="0 0 200 230" aria-hidden="true">
+<ellipse cx="100" cy="222" rx="52" ry="6" fill="#000" opacity=".08"/>
+${o.hairBack||""}
+<rect x="${o.legX||78}" y="150" width="${o.legW||44}" height="66" rx="8" fill="${o.legs}" stroke="#1b1033" stroke-width="2"/>
+${o.boots||""}
+<path d="${o.body||"M58 160 Q56 96 100 92 Q144 96 142 160 Z"}" fill="${o.top}" stroke="#1b1033" stroke-width="2"/>
+${o.extra||""}
+<rect x="92" y="78" width="16" height="16" rx="4" fill="${o.skin||"#e8c4a8"}"/>
+<ellipse cx="100" cy="58" rx="22" ry="26" fill="${o.skin||"#e8c4a8"}" stroke="#1b1033" stroke-width="2"/>
+${o.hair||""}${o.acc||""}</svg>`;
+const looks=[
+{name:"Central Cee",why:"The Nike Tech Fleece, the chain and the beanie. Recognised from a single frame.",tags:["Nike Tech Fleece","Silver chain","Beanie"],
+ svg:fig({top:"#ffffff",legs:"#9fd3f5",legX:80,legW:40,skin:"#c99a74",hairBack:'<path d="M66 98 Q60 30 100 28 Q140 30 134 98 Z" fill="#ffffff" stroke="#1b1033" stroke-width="2"/><path d="M72 96 Q68 40 100 38 Q132 40 128 96" fill="#9fd3f5"/>',extra:'<path d="M58 160 Q56 112 68 102 L74 160Z" fill="#9fd3f5" stroke="#1b1033" stroke-width="2"/><path d="M142 160 Q144 112 132 102 L126 160Z" fill="#9fd3f5" stroke="#1b1033" stroke-width="2"/><path d="M80 126 L120 126 L120 134 L80 134Z" fill="#9fd3f5"/><path d="M100 94v66" stroke="#1b1033" stroke-width="3"/><path d="M108 104 l14 14" stroke="#1b1033" stroke-width="2.5"/><rect x="100" y="160" width="20" height="56" fill="#ffffff" stroke="#1b1033" stroke-width="2"/><rect x="80" y="206" width="40" height="9" rx="3" fill="#6fb8e6" stroke="#1b1033" stroke-width="2"/><path d="M80 98 Q100 128 120 98" stroke="#c9ced4" stroke-width="4" fill="none"/>',hair:'<path d="M76 52 Q78 26 100 26 Q122 26 124 52 Z" fill="#1d1d22"/><rect x="74" y="46" width="52" height="9" rx="3" fill="#2a2a31"/>'})},
+{name:"Ye (Kanye West)",why:"All black, head to toe. The absence of colour is the statement.",tags:["All black","Oversized hoodie","Hood up"],
+ svg:fig({top:"#141416",legs:"#141416",skin:"#7a4f34",body:"M50 166 Q48 92 100 88 Q152 92 150 166 Z",hairBack:'<path d="M64 96 Q60 26 100 24 Q140 26 136 96 Z" fill="#141416" stroke="#1b1033" stroke-width="2"/>',extra:'<path d="M74 132 L126 132 L120 154 L80 154Z" fill="#232326" stroke="#000" stroke-width="1.5"/><path d="M92 92 L90 124 M108 92 L110 124" stroke="#d9dde2" stroke-width="2"/>',acc:'<path d="M74 70 Q72 30 100 30 Q128 30 126 70 Q126 92 100 94 Q74 92 74 70Z" fill="none" stroke="#2c2c31" stroke-width="7"/>'})},
+{name:"Billie Eilish",why:"Dyed hair and baggy clothes. A look that rejected everything a pop star was supposed to wear.",tags:["Two-tone dyed hair","Baggy fit","Oversized everything"],
+ svg:fig({top:"#2a2d34",legs:"#3a3e47",legX:70,legW:60,body:"M48 170 Q46 92 100 88 Q154 92 152 170 Z",hairBack:'<path d="M72 50 Q70 110 82 120 L118 120 Q130 110 128 50Z" fill="#1c1c1c"/>',hair:'<path d="M74 56 Q74 28 100 28 Q126 28 126 56 Q112 40 100 42 Q88 40 74 56Z" fill="#6fd35a"/>'})},
+{name:"Ice Spice",why:"The ginger curls. One hairstyle became the whole brand.",tags:["Ginger curls","Fitted crop top","Bold nails"],
+ svg:fig({top:"#f4f0ea",legs:"#2f4a7a",body:"M66 132 Q64 96 100 92 Q136 96 134 132 Z",extra:'<rect x="70" y="132" width="60" height="22" fill="#e8c4a8"/>',hair:'<g fill="#d8642c"><circle cx="76" cy="44" r="15"/><circle cx="92" cy="30" r="15"/><circle cx="110" cy="30" r="15"/><circle cx="125" cy="44" r="15"/><circle cx="72" cy="64" r="14"/><circle cx="128" cy="64" r="14"/><circle cx="74" cy="82" r="11"/><circle cx="126" cy="82" r="11"/></g>'})},
+{name:"Ariana Grande",why:"The high ponytail, the oversized hoodie, the thigh-high boots. Copied by a whole generation.",tags:["High ponytail","Oversized hoodie","Thigh-high boots"],
+ svg:fig({top:"#d9c6cf",legs:"#e8c4a8",legX:84,legW:32,body:"M52 168 Q50 92 100 88 Q150 92 148 168 Z",boots:'<rect x="80" y="172" width="40" height="46" rx="6" fill="#f1ece8" stroke="#1b1033" stroke-width="2"/>',hair:'<path d="M76 52 Q76 28 100 28 Q124 28 124 52 Q110 38 100 40 Q90 38 76 52Z" fill="#5b3b2a"/><path d="M100 22 Q140 20 136 88 Q128 50 108 32Z" fill="#5b3b2a"/><circle cx="100" cy="24" r="6" fill="#4a2f21"/>'})},
+{name:"Sabrina Carpenter",why:"Blonde curtain bangs and babydoll dresses. Retro, playful and instantly hers.",tags:["Curtain bangs","Babydoll dress","Retro glam"],
+ svg:fig({top:"#f3b6c6",legs:"#e8c4a8",legX:86,legW:28,body:"M50 176 Q60 96 100 92 Q140 96 150 176 Z",hairBack:'<path d="M70 50 Q66 104 78 112 L122 112 Q134 104 130 50Z" fill="#ecd08a"/>',hair:'<path d="M74 58 Q74 28 100 28 Q126 28 126 58 Q114 44 104 44 L100 52 L96 44 Q86 44 74 58Z" fill="#ecd08a"/>'})}
+];
+
+looks.unshift(
+{name:"Michael Jackson",why:"The black fedora, the single white glove, the white socks and loafers. Love and unity in every song, and a silhouette you know from a shadow.",tags:["Black fedora","One white glove","White socks"],
+ svg:fig({top:"#c8102e",legs:"#111",legX:82,legW:36,skin:"#9a6a4a",boots:'<rect x="82" y="200" width="36" height="8" fill="#fff" stroke="#1b1033" stroke-width="1.5"/><rect x="78" y="208" width="44" height="9" rx="3" fill="#111"/>',extra:'<path d="M70 104 L80 160 M130 104 L120 160" stroke="#d4af37" stroke-width="3"/><path d="M58 150 l-10 18 l12 4z" fill="#fff" stroke="#1b1033" stroke-width="2"/>',hair:'<path d="M76 48 Q78 34 100 34 Q122 34 124 48Z" fill="#111"/><rect x="66" y="44" width="68" height="7" rx="3" fill="#111"/><path d="M80 44 Q80 18 100 18 Q120 18 120 44Z" fill="#111"/><rect x="80" y="38" width="40" height="5" fill="#fff"/>'})},
+{name:"Prince",why:"Purple, ruffles and a high-collared suit. Fearless, flamboyant and impossible to mistake.",tags:["All purple","Ruffled shirt","High collar"],
+ svg:fig({top:"#5b2a86",legs:"#5b2a86",skin:"#a77250",extra:'<path d="M90 94 Q100 118 110 94 Q114 106 100 126 Q86 106 90 94Z" fill="#f6f1e8" stroke="#1b1033" stroke-width="1.5"/><path d="M72 96 L66 80 L82 92Z M128 96 L134 80 L118 92Z" fill="#3e1c5e"/>',hair:'<g fill="#1b120c"><circle cx="82" cy="40" r="12"/><circle cx="100" cy="32" r="13"/><circle cx="118" cy="40" r="12"/><circle cx="78" cy="56" r="9"/><circle cx="122" cy="56" r="9"/></g>'})},
+{name:"Marvin Gaye",why:"The knit beanie, the beard, the open collar. Soul with a message, effortlessly cool.",tags:["Knit beanie","Full beard","Open collar"],
+ svg:fig({top:"#c9a46b",legs:"#3b3027",skin:"#7a4f34",extra:'<path d="M88 92 L100 112 L112 92" fill="#7a4f34" stroke="#1b1033" stroke-width="2"/>',hair:'<path d="M76 46 Q76 24 100 24 Q124 24 124 46 L124 50 L76 50Z" fill="#8b2b2b" stroke="#1b1033" stroke-width="2"/><path d="M80 66 Q82 86 100 88 Q118 86 120 66 Q112 78 100 78 Q88 78 80 66Z" fill="#1b120c"/>'})},
+{name:"Usher",why:"The white vest, the chain and the clean lines. The R&B leading man, built for the stage and the dance floor.",tags:["White vest","Silver chain","Clean fade"],
+ svg:fig({top:"#ffffff",legs:"#2a2a2e",skin:"#8a5a3c",body:"M70 160 Q66 100 84 94 L116 94 Q134 100 130 160 Z",extra:'<path d="M58 100 Q64 96 70 104 L70 150 L58 150Z M142 100 Q136 96 130 104 L130 150 L142 150Z" fill="#8a5a3c" stroke="#1b1033" stroke-width="2"/><path d="M84 96 Q100 122 116 96" stroke="#c9ced4" stroke-width="4" fill="none"/>',hair:'<path d="M78 48 Q78 30 100 30 Q122 30 122 48 Q112 38 100 38 Q88 38 78 48Z" fill="#1b120c"/>'})}
+);
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem("trevorjackson_rv")||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem("trevorjackson_rv",JSON.stringify(S))}catch(e){}}
+function bind(){$$("[data-k]").forEach(el=>{if(S[el.dataset.k])el.value=S[el.dataset.k];el.oninput=()=>{S[el.dataset.k]=el.value;save()}})}
+$("#ranks").innerHTML=D.albumtop.map(a=>`<div class="rk"><b>${esc(a[0])}</b><p>${esc(a[1])}</p></div>`).join("");
+$("#rest").innerHTML=D.albumrest.map(a=>`<span>${esc(a)}</span>`).join("");
+const WHERE=["Getting ready","Late-night drive","Date night","Club","Gym","After a breakup","Waking up","Commute","Pre-drinks","In love"];
+S.where=S.where||[];
+$("#chips").innerHTML=WHERE.map(w=>`<button type="button" class="chip" aria-pressed="${S.where.includes(w)}">${w}</button>`).join("");
+$$(".chip").forEach(c=>c.onclick=()=>{const w=c.textContent,i=S.where.indexOf(w);i<0?S.where.push(w):S.where.splice(i,1);c.setAttribute("aria-pressed",i<0);save()});
+$("#flips").innerHTML=looks.map((l,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="Look ${i+1}: ${l.tags.join(", ")}. Tap to reveal who it is."><div class="in"><div class="face front"><span class="hint">Tap to reveal</span>${l.svg}<div class="tg">${l.tags.map(t=>`<span>${t}</span>`).join("")}</div></div><div class="face back"><b>${l.name}</b><p>${l.why}</p></div></div></button>`).join("");
+$$(".flip").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
+const V=[["Hair","Locked for the TV show, so the identity lives in everything else"],["Signature outerwear","Black tailoring, long coats"],["Colour palette","Black, burnt orange, silver"],["Dress sense",""],["Jewellery","Silver chains and pendants"],["Instrument","Guitar and drums: you play both"],["Props","The shark"],["Font for lyrics and text","One typeface, every post"],["Locations and lighting","Smoke, low key light, the home studio"],["Signature pose or move",""],["Recurring motif","Born Art: born loved, born beautiful"],["Who else is in your world","Ian, Mama Cam, the Born Art family"]];
+$("#vfields").innerHTML=V.map((v,i)=>`<div><label class="f" for="v${i}">${v[0]}</label><input id="v${i}" data-k="v${i}" placeholder="${esc(v[1])}"></div>`).join("");
+$("#work").innerHTML=D.working.map(w=>`<div class="wk"><b>${esc(w[0])}</b><p>${esc(w[1])}</p></div>`).join("");
+$("#probs").innerHTML=D.problems.map(p=>`<div class="pr"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join("");
+$("#road").innerHTML=D.rollout.map(r=>`<div class="st"><span class="mono">${esc(r[0])}</span><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>`).join("");
+const HL=[["H","Hook","Win the first second with a visual hook, not just text. Citizen stacked three hooks in one video: 161M views.",[["https://www.instagram.com/reel/DZUUknXpo4S/","Citizen: triple hook"]],"For you: right now there are none. Every GREEDY post opens on a hook, cinematic or raw."],["L","Lyrics","About 75% of people scroll on mute. Lyrics on screen give them a reason to unmute, in type that matches your world.",[],"For you: lyrics on every music post, in one consistent typeface, starting with the lines people will sing back on Close and All Over Me."],["E","Emotion","The music can be emotional, but are the visuals? Dyce: 10.6M views on 500K followers, comments full of goosebumps.",[["https://www.instagram.com/reel/DRZu-hnCFRT/","Dyce"]],"For you: your performances already carry the emotion. Now we add the people reacting to it: crowds, partners, strangers."],["V","Visual identity","One world, every post: Jason Derulo the superstar, Dyce the party boy, Cai Xukun the rock star, Citizen the movie star.",[["https://www.instagram.com/jasonderulo/","Jason Derulo"],["https://www.instagram.com/citizen_theartist/","Citizen"]],"For you: the GREEDY world. Black, burnt orange and silver, cinematic, Born Art."],["F","Frequency","Find the format, then run it. Tyler Lewis: 40+ unique posts on one song, 0 to 1M streams in a month.",[["https://www.instagram.com/tylerlwsmusic/reels/","Tyler Lewis"]],"For you: flood the timelines, as Ian said. Dozens of unique posts per song, plus trial reels for every one."]];
+$("#hl").innerHTML=HL.map(h=>`<button type="button" class="hc" aria-expanded="false"><div class="L">${h[0]}</div><b>${h[1]}</b><div class="more"><p>${h[2]}</p>${h[3].map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a> `).join("")}<p class="for">${h[4]}</p></div></button>`).join("");
+$$(".hc").forEach(b=>b.onclick=e=>{if(e.target.tagName==="A")return;b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")});
+function embedUrl(u){let m;
+ if(m=u.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/))return `https://www.instagram.com/reel/${m[1]}/embed`;
+ if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return `https://www.tiktok.com/embed/v2/${m[1]}`;
+ if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))return `https://www.youtube.com/embed/${m[1]}`;
+ return null}
+function media(links){const e=links.filter(l=>embedUrl(l[0])),o=links.filter(l=>!embedUrl(l[0]));
+ return (e.length?`<div class="embeds">${e.map(l=>`<div class="ef"><div class="lz" data-src="${embedUrl(l[0])}" data-t="${esc(l[1])}">Loading ${esc(l[1])}</div></div>`).join("")}</div>`:"")
+ +`<div class="links">${o.map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("")}${links.length?"":`<em>Example: we'll show you on our call</em>`}</div>`}
+S.pick=S.pick||{};let n=0;
+const card=x=>{n++;return `<article class="idea"><span class="num">${String(n).padStart(2,"0")}</span><h4>${esc(x[0])}</h4><p class="how">${esc(x[1])}</p>${x[3]?`<div class="proof">${esc(x[3])}</div>`:""}${media(x[2])}<div class="tog" role="group" aria-label="${esc(x[0])}"><button type="button" class="y" data-i="${esc(x[0])}" data-v="y" aria-pressed="${S.pick[x[0]]==="y"}">That's me</button><button type="button" class="n" data-i="${esc(x[0])}" data-v="n" aria-pressed="${S.pick[x[0]]==="n"}">Not me</button></div></article>`};
+$("#ideasA").innerHTML=D.ideas.filter(x=>x[2].some(l=>embedUrl(l[0]))).map(card).join("");
+$("#ideasB").innerHTML=D.ideas.filter(x=>!x[2].some(l=>embedUrl(l[0]))).map(card).join("");
+function cnt(){const v=Object.values(S.pick);$("#count").textContent=`${D.ideas.length} ideas · ${v.filter(x=>x==="y").length} that's me · ${v.filter(x=>x==="n").length} not me`}
+$$(".tog button").forEach(b=>b.onclick=()=>{const k=b.dataset.i;S.pick[k]=S.pick[k]===b.dataset.v?undefined:b.dataset.v;if(!S.pick[k])delete S.pick[k];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.pick[k]===x.dataset.v));save();cnt()});
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const d=e.target;io.unobserve(d);d.outerHTML=`<iframe src="${d.dataset.src}" allow="encrypted-media; picture-in-picture; autoplay" allowfullscreen loading="lazy" title="${d.dataset.t}"></iframe>`}}),{rootMargin:"800px 0px"}):null;
+$$(".lz").forEach(d=>io?io.observe(d):d.outerHTML=`<iframe src="${d.dataset.src}" allowfullscreen title="${d.dataset.t}"></iframe>`);
+cnt();bind();
+</script>
+</body>
+</html>
