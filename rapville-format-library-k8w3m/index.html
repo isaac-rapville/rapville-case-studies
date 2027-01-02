@@ -101,7 +101,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);bac
 .cl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .cl button{font:600 13.5px Inter;border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:999px;cursor:pointer;color:var(--navy)}
 .cl button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 28px}
+.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:8px 0 28px}
 .flip{perspective:1200px;height:360px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .flip[aria-pressed=true] .in{transform:rotateY(180deg)}
@@ -343,6 +343,16 @@ function bind(){$$("[data-k]").forEach(el=>{el.value=S[el.dataset.k]||"";el.onin
 $("#icons").innerHTML=[1,2,3,4].map(i=>`<div class="icon"><div class="k">ICON ${i}</div><input placeholder="Artist" data-k="i${i}_n"><textarea placeholder="What they said about them" data-k="i${i}_s"></textarea><textarea placeholder="What we take from them" data-k="i${i}_t"></textarea></div>`).join("");
 const WHERE=["Gym","Club","Jazz bar","Late-night drive","Waking up","Getting ready","After a breakup","Commute","Studying","Pre-game","Church","Party"];
 function renderWhere(){S.where=S.where||[];$("#where").innerHTML=WHERE.map(w=>`<button type="button" aria-pressed="${S.where.includes(w)}" data-w="${w}">${w}</button>`).join("");$$("#where button").forEach(b=>b.onclick=()=>{const w=b.dataset.w;const i=S.where.indexOf(w);i>-1?S.where.splice(i,1):S.where.push(w);save();b.setAttribute("aria-pressed",i<0)})}
+/* STAPLE_LOOKS: standard visual identity order */
+(function(){const add=[{name:"Michael Jackson",why:"The black fedora, the single white glove, the white socks and loafers. Love and unity in every song, and a silhouette you know from a shadow.",tags:["Black fedora","One white glove","White socks"],
+ svg:fig({top:"#c8102e",legs:"#111",legX:82,legW:36,skin:"#9a6a4a",boots:'<rect x="82" y="200" width="36" height="8" fill="#fff" stroke="#1b1033" stroke-width="1.5"/><rect x="78" y="208" width="44" height="9" rx="3" fill="#111"/>',extra:'<path d="M70 104 L80 160 M130 104 L120 160" stroke="#d4af37" stroke-width="3"/><path d="M58 150 l-10 18 l12 4z" fill="#fff" stroke="#1b1033" stroke-width="2"/>',hair:'<path d="M76 48 Q78 34 100 34 Q122 34 124 48Z" fill="#111"/><rect x="66" y="44" width="68" height="7" rx="3" fill="#111"/><path d="M80 44 Q80 18 100 18 Q120 18 120 44Z" fill="#111"/><rect x="80" y="38" width="40" height="5" fill="#fff"/>'})},
+{name:"Prince",why:"Purple, ruffles and a high-collared suit. Fearless, flamboyant and impossible to mistake.",tags:["All purple","Ruffled shirt","High collar"],
+ svg:fig({top:"#5b2a86",legs:"#5b2a86",skin:"#a77250",extra:'<path d="M90 94 Q100 118 110 94 Q114 106 100 126 Q86 106 90 94Z" fill="#f6f1e8" stroke="#1b1033" stroke-width="1.5"/><path d="M72 96 L66 80 L82 92Z M128 96 L134 80 L118 92Z" fill="#3e1c5e"/>',hair:'<g fill="#1b120c"><circle cx="82" cy="40" r="12"/><circle cx="100" cy="32" r="13"/><circle cx="118" cy="40" r="12"/><circle cx="78" cy="56" r="9"/><circle cx="122" cy="56" r="9"/></g>'})}];
+add.reverse().forEach(o=>{if(!looks.some(l=>l.name===o.name))looks.unshift(o)});
+const ORDER=["Michael Jackson","Prince","Ye (Kanye West)","Central Cee","Ariana Grande","Ice Spice","Sabrina Carpenter","Billie Eilish"];
+const ix=l=>{const i=ORDER.indexOf(l.name);return i<0?99:i};
+const keep=looks.filter(l=>ORDER.includes(l.name)).sort((a,b)=>ix(a)-ix(b));
+looks.length=0;keep.forEach(l=>looks.push(l));})();
 $("#flips").innerHTML=looks.map((l,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="Look ${i+1}: ${l.tags.join(", ")}. Tap to reveal who it is."><div class="in"><div class="face front"><span class="hint">Tap to reveal</span>${l.svg}<div class="tg">${l.tags.map(t=>`<span>${t}</span>`).join("")}</div></div><div class="face back"><b>${l.name}</b><p>${l.why}</p></div></div></button>`).join("");
 $$(".flip").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
 const BUILD=[["Hair",""],["Makeup",""],["Colour palette for the song",""],["Dress sense",""],["Instrument",""],["Props",""],["Jewellery",""],["Font",""],["Locations and lighting",""],["Signature pose",""],["Recurring motif",""],["Who else is in their world",""]];
